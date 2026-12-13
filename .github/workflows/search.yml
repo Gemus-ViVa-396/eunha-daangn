@@ -1,0 +1,85 @@
+name: 당근 맞춤 매물 검색
+
+on:
+  workflow_dispatch:
+    inputs:
+      keywords:
+        description: "검색 키워드 (쉼표로 여러 개 가능)"
+        required: true
+        default: "매트"
+      regions:
+        description: "동네 이름 (쉼표로 여러 개 가능)"
+        required: false
+        default: "빛가람동"
+      target_w:
+        description: "목표 가로 규격"
+        required: false
+        default: ""
+      target_h:
+        description: "목표 세로 규격"
+        required: false
+        default: ""
+      tolerance:
+        description: "규격 허용 오차 (0, 5, 10)"
+        required: false
+        default: "5"
+      min_price:
+        description: "최소 가격 (원)"
+        required: false
+        default: ""
+      max_price:
+        description: "최대 가격 (원)"
+        required: false
+        default: ""
+      exclude_words:
+        description: "제외 단어 (쉼표 구분)"
+        required: false
+        default: "삽니다,고장,부품용"
+      only_available:
+        description: "판매중만 보기"
+        required: false
+        default: "true"
+      include_unspecified:
+        description: "규격 미기재 매물도 참고용으로 표시"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 패키지 설치
+        run: pip install requests beautifulsoup4
+
+      - name: 당근 매물 조회 실행
+        env:
+          KEYWORDS: ${{ github.event.inputs.keywords }}
+          REGIONS: ${{ github.event.inputs.regions }}
+          TARGET_W: ${{ github.event.inputs.target_w }}
+          TARGET_H: ${{ github.event.inputs.target_h }}
+          TOLERANCE: ${{ github.event.inputs.tolerance }}
+          MIN_PRICE: ${{ github.event.inputs.min_price }}
+          MAX_PRICE: ${{ github.event.inputs.max_price }}
+          EXCLUDE_WORDS: ${{ github.event.inputs.exclude_words }}
+          ONLY_AVAILABLE: ${{ github.event.inputs.only_available }}
+          INCLUDE_UNSPECIFIED: ${{ github.event.inputs.include_unspecified }}
+        run: python search_daangn.py
+
+      - name: 검색 결과 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/results.json
+          git diff --staged --quiet || git commit -m "Update search results"
+          git push
