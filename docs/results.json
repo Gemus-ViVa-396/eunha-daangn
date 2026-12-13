@@ -1,16 +1,18 @@
 {
-  "updated_at": "2026-12-13 13:52:04 KST",
+  "updated_at": "2026-12-13 13:54:30 KST",
   "status": "정상 조회 완료",
   "query": {
     "keywords": [
-      "울타리"
+      "울타리",
+      "베이비룸",
+      "가드"
     ],
     "regions": [
       "빛가람동-2850"
     ],
     "target_w": 280.0,
     "target_h": 240.0,
-    "tolerance": 0.0,
+    "tolerance": 5.0,
     "min_price": null,
     "max_price": null,
     "exclude_words": [
@@ -19,6 +21,1237 @@
       "부품용"
     ]
   },
-  "count": 0,
-  "items": []
+  "count": 123,
+  "items": [
+    {
+      "title": "알집 우들리 베이비룸 240x280, 멀티바스켓2개",
+      "price": 220000,
+      "description": "알집매트 우들리 베이비룸 밀크 색상 240x280 사이즈예요. 베이비룸 가드와 함께 고정끈, 멀티 바스켓 구성품이 포함되어 있어요. 아이를 위한 안전한 놀이 공간을 만들어주기 좋아요.\n\n얼마 안 쓰고 분해해 보관했어요.\n추가로 고정끈 4개랑\n멀티바스켓 2개도 같이 샀는데 다 드려요\n다하면 49만원이예요\n새것 컨디션 저렴히 가져가세요 \n\n🍀크기가 커서 택배가 불가능합니다ㅠㅠ\n    가져가셔야 합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/2e68c047-e112-4bcd-a079-dd8ab21a2369.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%8C%EC%A7%91-%EC%9A%B0%EB%93%A4%EB%A6%AC-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-240x280-%EB%A9%80%ED%8B%B0%EB%B0%94%EC%8A%A4%EC%BC%932%EA%B0%9C-w9juaqo86wj5/",
+      "meta": "물금읍 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "matched"
+    },
+    {
+      "title": "알집 베이비룸 240*280",
+      "price": 250000,
+      "description": "새상품 구매해서 사용했습니다.\n정가 베이비룸 429,000원 제품입니다.\n하자나 빠진 부품 및 오염없습니다.\n중고이다보니 확인하지 못한 눈에 띄지 않는 생활 스크레치가 있을 수 있습니다.\n(*선입금 거래 하시면 2만원 빼드릴게요.)",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202610/1792414844106daf1ddc8444f754dca459cdd1031e259c21280066b1be7591dae947022dd0e1f0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%8C%EC%A7%91-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-240-280-4q8sommeqqar/",
+      "meta": "대야동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "matched"
+    },
+    {
+      "title": "꿈비 하이가드 베이비룸 16p(재당근 아님)",
+      "price": 230000,
+      "description": "꿈비 베이비룸입니다\n실제 사이즈 240x280 로 저희집은 140x240매트 2개 깔았더니 딱 맞았어요\n아기가 기고 걸음마하며 여기 저기 다닐 때 안전하게 지켜주었어요\n올해 5월에 구입했고 집에 반려동물 없습니다\n6개월 사용한거라 상태 좋아요\n남편이랑 소독티슈로 깨끗하게 닦아놓았습니다 \n고정밴드도 세탁 완료 했어요\n바로 사용하시면 돼요\n사이즈 안 맞다고 반품 안 되니 사이즈 확인 꼭 부탁드립니다😊\n✅거리가 있는 분들을 위해 바로구매로 올려놓지만\n적당한 박스가 없어 바로구매/택배는 어려워요\n죄송하지만 오셔서 확인하신 후 구매 부탁드립니다\n\n구성품\n750 가드 7개\n750 도어 1개\n640 가드 8개\n일자 커넥트 12개\n코너 커넥트 4개\n고정밴드 5개",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1794267266956aa40c210b4593345796ca44c29e03f676a6e96b4d4da96c402d0f20b7b0a3be90.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%BF%88%EB%B9%84-%ED%95%98%EC%9D%B4%EA%B0%80%EB%93%9C-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-16p-%EC%9E%AC%EB%8B%B9%EA%B7%BC-%EC%95%84%EB%8B%98-yh73wozyem1b/",
+      "meta": "자양동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "matched"
+    },
+    {
+      "title": "알집 베이비룸 240*280 (매트미포함)",
+      "price": 190000,
+      "description": "재당근입니다. 3개월 사용했어요~\n깨끗합니다 그래도 예민하신 분들은 피해주세요.\n환불x 교환x\n문고리 거래만 합니다.\n계좌이체x 당근페이로 거래합니다.\n\n당근페이로 보내주시면 상세주소 알려드립니다!\n직접 오셔야 할꺼같아요! 바로구매 해주셔도 이 크기의 박스가 없어서 못보내드려요.. 직접 오셔야 합니다!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202610/17930249126507d0f4de2c4f877fe08c898da29a211012dfa7a5311f731d63c2f9383a98201e20.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%8C%EC%A7%91-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-240-280-%EB%A7%A4%ED%8A%B8%EB%AF%B8%ED%8F%AC%ED%95%A8-n6p247rxkvs3/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "matched"
+    },
+    {
+      "title": "알집 우들리 베이비룸 240x280 밀크(상태최상)",
+      "price": 200000,
+      "description": "⭐️⭐️가드만 판매해요 (매트x)⭐️⭐️\n알집 우들리 베이비룸\n작년 25.11.30 새상품 구매후 사용했습니다\n상태최상이며 거의 새제품컨디션입니다\n(하지만 중고품이니 예민하신분은 패스부탁해요)\n\n240*280사이즈 밀크색상\n구성품 모두 포함 (고정끈도 있음)\n\n교환환불불가\n당근페이후, 문고리거래 가능⭐️",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1796257545383058d42113099d1aa1e74215bb28eb2693ab16f12da11e56cda08d11a41c893ec0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%8C%EC%A7%91-%EC%9A%B0%EB%93%A4%EB%A6%AC-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-240x280-%EB%B0%80%ED%81%AC-%EC%83%81%ED%83%9C%EC%B5%9C%EC%83%81-bvqmn7sdiikb/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "matched"
+    },
+    {
+      "title": "아가드 안전문",
+      "price": 80000,
+      "description": "일괄로 판매해요\n사용감 있어요 !\n—————————————————-\n초소형 1개 , 소형 1개 , 일반형 2개 ,\n확장패널 , 패널고정프레임\n————————-재당근——————-\n——————————————————\n28cm 1개 확장패널\n53cm 2개 확장패널\n아가드 플렉스 접이식 ㄱ자 안전문 1개\n——————추가구입————————-\n(벽면 고정장치 하단지지대는 일회성이라 필요하신분은 따로 구매하셔야함- 얼마안해요)\n\n선입금 후 상세주소 알려드려요\n비대면거래 할게요\n\n재당근포함 총 20만원정도 주고 구입했어요\n\n교환, 환불 안됩니다\n예민하신분은 거절해요 🙅🏻‍♀️",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/17936084459690c8e263edcea5423ab1ff2bf6a191c62b042bfcbfd17d4953c3df66eaa8dffd10.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EA%B0%80%EB%93%9C-%EC%95%88%EC%A0%84%EB%AC%B8-pnku338soc4e/",
+      "meta": "분평동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "반려동물 안전 울타리 9p",
+      "price": 7000,
+      "description": "반려동물의 안전한 공간을 만들어주는 펫샵 안전 울타리예요.\n총 9p 구성이며 설치에 필요한 도구와 부속품이 포함되어 있어요.\n집안 곳곳에 맞춤형으로 설치하기에 적합한 제품이에요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/44c07345-b2ae-49bf-a748-29d582cdb06c.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC-%EC%95%88%EC%A0%84-%EC%9A%B8%ED%83%80%EB%A6%AC-9p-txpg73f62axp/",
+      "meta": "신흥2동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "새제품 안전문 L 사이즈",
+      "price": 25000,
+      "description": "프리미엄 안전문 L 사이즈 새제품이에요. \n가로103~110 cm,\n 높이 76cm 규격이며 설치용 부속품도 함께 포함되어 있어요. \n아이나 반려동물의 안전한 공간 분리를 위해 활용하기 좋아요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/c1c3560c-3e46-4b97-9944-3dca23486103.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%83%88%EC%A0%9C%ED%92%88-%EC%95%88%EC%A0%84%EB%AC%B8-l-%EC%82%AC%EC%9D%B4%EC%A6%88-qsn63zeqybh3/",
+      "meta": "동상동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "반려동물 울타리 펜스 12개 세트 베이지",
+      "price": 5000,
+      "description": "반려동물 안전을 위한 울타리 펜스 12개 세트예요\n조립 시 지름 너비 120cm 높이 39cm로 사용 가능해요\n해체 후 드리는 구성이에요\n조립 후 넓은 공간을 확보하고 싶은 보호자님들에게 추천드려요\n조립후 지름너비 120cm 높이 39cm 해체후 드립니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1c11f01e-e62c-465f-bbf9-178d3a844bb3.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%8E%9C%EC%8A%A4-12%EA%B0%9C-%EC%84%B8%ED%8A%B8-%EB%B2%A0%EC%9D%B4%EC%A7%80-xctygdrnh375/",
+      "meta": "내동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "자작나무 원목 울타리",
+      "price": 19000,
+      "description": "자연 그대로의 멋을 담은 자작나무 원목 울타리예요. 다양한 크기의 자작나무 조각들이 모여 아기자기한 분위기를 연출해요. 화분이나 정원 경계에 둘러주면 싱그러운 느낌을 더할 수 있답니다. 감성적인 공간을 꾸미고 싶을 때 활용해보세요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202610/1790826094595ff3779966bf3b89c7cffaa7092ed292dd8b88675725eebf9d64d04145802dd020.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4-%EC%9B%90%EB%AA%A9-%EC%9A%B8%ED%83%80%EB%A6%AC-ry1xy9fc95j4/",
+      "meta": "애월읍 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "강아지 울타리 펜스 세트 강아지집",
+      "price": 25000,
+      "description": "반려동물을 위한 넓은 공간을 만들어 줄 수 있는 울타리 펜스 세트예요. 다양한 형태로 조립 가능하여 원하는 공간에 맞춰 설치할 수 있어요. 튼튼한 소재로 제작되어 안전하게 사용할 수 있답니다. 이 울타리로 반려동물에게 편안하고 안전한 공간을 선물해주세요.\n강아지 집도 새끼때 구매한건데 너무커 버려서 몆번 쓰지도 않아서 완젼 새거나 마찮가지입니다  울타리에 있지 않을려고 해서 보름만에 철거해서 완젼 깨끗합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/3ef84ce0-914c-4a4e-968a-79efbfbe31cc.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%8E%9C%EC%8A%A4-%EC%84%B8%ED%8A%B8-%EA%B0%95%EC%95%84%EC%A7%80%EC%A7%91-u14nsxb8y4uh/",
+      "meta": "신암5동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "화이트 고양이안전문 높은형",
+      "price": 26000,
+      "description": "화이트 프레임에 세로 막대가 있는 안전문\n양쪽 프레임에 고정 장치가 있음 \n가로기본75(연장가능) 연장30\n높이100",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202610/179264001998058f2c4b88eaee8dfb06c2521b13b3d0f42f632abe9612b8177bc5b83983b39ea0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B3%A0%EC%96%91%EC%9D%B4%EC%95%88%EC%A0%84%EB%AC%B8-%EB%86%92%EC%9D%80%ED%98%95-7f34b7xf5cmz/",
+      "meta": "홍천읍 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "알집 베이비룸 안전 펜스 화이트",
+      "price": 10000,
+      "description": "알집 베이비룸 화이트 색상 안전 펜스예요.\n쓰다가 깨진것들 버리고 남은 몇개 있어요~\n추가로 한두개 꼭 필요하잖아요. 또는 깨진거 교체하세요~ \n밑에 받침도 여러개 있습니다~ 저희는 4개 붙여서 사진처럼 사용하고 있어요~ 강아지 있는집도 괜찮을거 같아요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797088987187f45b18e4d94fc3480fc50695629718ff777583affcb1ed239467f2aebaf43ada0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%8C%EC%A7%91-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EC%95%88%EC%A0%84-%ED%8E%9C%EC%8A%A4-%ED%99%94%EC%9D%B4%ED%8A%B8-1z4oi57sofx6/",
+      "meta": "구로동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "매직펜스 강아지 울타리 12개",
+      "price": 4000,
+      "description": "반려견을 위한 안전한 공간을 만들어 주세요. 퍼미 매직펜스 강아지 울타리 12개 세트입니다. 튼튼한 소재로 제작되어 안정감 있으며, 원하는 형태로 자유롭게 설치 가능해요. 깔끔한 디자인으로 어느 공간에나 잘 어울립니다. 반려견에게 편안하고 안전한 환경을 선물해주세요.\n\n구매후 1주일 사용\n보관중입니다. \n\n모양은 자유롭게 변경가능\n\n싸게 가져가셔요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202610/1462379116d00486e46f2689825d664da001b67fdd85862f1ca0e95d1197a8a4_0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A7%A4%EC%A7%81%ED%8E%9C%EC%8A%A4-%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-12%EA%B0%9C-c6cjja45etef/",
+      "meta": "상일동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아가드 유아 안전문 화이트",
+      "price": 30000,
+      "description": "아이의 안전을 위해 사용하는 아가드 유아 안전문이에요.\n깔끔한 화이트 색상으로 집안 인테리어와 잘 어울려요.\n문틈 사이로 아이가 지나가지 못하게 안전하게 막아줘요.\n안전한 공간 분리가 필요한 분들에게 추천해요.\n갈현동은 문고리거래,서초동은 직거래만 진행합니다/바로구매가 싫으신분들은 결제를 하시고 채팅 남겨주시면 다른 거래방법으로 진행하겠습니다/환불❌️",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17970854875196de2b49d6cb5775619a755d0e3b81781811de65cf71272dfeeac2d20c4134a340.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EA%B0%80%EB%93%9C-%EC%9C%A0%EC%95%84-%EC%95%88%EC%A0%84%EB%AC%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-h9h5kpdcr1au/",
+      "meta": "서초동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "어뜌 6세대 롤 스크린 안전문 베이지/화이트",
+      "price": 50000,
+      "description": "어뜌 6세대 롤 스크린 안전문이에요.\n베이지와 화이트 색상으로 구성되어 있어요.\n공간을 깔끔하게 분리하기에 적합해요.\n아이들이나 반려동물이 있는 가정에 유용해요.\n\n쿠팡에서 구매해놓고 안까서 미개봉 새상품입니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17971353816546d7f0a554cc9120552807ab8a10e6c5e41536949d4610ec3a0366fcbd353735c0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%96%B4%EB%9C%8C-6%EC%84%B8%EB%8C%80-%EB%A1%A4-%EC%8A%A4%ED%81%AC%EB%A6%B0-%EC%95%88%EC%A0%84%EB%AC%B8-%EB%B2%A0%EC%9D%B4%EC%A7%80-%ED%99%94%EC%9D%B4%ED%8A%B8-mdzk74omc7dr/",
+      "meta": "방배본동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "블랙 반려동물 및 유아 안전문",
+      "price": 10000,
+      "description": "블랙 색상의 깔끔한 디자인으로 제작된 안전문이에요. 반려동물이나 아이들의 이동을 제한하는 용도로 사용하기 좋아요. 튼튼한 프레임과 세로 창살 구조로 되어 있어요. 공간을 분리할 때 유용하게 활용할 수 있어요.\n\n사이즈 참고해 주세요.\n실사용 얼마 안 돼요.\n문고리 거래 원합니다^^\n\n중고 특성상 교환 및 환불 불가합니다.\n예민하신 분 패스바랍니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/168fe906-617e-4929-8f18-a3a8a3c45b12.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B8%94%EB%9E%99-%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC-%EB%B0%8F-%EC%9C%A0%EC%95%84-%EC%95%88%EC%A0%84%EB%AC%B8-436kw6utavmi/",
+      "meta": "부여읍 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아이보리 반려동물 울타리",
+      "price": 5000,
+      "description": "반려동물 안전을 위한 아이보리 색상 울타리예요. 사진 속 제품은 총 10개로 구성되어 있어요. 깔끔한 디자인이라 집안 인테리어와도 잘 어울려요. 반려동물의 활동 범위를 안전하게 나누어 줄 수 있어요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/a6f71424-00a7-43bd-bbf0-e42208c91c32.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%EB%B3%B4%EB%A6%AC-%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC-%EC%9A%B8%ED%83%80%EB%A6%AC-cjpyuh392v68/",
+      "meta": "광안동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "이지슬라이드 유아'반려동물 안전문 75~85cm(미사용 새상품)",
+      "price": 30900,
+      "description": "이지슬라이드 안전문 일반형 \"화이트 색상\" 입니다.\n\n구매 후 개봉만 하고 실제 사용하지 않은 새상품이며, 기존 제품 박스도 보유하고 있습니다.\n\n[상품 정보]\n- 제품명 : 이지슬라이드 안전문 일반형(아가드)\n- 색상 : 화이트\n- 설치 가능 폭 : 75~85cm\n- 상품 상태 : 개봉 후 미사용\n\n유아 및 반려동물의 출입 제한용으로 활용하기 좋습니다.\n\n구매 전 설치할 공간의 가로 폭을 확인해 주세요.\n\n[거래 안내]\n- 비대면 문고리 거래 가능합니다.\n- 바로구매 가능합니다.(택배비 구매자 부담)\n- 환불,반품 안됩니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/061e455f-cadf-43c1-945c-29ff9feeb57c.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9D%B4%EC%A7%80%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C-%EC%9C%A0%EC%95%84%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC-%EC%95%88%EC%A0%84%EB%AC%B8-75-85cm-%EB%AF%B8%EC%82%AC%EC%9A%A9-%EC%83%88%EC%83%81%ED%92%88-dmztbbjbqbmk/",
+      "meta": "한림읍 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "베이지 조립식 강아지 울타리",
+      "price": 4000,
+      "description": "베이지 색상의 조립식 강아지 울타리예요. 여러 개를 연결해서 사용할 수 있는 형태예요. 반려동물 공간을 분리하거나 안전한 울타리를 만들 때 유용해요.\n\n딱 3주 사용한 울타리 판매합니다!\n다만 고정하는 핀이 10개있네요\n10개로도 사용하는데 지장은 없어서 사용했으나 \n이점 감안해서 조금 더 저렴하게 판매합니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797084764117f9665aed87a668dd9e5c74d93a433f130153b5a07a1c7f67dafc59ad740c67960.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B2%A0%EC%9D%B4%EC%A7%80-%EC%A1%B0%EB%A6%BD%EC%8B%9D-%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-7psmyezx9dy6/",
+      "meta": "하단동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "강아지 울타리 22개 팝니다.",
+      "price": 10000,
+      "description": "최근에 당근에서 구매했는데 개인 사정으로 강아지를 키우지 못하게 되어 사용하지 않고 내놓습니다.\n\n- 총 22개입니다.\n- 같은 제품인데 일부 색상이 살짝 다른 부분이 있습니다. (사용에는 전혀 이상 없습니다)\n- 개수가 있어 직거래 희망합니다.\n\n편하게 채팅 주세요!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/d369f5af-1360-45af-b881-f20625744f49.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-22%EA%B0%9C-%ED%8C%9D%EB%8B%88%EB%8B%A4-42ugyt4mzqmt/",
+      "meta": "웅동2동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "강아지 애견 울타리 12p",
+      "price": 7000,
+      "description": "하나는 처음부터 붙어있던 스티커를 떼다가 남은 끈끈이 자국 때문에 테이프로 붙여서 사용했습니다 사용하는데 문제는 없습니다\n총 12개 입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1796795982588da514f2d9fd783cd8d86f7db15ad426ba35b55f8573a235f3313107aa3a797c10.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B0%95%EC%95%84%EC%A7%80-%EC%95%A0%EA%B2%AC-%EC%9A%B8%ED%83%80%EB%A6%AC-12p-x3uxjck2moow/",
+      "meta": "당산동5가 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "화이트 고양이 강아지 펜스 안전문",
+      "price": 10000,
+      "description": "깔끔한 화이트 색상의 안전문이에요. 설치를 위한 고정 나사 부속품이 함께 포함되어 있어요. 애완동물이 있는 가정에서 공간을 분리할 때 유용해요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797082808902b206484e87c5b5be840f3f9212b8d04df1b07263391089970c063d69bcd7a0d20.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B3%A0%EC%96%91%EC%9D%B4-%EA%B0%95%EC%95%84%EC%A7%80-%ED%8E%9C%EC%8A%A4-%EC%95%88%EC%A0%84%EB%AC%B8-b87foja6mhhn/",
+      "meta": "동삼제1동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "딩동펫 강아지 투명 울타리 소형 11P",
+      "price": 10000,
+      "description": "11P 있습니다\n딩동펫 브랜드의 투명한 강아지 울타리예요. 소형 사이즈로 구성되어 있으며 투명한 소재라 반려동물이 답답해하지 않아요. 울타리 패널과 연결 부품들이 포함되어 있어요. 반려동물의 안전한 공간을 만들어주기 좋아요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/5339987a-818c-4d69-bf76-a95c84847108.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%94%A9%EB%8F%99%ED%8E%AB-%EA%B0%95%EC%95%84%EC%A7%80-%ED%88%AC%EB%AA%85-%EC%9A%B8%ED%83%80%EB%A6%AC-%EC%86%8C%ED%98%95-11p-jn2rqztvyh8c/",
+      "meta": "천호동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "분리형 애견펜스",
+      "price": 9000,
+      "description": "한번 조립해보고 사용하려다 사용 못했어요 ㅜㅜ\n대곡에서 거래가능해요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/03c7888c-b127-4158-97c1-e72353e690b4.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B6%84%EB%A6%AC%ED%98%95-%EC%95%A0%EA%B2%AC%ED%8E%9C%EC%8A%A4-7vadwzmimara/",
+      "meta": "대곡동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "강아지 울타리 펜스24개 10000원",
+      "price": 10000,
+      "description": "노란색 11개와 핑크색 12개로 구성된 애견 울타리예요. 조립식이라 원하는 모양으로 자유롭게 설치할 수 있어요. \n\n강아지 울타리 24개입니다. 노란색 11개 그리고 사진 첨부한 쿠팡에서 파는 핑크색 12개 핑크색은 새 것입니다. \n\n노란색도 상태는 아주 좋고 세워두기만 했기 때문에 먼지가 좀 묻은거 외엔 바로 쓰시면 됩니다\n\n구매하시는 분께 강아지 배변 패드 약30장 다 드리겠습니다.\n\n문고리 거래원해요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/398c82c7-210c-4bef-b512-a65064c2e56b.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%8E%9C%EC%8A%A424%EA%B0%9C-10000%EC%9B%90-3i9jc52jh7b6/",
+      "meta": "진접읍 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아이팜 웰 베이비룸 화이트 총 24장 (20장+중간중간 길이 맞추는 연결여분4장)",
+      "price": 100000,
+      "description": "국내제작 아이팜 베이비룸 가드 혹은\n울타리 펜스 일괄 판매합니다\n쿠팡에서 장당 89000으로 올라와 있네요.!\n\n총 24장 (20장+중간중간 길이 맞추는 연결여분4장)입니다. 흰색과 회색 사이사이 넣는 구성이에요! 상태 아주 좋습니다(보시면 아실거에요)\n집 사진보시면 거실 테두리 풀사이즈로 사용가능합니다!!^^",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797088903507a71d4cbd74e66d96a9f2e555bf7b4042e04ac1d9765266c26299616e14a331ff0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8C%9C-%EC%9B%B0-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%B4%9D-24%EC%9E%A5-20%EC%9E%A5-%EC%A4%91%EA%B0%84%EC%A4%91%EA%B0%84-%EA%B8%B8%EC%9D%B4-%EB%A7%9E%EC%B6%94%EB%8A%94-%EC%97%B0%EA%B2%B0%EC%97%AC%EB%B6%844%EC%9E%A5-nf7ehxwjt7m5/",
+      "meta": "구산동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "안전문 화이트 대형",
+      "price": 14000,
+      "description": "화이트 색상 유아 안전문이에요. 아이들의 안전한 활동 범위를 설정하기에 적합한 구성이에요. 깔끔한 디자인으로 집안 인테리어와도 잘 어우러져요.\n\n새상품이예요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/6c09d58e-68ca-410a-9ccc-c9d19df87c6d.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%88%EC%A0%84%EB%AC%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-%EB%8C%80%ED%98%95-7a5bm8zyomme/",
+      "meta": "신월동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루보 원목 아기 안전문 화이트",
+      "price": 15000,
+      "description": "따뜻한 느낌의 원목과 화이트 프레임이 조화로운 안전문이에요. 아이의 안전을 지켜주는 튼튼한 원목 소재로 제작되었어요. 깔끔한 디자인이라 집안 인테리어와도 잘 어울려요. 중형하나 소형하나 연장패널있어요 중형 10000, 소형 5000, 연장패널 개당5000, 일괄 25000 사용감있어요 딸이사용",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1796385191030e143d42c613b032f367ce2d18f7319c2ba27eb90fec4f8b3dfada3da64c2ffed0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%B3%B4-%EC%9B%90%EB%AA%A9-%EC%95%84%EA%B8%B0-%EC%95%88%EC%A0%84%EB%AC%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-xqm5fo2ocpdk/",
+      "meta": "광양읍 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "강아지 울타리 팔아요",
+      "price": 25000,
+      "description": "필요시 분해 해서 드려요\n새거에요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/179705474691739a838ce87625ab5d1563d137dbd3845d87d765df093c29007f36702a6f3092b0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%8C%94%EC%95%84%EC%9A%94-jh455or7b8vg/",
+      "meta": "인계동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "꿈비 울타리(12p)",
+      "price": 100000,
+      "description": "28만원 정도에 구매하여 1년 정도 사용했습니다.\n총 12p 이고 문1개 포함입니다.\n\n피스 빼서 더 작게도 만들 수 있습니다.\n사이즈는 사진 참고 부탁드려요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202610/1792987370942378ecc0440884fcfb8d21e7d10918f20419be1ab358db3bb77ec7f5db088f7a80.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%BF%88%EB%B9%84-%EC%9A%B8%ED%83%80%EB%A6%AC-12p-6rpc44utawfm/",
+      "meta": "상도동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루보 안전문 판매",
+      "price": 20000,
+      "description": "루보 안전문 판매합니다 한 6개월 사용하고 창고에 넣어 두었던 제품입니다 \n구성품은 구매한 이력 참고 부탁드립니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/bc587e7d-a31e-432f-8c86-7babb52f6473.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%B3%B4-%EC%95%88%EC%A0%84%EB%AC%B8-%ED%8C%90%EB%A7%A4-pccbbix77dnd/",
+      "meta": "향정동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아가드 안전문 화이트",
+      "price": 30000,
+      "description": "아가드 브랜드의 화이트 색상 안전문이에요. 높이는 79cm이며 설치 공간에 따라 조절이 가능해요. 아이의 안전을 위해 현관이나 주방 입구에 설치하기 좋아요\n\n화이트 일반형 75-85cm\n           확장패널 20cm 1개 45cm 1개\n\n부품 다있는데 문열었을때 고정만 안되요 ㅠㅠㅠ\n문고리 거래 원해요\n선입금⭕️ 반품❌",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797132267553034f85cec1e1854d7713c9137b9e0fbae87df857d82aaa6eda31715e8f7bb5f90.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EA%B0%80%EB%93%9C-%EC%95%88%EC%A0%84%EB%AC%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-6d9ond3ywada/",
+      "meta": "능곡동 · 바로구매",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "화이트 유아 안전문",
+      "price": 10000,
+      "description": "아이들의 안전을 위해 사용하는 화이트 색상의 안전문이에요. 튼튼한 프레임과 깔끔한 디자인으로 구성되어 있어요. 집안 곳곳에 설치하여 공간을 분리하기에 적합해요.널비80ᆢ90높이75나오네요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/cb338a69-4963-457b-a62e-82c15acc9f8b.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%9C%A0%EC%95%84-%EC%95%88%EC%A0%84%EB%AC%B8-gq4dbp3dby33/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루보 아기 안전문",
+      "price": 20000,
+      "description": "루보 아기 안전문이에요. \n구성품 사진 참조요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/179712465563049325e07a54a1703512eb1f1ade17529fbcf9807b498514a89e5b95c0fa7523b0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%B3%B4-%EC%95%84%EA%B8%B0-%EC%95%88%EC%A0%84%EB%AC%B8-nfhetkfv6i4n/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "반려견 강아지 울타리 화이트 미개봉 새것",
+      "price": 9000,
+      "description": "PP 폴리프로필렌 소재로 제작된 화이트 컬러 울타리에요. 별도의 도구 없이도 원하는 크기와 모양으로 간편하게 조립할 수 있어요. 자동 잠금 기능이 있는 연결고리가 있어 안전하게 사용 가능해요. 반려동물의 공간을 깔끔하게 분리하기 좋아요.\n\n사용한적 없는 새거에요!\n\n가오홈플러스\n오투그란데 아파트\n산내초등학교\n원하시는 곳에서 거래 가능합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797090248175bc3ad2a5beacc764e7fcbcdf9564dd1a7131e5b61348ed1a0852cbd2dbd659ec0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B0%98%EB%A0%A4%EA%B2%AC-%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%99%94%EC%9D%B4%ED%8A%B8-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EA%B2%83-u6o6e37wbbjw/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "강아지 울타리 펜스",
+      "price": 45000,
+      "description": "아이들 베이비룸같은 펜스예요.\n점프력 좋은 저희 강아지도 탈출하기 어려운 높이고 이중잠금 기능 있어요. \n바닥엔 뽁뽁이 까지 부착되어 있어 특별한 연결고리 없이 세워집니다.\n거실 모양에 따라 더 정사각형으로 길게 직사각형으로 가능하고 강아지들은 울타리가 있으면 안정감을 느낀다고합니다.\n저희는 집이 좁아서 판매해요.\n깨지거나 사용감 느껴지지 않을정도로 워낙 제품이 견고하게 나왔어요.\n저희는 10만원 넘게 주고 구입했어요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202609/9324b112-4eab-4c2e-88ed-5bec4ba2ce06.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%8E%9C%EC%8A%A4-78cd7ujmqyvf/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "베이비룸 아기 울타리 안전가드 그레이",
+      "price": 25000,
+      "description": "아이들이 안전하게 놀 수 있는 베이비룸이에요. 구성품은 울타리 본체와 조립용 프레임 봉이 모두 포함되어 있어요. 깔끔한 그레이 색상이라 집안 인테리어와도 잘 어울려요. 아이만의 아늑한 놀이 공간을 만들어주기 좋아요.\n\n완전 미사용 단순개봉입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1794889866671df40bbc99d2212f3988181cf9dd9a3d10effa3a2a307bc4ec798cfc873144d910.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EC%95%84%EA%B8%B0-%EC%9A%B8%ED%83%80%EB%A6%AC-%EC%95%88%EC%A0%84%EA%B0%80%EB%93%9C-%EA%B7%B8%EB%A0%88%EC%9D%B4-q4jiemidsuuu/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루보 네이처 원목 아기 안전문",
+      "price": 15000,
+      "description": "폭넓은곳에 가능한 안전문이예요!\n저희집 현관폭이 1400이넘는데도 가능했습니다!!!!\n저렴하게 빨리가져가주셨으면 합니다!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/117971f6-a4e7-4385-bf7a-397f5fdf7d7e.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%B3%B4-%EB%84%A4%EC%9D%B4%EC%B2%98-%EC%9B%90%EB%AA%A9-%EC%95%84%EA%B8%B0-%EC%95%88%EC%A0%84%EB%AC%B8-y6uw774xab77/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "플로르미 매직펜스 강아지 울타리 그레이",
+      "price": 10000,
+      "description": "플로르미 매직펜스 강아지 울타리 그레이 색상이에요. 사진에서 보이는 것처럼 여러 개의 패널로 구성되어 있어요. 반려동물의 안전한 공간을 만들어주기에 적합해요. 공간에 맞춰 자유롭게 설치할 수 있는 제품이에요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/305603e5-1506-4a17-a753-5b46d363dcd5.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%94%8C%EB%A1%9C%EB%A5%B4%EB%AF%B8-%EB%A7%A4%EC%A7%81%ED%8E%9C%EC%8A%A4-%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-%EA%B7%B8%EB%A0%88%EC%9D%B4-awbjv2e5qmv5/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "라이프프랜스 강아지 투명 울타리 두세트",
+      "price": 20000,
+      "description": "반려동물을 위한 투명 울타리 두 세트예요. 혼합색상 구성이며 대형 사이즈로 되어 있어요. 반려동물의 활동 공간을 깔끔하게 분리하기 좋아요.\n\n한 세트에 8개 입니다.\n두 세트라서 16개 일괄 드려요\n구매 비용 4만원 이였는데\n\n두세트 2만원에 판매합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/d06d98be-d5d9-41f5-bd59-94694d43c7c6.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%9D%BC%EC%9D%B4%ED%94%84%ED%94%84%EB%9E%9C%EC%8A%A4-%EA%B0%95%EC%95%84%EC%A7%80-%ED%88%AC%EB%AA%85-%EC%9A%B8%ED%83%80%EB%A6%AC-%EB%91%90%EC%84%B8%ED%8A%B8-w38yr7ccfug1/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루보 원목 유아 안전문 가드",
+      "price": 9000,
+      "description": "깔끔한 화이트 프레임과 따뜻한 원목 소재가 조화로운 안전문이에요. 설치에 필요한 고정 부속품들이 함께 포함되어 있어요. 아이가 있는 집에서 공간을 분리할 때 유용하게 사용하기 좋아요.\n부품 4개 다있고 양쪽,상하 끼운뒤 조이면 틈이 좁혀지면서 사용하시면됩니다.\n가로 약 73.5 세로 60",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/cd15206f-dda4-41cb-b274-0c3fd072e024.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%B3%B4-%EC%9B%90%EB%AA%A9-%EC%9C%A0%EC%95%84-%EC%95%88%EC%A0%84%EB%AC%B8-%EA%B0%80%EB%93%9C-ny8fizmhdnv6/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "(미개봉 새상품) 어듀 아기 안전 울타리 6세대",
+      "price": 58000,
+      "description": "어듀 아기 안전 울타리 6세대 판매해요. 튼튼하고 안전하게 아이를 지켜줄 수 있어요. 설치가 간편해서 어디든 활용하기 좋아요. 아이가 있는 집이라면 꼭 필요한 아이템이에요~~\n\n미개봉 새상품입니다 전 집에 설치하려다 이사해서 배송 온 박스 그대로에요 ^^",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1793810585120d19a50cd80e1b650608aa81761b73da2c773ff8a7847150386753bec456ebe230.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-%EC%96%B4%EB%93%80-%EC%95%84%EA%B8%B0-%EC%95%88%EC%A0%84-%EC%9A%B8%ED%83%80%EB%A6%AC-6%EC%84%B8%EB%8C%80-4c5e4r7seut8/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "반려견 울타리 판매  위에꺼1.5 밑에꺼 1.0 일괄2.0",
+      "price": 20000,
+      "description": "반려견을 위한 화이트 색상의 안전문 울타리예요. 가로 길이는 75~120cm까지 조절 가능한 대형 사이즈이며 철제 소재로 제작되었어요. 깔끔한 디자인으로 집안 어디에나 잘 어울려요.\n\n\n일괄2만원입니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1795341188309536336202d35534eef18184c2995a0f53f2a1993a8189164d9df08495046ab9d0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B0%98%EB%A0%A4%EA%B2%AC-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%8C%90%EB%A7%A4-%EC%9C%84%EC%97%90%EA%BA%BC1-5-%EB%B0%91%EC%97%90%EA%BA%BC-1-0-%EC%9D%BC%EA%B4%842-0-19p2nbvgzhyb/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "미카 원목 아기 안전문",
+      "price": 30000,
+      "description": "따뜻한 느낌의 원목 소재로 제작된 아기 안전문이에요. \n화이트 프레임과 원목 살이 조화롭게 구성되어 있어요. \n아이의 안전을 지키면서 인테리어와도 잘 어울립니다.\n안전문 포함 8p(거치대 2개 포함), 사이즈 사진 참고\n(하자: 안전문은 많이 사용하여 작동이 잘 되지 않아 새 상품 구매 하시는걸 권해드립니다, 원하시면 드리고 아니면 빼고 드리겠습니다. 그리고 연결 부품(못) 떨어진 부분이 있어 고정하여 사용하셔야 합니다.)\n하자로 인해 저렴하게 올립니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1795915837274cc690780265d61fe63772bedb5a345a1d8252ee6d3a5df55d94c74a822d0eccd0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EC%B9%B4-%EC%9B%90%EB%AA%A9-%EC%95%84%EA%B8%B0-%EC%95%88%EC%A0%84%EB%AC%B8-jr21dtf8o7xe/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "화이트 강아지 철제 울타리 펜스",
+      "price": 25000,
+      "description": "반려동물을 위한 튼튼한 철제 울타리예요.\n화이트 색상으로 깔끔하게 구성되어 있어요.\n공구 없이도 간편하게 설치가 가능해요.아이보리 \n안전한 울타리가 필요한 분들에게 적합해요.\n\n도어2개, 펜스 5개로 구성되어 전면에 도어 2개설치하고 칸막이 1개 설치하면 2마리를 분리하여 관리할수있습니다\n\n미사용입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/5b136574-77c5-4335-9df3-7b4f44e75965.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B0%95%EC%95%84%EC%A7%80-%EC%B2%A0%EC%A0%9C-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%8E%9C%EC%8A%A4-xfaoz9umun9y/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루보 원목 아기 안전문 화이트 우드(대형+중형)",
+      "price": 50000,
+      "description": "루보 브랜드의 원목 아기 안전문이에요. 화이트 프레임과 내추럴한 우드 살로 구성되어 있어요. 아이가 있는 집에서 안전하게 사용하기 좋아요.\n\n부속품 있음 사진: 논슬립 연장패드 2p, 안전문 스텝발판\n대형 중형 일괄판매",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17965255887965f5e2397fce7813cd75c04f9b37dba9992720480276440373f5399efe88536a40.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%B3%B4-%EC%9B%90%EB%AA%A9-%EC%95%84%EA%B8%B0-%EC%95%88%EC%A0%84%EB%AC%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%9A%B0%EB%93%9C-%EB%8C%80%ED%98%95-%EC%A4%91%ED%98%95-vo71g9pv1xpi/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "금속 메쉬 케이지 철제 울타리",
+      "price": 350000,
+      "description": "010  7104  2846 \n금속 소재로 제작된 메쉬 형태의 케이지예요. 철제 프레임과 그물망으로 구성되어 있어 튼튼해요. 야외나 농장 등에서 용도에 맞춰 활용하기 좋아요. 넓은 공간 확보가 필요한 분들에게 추천해요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/6a40adcd-1d42-416f-8e47-ce01214cb244.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B8%88%EC%86%8D-%EB%A9%94%EC%89%AC-%EC%BC%80%EC%9D%B4%EC%A7%80-%EC%B2%A0%EC%A0%9C-%EC%9A%B8%ED%83%80%EB%A6%AC-pn58ocqduntk/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "반려동물 울타리 12p",
+      "price": 5000,
+      "description": "강아지 울타리 2주도 사용안했어요 ~\n\n강아지가 자꾸 넘어와서 더 높은걸로 교체해줘서 판매합니다\n\n직거래 가능이고, 문고리 거래 가능입니다\n\n병방초등학교 근처에요\n\n현금이나 당근페이로만 거래합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/130c896d-8656-4474-884f-ddab6fe01955.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC-%EC%9A%B8%ED%83%80%EB%A6%AC-12p-wti9o1y1eany/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아가드 유아 안전문 화이트",
+      "price": 90000,
+      "description": "아이의 안전을 위해 필요한 아가드 안전문이에요. 깔끔한 아이보리 색상으로 집안 어디에나 잘 어울려요. 구성품은 사진 속 제품과 동일해요. 안전한 공간을 만드는 데 도움을 줄 거예요.상태 깨끗하고 좋습니다\n10cm 1개\n45cm 1개\n80cm 4개\n65cm 안전문 1개 악세사리 다 있습니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17971238203151360be5652b019b989f65fdfa19cb4e22a0024c51355cf6ec9e4b90730a4d8c50.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EA%B0%80%EB%93%9C-%EC%9C%A0%EC%95%84-%EC%95%88%EC%A0%84%EB%AC%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-y1gudb35d9yx/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루보 네이처 원목 아기 안전문",
+      "price": 14000,
+      "description": "내추럴한 원목 소재와 화이트 프레임이 조화로운 아기 안전문이에요. 아이의 안전을 지켜주는 튼튼한 원목 살로 구성되어 있어요. 깔끔한 디자인으로 집안 인테리어와도 잘 어우러져요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/e579ac43-7795-4d12-bd6c-7bb5a724329b.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%B3%B4-%EB%84%A4%EC%9D%B4%EC%B2%98-%EC%9B%90%EB%AA%A9-%EC%95%84%EA%B8%B0-%EC%95%88%EC%A0%84%EB%AC%B8-y8bo4tnriv21/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "강아지 울타리 펜스 12개 자동급식기",
+      "price": 10000,
+      "description": "반려견 공간 분리에 활용하기 좋은 그레이 색상 울타리예요. 조립식 구조~~\n전부12개여요\n자동급식기도 같이\n드려요\n12개잇고\n높낮이 조절데요\n넓이도~~",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/697299e3-102c-4b54-9754-057c5842d051.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B0%95%EC%95%84%EC%A7%80-%EC%9A%B8%ED%83%80%EB%A6%AC-%ED%8E%9C%EC%8A%A4-12%EA%B0%9C-%EC%9E%90%EB%8F%99%EA%B8%89%EC%8B%9D%EA%B8%B0-cy1d22ic4dcb/",
+      "meta": "빛가람동",
+      "matched_keyword": "울타리",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "유아용 베이비룸 화이트",
+      "price": 100000,
+      "description": "아이들이 안전하게 놀 수 있는 베이비룸이에요. 화이트와 옐로우 컬러 조합으로 깔끔한 디자인이에요. 다양한 장난감과 볼풀 공이 함께 포함되어 있어요. 아이들의 놀이 공간으로 활용하기 좋아요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797074527927f8cc593044ebdfef8e274494cc32d732554914315d269f7374c4c76c5056440b0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9C%A0%EC%95%84%EC%9A%A9-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-o3occsuycrtz/",
+      "meta": "율곡동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "리틀라이프 베이비룸(10p)",
+      "price": 60000,
+      "description": "25년 10월 14일 A급으로 당근해왔는데 사용하지 않아서 재판매합니다..! 설치도 안해봐서 당근해온 그대로입니다. 전 판매자분이 게시글을 내려서 디테일 사진이 없습니다. 육안으로 큰 하자 없지만 미세한 생활감이나 색바램등 있을 수 있어서 저렴히 판매합니다..!\n예민하지 않고 쿨거래 해주실 분만 챗주세용~\n\n링크\nhttps://www.mylittletiger.co.kr/25780\n\n*많은 분들 보시라도 바로구매 열었습니다. 직거래만 가능해요!!!!!!!!!!!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/179353546497529cc8af35f0dc037e8c104db587b72a5c0f9688ebc30572ffe245a579f5e2d630.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A6%AC%ED%8B%80%EB%9D%BC%EC%9D%B4%ED%94%84-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-10p-ijhpn6n2xugb/",
+      "meta": "능곡동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "카라즈 리프 베이비룸 단품 베이지 65cm 4p",
+      "price": 50000,
+      "description": "리프 베이비룸 단품 베이지 색상이에요.\n가로 65cm 사이즈의 단품 구성입니다.\n깔끔한 디자인으로 아이 방에 배치하기 좋아요. \n저희집은 거실에 두고 쓰는데 매트랑 사이즈가 좀 안 맞아서 76으로 다시 구매하느라 65는 팝니다 ❗️❗️\n하자 없고 생활감 있어요.\n문 포함❌️\n채팅주세요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/879a9065-b23c-47d4-bc94-181d71d7d57d.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%B9%B4%EB%9D%BC%EC%A6%88-%EB%A6%AC%ED%94%84-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EB%8B%A8%ED%92%88-%EB%B2%A0%EC%9D%B4%EC%A7%80-65cm-4p-1qq6qrqent8y/",
+      "meta": "신방동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아이팜 베이비룸 화이트 8p",
+      "price": 20000,
+      "description": "아이팜 베이비룸 화이트 8p\n문고리 거래 희망합니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797035815732bb72a78f7c6eee09670db9bf7d0a7ebf99fbd951a6362f23ee48efb14d2bd4c80.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8C%9C-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-8p-pkocksf9a8t2/",
+      "meta": "관양1동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "베베코지 접이식 휴대용 베이비룸 아이보리",
+      "price": 45000,
+      "description": "베이비룸입니다 \n부모님 댁이나 여행 갈 때 사용하려고 구매했는데, 실 사용은 2 회 입니다.\n구매하고 옷 방에 보관만 하고 있었어요\n둘째 사용 하려고 가지고 있었는데 사용하지 않을 것 같아 판매합니다\n\n파우치는 트렁크에 넣고 빼면서 생긴 얼룩이 있습니다\n그러나 아기가 사용하는 베이비룸에는 연결 봉이나 시트에 전혀 오염 없이 깨끗합니다 \n\n\n가로 110cm, 세로 110cm, 높이 69cm 사이즈로 구성되어 있어요. 모기장 포함 구성입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17971222374351d24bc866819a2398b0c0d7e163c10ab60c82ca517675f235e568e0d95a0e0cc0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B2%A0%EB%B2%A0%EC%BD%94%EC%A7%80-%EC%A0%91%EC%9D%B4%EC%8B%9D-%ED%9C%B4%EB%8C%80%EC%9A%A9-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EC%95%84%EC%9D%B4%EB%B3%B4%EB%A6%AC-4zshhw8sb9qd/",
+      "meta": "오창읍 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "카라즈 리프 베이비룸 화이트 그레이",
+      "price": 55000,
+      "description": "카라즈 리프 베이비룸 화이트 그레이색상 섞여있어요. 아이 안전을 위한 가드 형태로 구성되어 있어요. 깔끔한 디자인이라 집안 분위기와 잘 어우러져요.\n\n72 벽 12개  \n72 문 3개 \n52 벽 3개\n\n네고❌ 환불❌반품❌찔러보기❌\n육아중이어서 문고리거래합니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17967995701511609cd7b7bbed28b65a0ce965aaadc95c795bf53be0787ac7ad62864274f4f8c0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%B9%B4%EB%9D%BC%EC%A6%88-%EB%A6%AC%ED%94%84-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B7%B8%EB%A0%88%EC%9D%B4-uf7774y5mxxv/",
+      "meta": "영등포동7가 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "도노도노 튼튼 밀림방지 베이비룸 베이지",
+      "price": 190000,
+      "description": "도노도노 베이비룸과 올핏매트 구성이에요. 베이지 색상으로 깔끔하게 사용할 수 있어요. 아이가 안전하게 놀 수 있는 넓은 공간을 제공해요. 아기 놀이 공간으로 활용하기 좋아요.\n\n사용감은 있습니다만 크게 하자는 없어요.\n사용감있어서 저렴히 판매합니다\n32평대 거실에 저만큼 찹니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/2beca556-fb27-4ac0-b614-67f743bf917b.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%8F%84%EB%85%B8%EB%8F%84%EB%85%B8-%ED%8A%BC%ED%8A%BC-%EB%B0%80%EB%A6%BC%EB%B0%A9%EC%A7%80-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EB%B2%A0%EC%9D%B4%EC%A7%80-wvdv4g36ub2e/",
+      "meta": "지곡면 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "베베코지 접이식 베이비룸 베이지",
+      "price": 50000,
+      "description": "베베코지 브랜드의 접이식 베이비룸이에요. 부드러운 베이지 색상이며 전용 보관 가방이 포함되어 있어요. 아이가 안전하게 놀거나 쉴 수 있는 공간으로 활용하기 좋아요.\n여행가서 베이비룸으로 쓴거라 실사용기간많지않아요\n-비대면거래\n-환불❌ \n-예민맘❌",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797057287590695570bfe0526c90efb1078c16d65df66912c95d0409f00d49dedc071fda04680.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B2%A0%EB%B2%A0%EC%BD%94%EC%A7%80-%EC%A0%91%EC%9D%B4%EC%8B%9D-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EB%B2%A0%EC%9D%B4%EC%A7%80-z8d3juaw9f3u/",
+      "meta": "장유3동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "새거)코넘 베이비룸 미니 베이지",
+      "price": 50000,
+      "description": "코넘 브랜드의 휴대용 울타리 베이비룸 미니 모델이에요. 베이지 색상이며 가로 150cm, 세로 65cm 사이즈예요. 스테인리스 볼과 브라켓 등 구성품이 포함되어 있어요. 아이만의 아늑한 공간을 만들어주기 좋아요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/65ddce2d-f8e3-4a75-992b-4bd30ee8c2e8.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%83%88%EA%B1%B0-%EC%BD%94%EB%84%98-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EB%AF%B8%EB%8B%88-%EB%B2%A0%EC%9D%B4%EC%A7%80-cs596g46fjgd/",
+      "meta": "조치원읍 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "베이비룸 안전 가드 화이트 그레이",
+      "price": 45000,
+      "description": "아이 안전을 위한 베이비룸 울타리예요. 화이트와 그레이 색상이 섞여 있어 깔끔해요. 다양한 공간에 맞춰 배치하기 좋아요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1cf212ae-3f55-4aba-865f-4b87109284d3.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EC%95%88%EC%A0%84-%EA%B0%80%EB%93%9C-%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B7%B8%EB%A0%88%EC%9D%B4-17knnuqhdbb8/",
+      "meta": "지곡면 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "리틀라이프 베이비룸(10p전용)",
+      "price": 50000,
+      "description": "전체적으로 상태는 좋으나 아기가 크레파스로 그린 곳들 꽤 있습니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797070106269e549ae1d6e98189e5742fd1cd3e6a408aa365e1496ce7fd5dbf9f1927575aa1f0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A6%AC%ED%8B%80%EB%9D%BC%EC%9D%B4%ED%94%84-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-10p%EC%A0%84%EC%9A%A9-5vhs3crvjdgn/",
+      "meta": "야탑3동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "이이팜 쉘 베이비룸 9개",
+      "price": 50000,
+      "description": "사용감 조금 있지만 전체적으로 얼룩없이 깨끗해요. \n필요하시면 아이팜에서 몇 개 추가로 사셔서 더 크게 만들어놓고 쓰셔도 괜찮을 것 같아요. \n베이비룸 문 포함 9조각 + 하프 조각 2개 총 6만원에 판매합니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/179445922407524c6a2402b7ee51c83c6d59ec159ede5811a11ae3205dc775fd092d4550b0dc20.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9D%B4%EC%9D%B4%ED%8C%9C-%EC%89%98-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-9%EA%B0%9C-tuc6j7aij871/",
+      "meta": "대치동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "베베코지 베이비룸 화이트",
+      "price": 40000,
+      "description": "아이를 위한 베베코지 베이비룸이에요. 화이트 색상의 깔끔한 디자인으로 구성되어 있어요. 메쉬 소재를 사용하여 통기성이 좋아요. 아기 놀이 공간으로 활용하기 좋아요.\n벽면에 구멍 하나 났어요 그거말고는 하자 없어용",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/8b873e3c-8660-46f6-8aa2-1faabd4beeb9.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B2%A0%EB%B2%A0%EC%BD%94%EC%A7%80-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-uf8d7s2cejti/",
+      "meta": "다사읍 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "BBZ 베이비룸 화이트",
+      "price": 60000,
+      "description": "아이를 위한 안전한 공간을 만들어주는 BBZ 베이비룸이에요. 화이트 색상으로 깔끔하며 메쉬 소재로 되어 있어 시야 확보가 용이해요. 아기가 안에서 놀거나 휴식을 취하기에 적합한 구성이에요. 우리 아이만의 아늑한 놀이 공간을 만들어주기 좋아요.\n사이즈180-200",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/179694486112747ebc52953aeab6ebf5a467e8f2a4c8668c1ae578bcf64de5773e036a94dff480.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/bbz-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-nf5wo79x2q76/",
+      "meta": "서창2동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "Lubov 유아용 베이비룸 그레이",
+      "price": 50000,
+      "description": "Lubov 브랜드의 유아용 베이비룸이에요. 그레이 색상의 깔끔한 디자인으로 구성되어 있어요. 아이가 안전하게 머무를 수 있는 공간을 만들어주기도좋고 넓은 메쉬 소재로 제작되어 통기성이 뛰어나요.\n안전바도 함께 있어 더욱 안전하게 놀수있습니다.\n\n촬영후 분리 작업하여 가져가시기 편하게 챙겨두었습니다^^",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/e2650458-bdaf-4961-a104-d8884d017517.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/lubov-%EC%9C%A0%EC%95%84%EC%9A%A9-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EA%B7%B8%EB%A0%88%EC%9D%B4-wmgvguhdrisb/",
+      "meta": "산동읍 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "마지막가격조정)에듀플레이 굿 베이비룸 10p 그레이 화이트",
+      "price": 50000,
+      "description": "에듀플레이 굿 베이비룸 10p 세트예요.\n10월말에 쿠팡으로 구매하고 여자아기가 싫어해서 내놓았어요 \n문고리 거래만 진행합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17963859024030831df567687e9a791a2368d67a7db46157ea62bc2c89a9143da554133a841d00.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A7%88%EC%A7%80%EB%A7%89%EA%B0%80%EA%B2%A9%EC%A1%B0%EC%A0%95-%EC%97%90%EB%93%80%ED%94%8C%EB%A0%88%EC%9D%B4-%EA%B5%BF-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-10p-%EA%B7%B8%EB%A0%88%EC%9D%B4-%ED%99%94%EC%9D%B4%ED%8A%B8-yxti999ejgto/",
+      "meta": "사당제1동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아이팜 쉘 베이비룸 화이트 그레이 14개",
+      "price": 40000,
+      "description": "아이팜 쉘 베이비룸 화이트와 그레이 색상 구성이에요. 패널과 논슬립 보호재가 포함된 구성이에요. 아이가 안전하게 놀 수 있는 공간을 만들어주기 좋아요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/8e4294a5-f485-4a57-a4f6-80d27ee5f15b.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8C%9C-%EC%89%98-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B7%B8%EB%A0%88%EC%9D%B4-14%EA%B0%9C-entsnefhayr1/",
+      "meta": "한남동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "(재당근x) 꿈비 베이비룸/하이가드",
+      "price": 160000,
+      "description": "올해 6월에 구매한 꿈비 가드 판매합니다 :) \n실사용 5개월이라 상태 좋습니다.\n다만 연결고리?! 바닥에 가드 고정하는 커넥터는 생활기스 있습니다!\n\n설치했을 때 전체 사진이 없어 자세한 사항은 홈페이지 확인 부탁드려요😊",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/179698747515601b49e3d0d4c0b218093e3cd11bbe24471d54f1b52f141cf0da93662f4625e980.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9E%AC%EB%8B%B9%EA%B7%BCx-%EA%BF%88%EB%B9%84-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%95%98%EC%9D%B4%EA%B0%80%EB%93%9C-dqkvbrfgdfa8/",
+      "meta": "이태원동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "가격내림❌ 맘앤리틀 베이비룸 풀세트",
+      "price": 48000,
+      "description": "‼️ 가격내림 없습니다 안팔리면 글 내려요 ‼️\n정가 16만원정도 하는거 상태 좋아요 반이상으로 내립니다ㅜㅜ\n\n맘앤리틀 베이비룸 + 캐노피 풀세트 가방포함입니다\n선물받고 친정이나 여행갈때 5회미만으로 사용했습니다\n가볍고 가방도 포함이라 여행가서 아기 재울공간 , 놀이공간으로 쓰기 딱 좋았어요 !\n사이즈는 4번째 사진 참고해주시면 됩니다\n\n아기가있어 가지러 와주셔야해요\n\n부피가 있어 택배는 어려워요 근처 지역이신분들응 위해 바로구매 켜두었습니다\n\n🥕 개인거래 특성상 교환환불x\n🥕 예민하신분들 새상품 구매추천\n네고X",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1795586318472108d683047c7e76e0f4fbd5bcf8b01518c750446306af5eacfa308cea44618e80.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%B0%80%EA%B2%A9%EB%82%B4%EB%A6%BC-%EB%A7%98%EC%95%A4%EB%A6%AC%ED%8B%80-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%92%80%EC%84%B8%ED%8A%B8-wovjb3r8t3qn/",
+      "meta": "진도읍 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "파크론 베이비룸 안전문 가드 (새상품)",
+      "price": 105000,
+      "description": "파크론 베이비룸 안전가드입니다~!\n상세페이지: https://naver.me/IMy8cPmu\n\n제품은 상세페이지 확인부탁드리며, \n구매하고 한번도 사용하지 않은 새상품입니다.\n\n\n❕구성품\n더블가드 20가드 1P (1개)\n더블가드 70가드 1P (4개)\n더블가드 70도어 1P (1개)\n\n코너형 안전홀더세트 1개\n일자형 안전홀더세트 4개\n논슬립패드 4개\n\n*모두 크림화이트입니다\n\n❕당근페이로 거래하며 부피가 있어서 문고리로 진행하겠습니다~!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/17952258629513f5d68b3ed2226f0712b281e03fcd198e76d280800d31e8f01b50f51c95b0a450.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%8C%8C%ED%81%AC%EB%A1%A0-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EC%95%88%EC%A0%84%EB%AC%B8-%EA%B0%80%EB%93%9C-%EC%83%88%EC%83%81%ED%92%88-drmd5rgyvr3g/",
+      "meta": "길음동 · 바로구매",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아누리 모던 베이비룸 안전가드 세트 베이지",
+      "price": 135000,
+      "description": "아누리 모던 베이비룸 안전가드 세트예요. 아이가 안전하게 잘수있는 공간을 만들어줘요. 베이지 색상이라 집안 인테리어와도 잘 어우러져요. 아이를 위한 아늑한 놀이 공간을 마련하기에도 좋아요.\n\n매트는 미포함이구요. 저는 매트말고 슈퍼싱글 매트리스로 아이방 침대로 활용했습니다. 놀이방으로 말고 안전하게 잘수있게 침대가드로 활용했습니다.\n\nhttps://m.brand.naver.com/anuri/products/7472972201",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/01679e3b-5b17-43c0-ae07-7aa288472590.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EB%88%84%EB%A6%AC-%EB%AA%A8%EB%8D%98-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EC%95%88%EC%A0%84%EA%B0%80%EB%93%9C-%EC%84%B8%ED%8A%B8-%EB%B2%A0%EC%9D%B4%EC%A7%80-cucokzpzhbfm/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아기 베이비룸",
+      "price": 50000,
+      "description": "얼룩이나 사용흔적이 좀 있어요 \n아기때 침대도 있었는데 여기서 더 잘 놀았어요 \n이불 포함 가격 입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/ea87aec9-0b4a-475f-9d72-6217db4cae92.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EA%B8%B0-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-pea7sc4tvpq5/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아누리 베이비룸 가드 세트 화이트",
+      "price": 200000,
+      "description": "아이 안전을 위한 베이비룸 가드 세트예요. 도어와 70 가드, 60 가드, 20 가드 및 각종 연결 부속품이 포함된 구성이에요.\n집이좁아 거의 사용못했습니다\n\n70가드 6 \n60가드 2\n도어문1\n놀이문1\n원형논슬립패드 6구성이구요\n안전홀더도 있습니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/179673058633812305041d8a2996d0b626d53fa1ebbe66d1e07bad5c185818ba4d6894ce269020.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EB%88%84%EB%A6%AC-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EA%B0%80%EB%93%9C-%EC%84%B8%ED%8A%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-szpm18b3zx39/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "꿈비 자이언트 323 베이비룸 가드 24p",
+      "price": 150000,
+      "description": "꿈비 자이언트 323 베이비룸 가드 16P + 피넛2p구성에\n가드8p+피넛2p추가 구매해서 총 가드24p+피넛4p 있습니다.깨끗하게 사용해서 큰 오염은 없으나 중고인점 감안하고 구매 부탁드립니다.\n일괄 판매 우선이며\n낱개로 원하시면 12p+피넛2p 10만원입니다.\n문앞비대면or 바로구매 가능합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/179682237667993a6bed4b357c485303ce2ca911d1e692c0e30f44497280b88e5aaabfc84a8610.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%BF%88%EB%B9%84-%EC%9E%90%EC%9D%B4%EC%96%B8%ED%8A%B8-323-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EA%B0%80%EB%93%9C-24p-h89nngsyt1au/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "알집 베이비룸 그레이 화이트",
+      "price": 36000,
+      "description": "그레이와 화이트 색상이 섞인 알집 베이비룸이에요. 아이가 안전하게 놀 수 있는 공간을 만들어주기 좋아요. 구성품은 사진 속 패널들로 이루어져 있어요. 아기 놀이 공간을 꾸미기에 적합해요.\n교환 환불 안됩니다 🙏",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/c471fdb3-85d2-4cd6-8f1b-bd0dfab3d7c4.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%8C%EC%A7%91-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EA%B7%B8%EB%A0%88%EC%9D%B4-%ED%99%94%EC%9D%B4%ED%8A%B8-4ifup8oh2fwp/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "카라즈 리프 베이비룸",
+      "price": 80000,
+      "description": "아기 안전을 위한 카라즈 리프 베이비룸 입니다:)\n\n공간에서 아기가 안전하게 놀 수 있도록 도와줘요.\n사진 속 사이즈는 120cm*160cm 이며,\n거치형 바구니도 함께 사용할 수 있어 좋아요:-)b\n사용기간이 1개월이 안되서 상태 깨끗해요.\n\n아기가 생활하는 공간을 더욱 안전하고 편리하게 만들어 보세요 !\n\n\n※ 부피가 큰 제품이라 김해지역은 가져다드립니다 ※\n( 원하는 날짜, 위치 지정가능 )\n\n\n\n\n+ 바닥에 밀림방지 실리콘 같이 챙겨드립니다.\n+ 거치형 바구니 같이 챙겨드립니다.\n+ 부피가 큰 제품이라 반품 ×\n+ 비대면 거래 o\n+ 당근페이 ㅇ\n+ 부피가 큰 제품이라 CJ택배로는 배송이 안될수있으며, 경동 또는 대신 택배로 발송될수도있습니다. 추가 택배비는 판매자가 부담합니다!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202609/91d126ff-cb3b-4db6-9a0f-b2c614d4517e.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%B9%B4%EB%9D%BC%EC%A6%88-%EB%A6%AC%ED%94%84-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-e98tmnzgexsy/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "꿈비 베이비룸 하이가드 단품 or 세트 판매",
+      "price": 70000,
+      "description": "구성품\n\n하이가드\n\n840 (6p) 개당 1.5\n750 (2p) 개당 1.2\n750 door (1개) 2.0\n730 (1p) 1.0\n\n\n일자커넥터 6개\n코너 커넥터 3개\n\n있습니다\n구매 문의 주시면 사진 찍어드리고\n오염도와 생활기스에 대비해 금액 네고 가능해요\n\n밑에 커넥터들/끈도 있는데\n모두 구매하시면 같이 드릴게요!\n(구성품 닦으면서 상세 추가할게요)\n\n세트 구매시 7.0\n단품 구매시 가드당 옆에 가격 적어놨습니다.\n\n사용감 있고 오염은 최대한 닦아드리나\n이에 감안해서 가격 올리니\n예민하신 분들은 그냥 새상품 사시고\n구매문의는 지양부탁드립니다!\n매트는 불포함입니다..",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1796779142546ae421905c66234b61f3a3f9c74238c5a233b24306981faafcf9f80975230b8810.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%BF%88%EB%B9%84-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%95%98%EC%9D%B4%EA%B0%80%EB%93%9C-%EB%8B%A8%ED%92%88-or-%EC%84%B8%ED%8A%B8-%ED%8C%90%EB%A7%A4-xmfva775a844/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "맘앤리틀 베이비룸 화이트",
+      "price": 60000,
+      "description": "맘앤리틀 브랜드의 베이비룸이에요. \n\n25년 1월에 새상품 구매했고 \n\n둘째 여행용으로만 사용했어요\n\n※비대면 당근페이 거래합니다\n\n※선입금 후 상세 주소 드립니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/e8c298e0-1a43-49a0-aa34-484df1df879b.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A7%98%EC%95%A4%EB%A6%AC%ED%8B%80-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-t6giwmkpucc6/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "꿈비 베이비룸 화이트",
+      "price": 200000,
+      "description": "꿈비 브랜드의 베이비룸이에요. 깔끔한 화이트 색상으로 구성되어 있어요. 아이가 안전하게 놀 수 있는 공간을 만들어주기에 적합해요. 넓은 공간 확보가 필요한 분들에게 추천해요. 매트도포함",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/decb2471-3ad8-43e2-a675-5a13664d69fb.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EA%BF%88%EB%B9%84-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-se42jjfsziv9/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "에듀플레이 굿 베이비룸",
+      "price": 80000,
+      "description": "에듀플레이 베이비룸\n문짝2개\n울타리 11개\n반쪽울타리 11개\n받침대 5개 \n사진과 사이즈 자세히 적어놓았으니 보시고 문의주세요\n사용감 있습니다 예민맘X\n30평대 아파트 거실 사이즈 충분 \n아기 어렸을때 잘썼어요 \n에듀플레이가 네이버에 낱장 구매도 가능해서 좋더라구요\nhttps://naver.me/5l2JXBi4\n문앞 비대면",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/bb02ce23-7219-4e17-a730-2cbdce3cb545.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%97%90%EB%93%80%ED%94%8C%EB%A0%88%EC%9D%B4-%EA%B5%BF-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-4sirkx4vu6f2/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "햇님토이 베이비룸 화이트/그레이",
+      "price": 20000,
+      "description": "아이들이 좋아하는 알록달록한 교구가 포함된 베이비룸이에요. 화이트와 그레이 색상 패널로 구성되어 있어요. 다양한 놀이 요소가 있어 아이들의 발달에 도움을 줄 수 있어요. 깔끔한 디자인으로 집안 분위기와 잘 어우러져요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1796366357642d1aa189901e662169465cb0cac5f9cadd0a7b4993c1d01b15e750fb0c57b14d30.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%96%87%EB%8B%98%ED%86%A0%EC%9D%B4-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B7%B8%EB%A0%88%EC%9D%B4-45jfz1xkpid3/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "이누이베베 안전가드 베이비룸 안전문 2개 확장판 12개 2구 연결부 16개",
+      "price": 50000,
+      "description": "이누이베베 톰톰 모듈 베이비룸 모카베이지 컬러예요. 사진처럼 문이 포함된 패널형 구성으로, 공간에 맞춰 모듈을 배치할 수 있어요. \n\n저희는 현관, 주방쪽에만 사용했어요.\n\n아기들 안전가드 잠깐 사용하는 것이니 당근 추천드려요! \n\n구성\n안전문 2개\n확장판 12개\n2구 연결부 16개",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17969554502850096357a9171012d8a272afa27dd752fe3508be9afa5ce9dfe93e3ac2007351f0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9D%B4%EB%88%84%EC%9D%B4%EB%B2%A0%EB%B2%A0-%EC%95%88%EC%A0%84%EA%B0%80%EB%93%9C-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%A3%B8-%EC%95%88%EC%A0%84%EB%AC%B8-2%EA%B0%9C-%ED%99%95%EC%9E%A5%ED%8C%90-12%EA%B0%9C-2%EA%B5%AC-%EC%97%B0%EA%B2%B0%EB%B6%80-16%EA%B0%9C-h9cnwphbrqyj/",
+      "meta": "빛가람동",
+      "matched_keyword": "베이비룸",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "핑크 화이트 꽈배기 범퍼 가드",
+      "price": 20000,
+      "description": "아기 침대용 꽈배기 모양 범퍼 가드예요. 핑크와 화이트 색상이 섞여 있어 깔끔한 느낌을 줘요. 부드러운 소재로 제작되어 아이들이 안전하게 사용할 수 있어요. 침대 주변을 포근하게 꾸며주기에 좋아요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1796303775607da7b9b18d0d3945a9c03e7cf6e372af0c0e921eb17a647dfc0c51f2a467ea41e0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%95%91%ED%81%AC-%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%BD%88%EB%B0%B0%EA%B8%B0-%EB%B2%94%ED%8D%BC-%EA%B0%80%EB%93%9C-f6vdegnhz39b/",
+      "meta": "황금동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "텔레스코픽 펜더 블랙 자전거 머드가드",
+      "price": 15000,
+      "description": "자전거용 텔레스코픽 펜더 블랙 색상이에요. 제품 본체와 고정용 브라켓이 포함되어 있어요. 깔끔한 디자인으로 비 오는 날에도 유용하게 사용하기 좋아요.두개있어요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/5cd57fcf-5b95-4be0-9b48-f211bfef44cb.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%85%94%EB%A0%88%EC%8A%A4%EC%BD%94%ED%94%BD-%ED%8E%9C%EB%8D%94-%EB%B8%94%EB%9E%99-%EC%9E%90%EC%A0%84%EA%B1%B0-%EB%A8%B8%EB%93%9C%EA%B0%80%EB%93%9C-5vm89thaqq8c/",
+      "meta": "서둔동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "프로스펙스 암가드 화이트",
+      "price": 32000,
+      "description": "작년 스타디움샵에서 구입 공에 한번도 안맞은 암가드입니다.구입가격은 8만정도 였습니다.\n프로스펙스 브랜드의 암가드와 풋가드 세트예요. 화이트 색상으로 깔끔한 디자인이 특징이에요. 운동 시 관절을 보호하기 좋은 구성이에요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/4160e6ef-b6fa-400b-b597-a8204d3c03c4.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%94%84%EB%A1%9C%EC%8A%A4%ED%8E%99%EC%8A%A4-%EC%95%94%EA%B0%80%EB%93%9C-%ED%99%94%EC%9D%B4%ED%8A%B8-tj6czapjt7vq/",
+      "meta": "오천읍 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아이팜 침대 안전가드 화이트",
+      "price": 30000,
+      "description": "ㅇ낙상방지 침대가드 (아이팜)\n\n-.850(가로) x 350(세로) x 30(두께)mm\n-.시중가 55,000원\n\n사이즈가 저희아이 침대에 맞지 않아 1회 조립해보고 재판매합니다. 기존에 주문해서받은 박스는 버려서 다른박스에 넣어서 배송드리겠습니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17971330715526bceda251f1b4ae8b3ba7d629673f65d33ae98d5aa6a0deb8866c60ce8b376e00.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8C%9C-%EC%B9%A8%EB%8C%80-%EC%95%88%EC%A0%84%EA%B0%80%EB%93%9C-%ED%99%94%EC%9D%B4%ED%8A%B8-8nvt1pb7arsu/",
+      "meta": "흥해읍 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "레이디가구 레브 측면가드 81cm 크림베이지",
+      "price": 120000,
+      "description": "미개봉 새상품입니다.\n\n경동택배 화물택배로 발송합니다. 지역에 따라 15,000원 정도 배송비 추가됩니다. (구매자부담)\n\n경첩이랑 피스는 같이 보내드립니다.\n\n공식 홈페이지에서 179,000 원에 별도 배송비 및 설치비 발생 하는 것 고려하면 화물비 추가 되어도 충분히 합리적이라고 판단합니다.\n\n측면가드 81cm 제품인 것 혼동 없으시기 바랍니다. \n크림베이지 색상으로 깔끔한 분위기를 연출해요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/17955922423946b1c53b63af9585ab9ffb5a74cf6f6d448c7d0028563826dcc022c3bee9a190c1.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EC%9D%B4%EB%94%94%EA%B0%80%EA%B5%AC-%EB%A0%88%EB%B8%8C-%EC%B8%A1%EB%A9%B4%EA%B0%80%EB%93%9C-81cm-%ED%81%AC%EB%A6%BC%EB%B2%A0%EC%9D%B4%EC%A7%80-rjzewekujyw6/",
+      "meta": "신사우동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "플레이가드 실내 정글짐 그레이 화이트",
+      "price": 1000000,
+      "description": "분해 해주실 수 있나요? ❌ (분해 도구가없어요)\n가서 분해해도되나요? ❌ \n‼️구매하시는분만 이전설치 일정 조율관련 채팅 주세요\n\n▪️사이즈 :\n파랑색 285 * 빨강색 210 정도 됩니다\n\n▪️구성 :\n첫장이 원제품입니다\nX표시 한건 판만 있고 커버가 뜯어져서 분리후, 판만 있어요 (같이 드림)\n미끄럼틀, 트램펄린, 흔들다리 구성\n미끄럼틀에 있는 스티커들중에 2개는 뗐는데 하나는 못뗐어요\n\n진짜 대근육발달 최고에요\n눈이나 비 올 때 못나가니까 에너지 빼기 너무 좋았어요\n활발한 아이라면 이것 만한게 없는듯 합니다\n\n플레이가드에 직접 문의하셔서 이전설치 신청 하시고 배송비는 별도로 결제하셔야해요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/179448911459943d5f901fa0b9c8fa83e6508bfa7bf097932da09a52c22644ebc66775dd1c3300.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%94%8C%EB%A0%88%EC%9D%B4%EA%B0%80%EB%93%9C-%EC%8B%A4%EB%82%B4-%EC%A0%95%EA%B8%80%EC%A7%90-%EA%B7%B8%EB%A0%88%EC%9D%B4-%ED%99%94%EC%9D%B4%ED%8A%B8-oyrst7wdjugq/",
+      "meta": "반정동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "엔젤키드 아기 침대 안전 가드 (화이트)",
+      "price": 1000,
+      "description": "엔젤키드 침대 가드 1세트 \n가로측(발밑쪽)입니다\n=================================\n\n세로측은 연결봉 하나가 분실되어서 드림을 안하는데 \n가로측 가져시는 분이 필요하시면 같이 드릴게요\n엔젤키드에서 연결봉 하나 추가 구매하셔서 연결해 사용하셔도 될거 같아요\n아니면 봉을 조금 짧게 해서 사용하실분 있으면 같이 드리겠습니다\n\n사용감은  있어요\n편하게 사용하실분 연락주세요\n울진 북면입니다\n\n나눔은 바로구매가 안되어서 판매가격 1000원으로 설정만 해놓겠습니다(나눔입니다)",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202607/178547750996431a4385c394d4258e8b81ab151ce027509a5b398e668192afee989437e69678d0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%97%94%EC%A0%A4%ED%82%A4%EB%93%9C-%EC%95%84%EA%B8%B0-%EC%B9%A8%EB%8C%80-%EC%95%88%EC%A0%84-%EA%B0%80%EB%93%9C-%ED%99%94%EC%9D%B4%ED%8A%B8-zpn6pnnz5wj4/",
+      "meta": "죽변면 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루나스토리 침대 가드 화이트",
+      "price": 35000,
+      "description": "본체와 부속품들이 모두 포함되어 있어요. \n깔끔한 디자인으로 침실 분위기에 잘 어울려요. \n\n패밀리 침대 \n매트리스 사이에 끼워두고 큰 애랑 작은 애\n분리하려고 잠깐 사용한거라\n부품은 사용도 안한 새상품이라고 보시면되요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/179697184121718fe788c2e4fec0e37ac6c9db93ac3bb6b76206b1b0598838819177c9329b8770.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%82%98%EC%8A%A4%ED%86%A0%EB%A6%AC-%EC%B9%A8%EB%8C%80-%EA%B0%80%EB%93%9C-%ED%99%94%EC%9D%B4%ED%8A%B8-dbt9qhqcqeav/",
+      "meta": "동천동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "오피고우 에어가드 170cm",
+      "price": 50000,
+      "description": "여행갈때 잘 사용하던 제품입니다\n오염이나 기능 하자 없고,  줄 연결하는 클립 부분 한 곳이 매트리스에 고정할 때 당기는 힘을 받다 보니 실밥이 약간 뜯어졌었는데\n수선집에 가서 네군데 모두 보강 박음질 작업 해두어 기존 제품보다 더 튼튼하게 사용 가능합니다\n가방은 없고 사진에 보이는 본품이 구성품 전부입니다\n사진 찍으며 바람 새는곳은 없는지 테스트 완료했습니다 정상입니다\n에어펌프는 없습니다\n\n연락 주세요~",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/8a1995b2-73c3-47ef-bbde-89b84fc04e1f.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%98%A4%ED%94%BC%EA%B3%A0%EC%9A%B0-%EC%97%90%EC%96%B4%EA%B0%80%EB%93%9C-170cm-iwrmf2srkcgz/",
+      "meta": "장유3동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "(재당근)뽀로로 가드",
+      "price": 45000,
+      "description": "당근으로 새제품 구매했는데 거실에설치해보니 생각보다 커서 재당근합니다 ㅜㅜ사용감 없어요 육아중이라 가지러오셔야해요~!비대면입니다!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/0e4bfb2b-58f7-4da2-afb0-044a5bfc7836.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9E%AC%EB%8B%B9%EA%B7%BC-%EB%BD%80%EB%A1%9C%EB%A1%9C-%EA%B0%80%EB%93%9C-6huh746snstc/",
+      "meta": "고현동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아이들 침대 안전가드 나눔",
+      "price": 1000,
+      "description": "120가로.×40세로×2높이 cm 침대 안전가드입니다.\n집정리하다가 창고에 있길레 나눔합니다.\n침대 연결 브라켓은 어디에 보관하고있는지 못찾아서 가드 판만 나눔하니 참고하세요\n바로구매는 1000원이상 등록해야 되서 금액등록합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/e295f2e7-2360-4322-9330-31685f507dac.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%EB%93%A4-%EC%B9%A8%EB%8C%80-%EC%95%88%EC%A0%84%EA%B0%80%EB%93%9C-%EB%82%98%EB%88%94-et4vhkfkn4rs/",
+      "meta": "해룡면 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "알집 흰색 가드 낱개 구입가능",
+      "price": 5000,
+      "description": "흰색 70 12개\n흰색 60 1개\n도어 1개 (모서리 조금 손상)\n\n개당 5000₩ 낱개로 구매 가능",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/17952506146077c59da5b1b083644765ff75633385f47d2fa7a2ea6d80fbb16817a5f4ec644f20.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%8C%EC%A7%91-%ED%9D%B0%EC%83%89-%EA%B0%80%EB%93%9C-%EB%82%B1%EA%B0%9C-%EA%B5%AC%EC%9E%85%EA%B0%80%EB%8A%A5-qh8df5gvk68g/",
+      "meta": "삼전동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "Seonsi home 침대가드 1.5m 화이트 그레이",
+      "price": 20000,
+      "description": "Seonsi home 브랜드의 침대가드예요. 화이트와 그레이 색상 조합이며 길이는 1.5m예요. 메쉬 소재로 되어 있어 시야 확보가 편해요. 틈새 끼임 방지 기능이 있는 제품이에요.\n\n단순개봉 미사용 새제품입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/353c0ca3-33db-454a-be04-dc03fbc13207.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/seonsi-home-%EC%B9%A8%EB%8C%80%EA%B0%80%EB%93%9C-1-5m-%ED%99%94%EC%9D%B4%ED%8A%B8-%EA%B7%B8%EB%A0%88%EC%9D%B4-643hi13up25c/",
+      "meta": "용해동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "나이키 레드 암가드 팝니다",
+      "price": 30000,
+      "description": "나이키 야구 엘보가드(암가드) 판매합니다.\n• 제품명: 나이키 야구 엘보가드 (암가드)\n• 색상: 레드\n• 상태: 사진상 오염이나 찍힘 없이 깔끔하며, 벨크로(찍찍이) 접착력도 양호합니다.\n메쉬 소재라 통기성이 좋고 스트랩으로 팔 두께에 맞게 조절해 착용할 수 있습니다. 사회인 야구  타격 시 팔꿈치 보호용으로 적합합니다.\n직거래 및 택배 거래 모두 가능합니다. 편하게 채팅 주세요!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/caaf77d8-f662-4f87-bbc8-d1bafe62e449.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%82%98%EC%9D%B4%ED%82%A4-%EB%A0%88%EB%93%9C-%EC%95%94%EA%B0%80%EB%93%9C-%ED%8C%9D%EB%8B%88%EB%8B%A4-8szpbfrtommj/",
+      "meta": "일광읍 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "소소온가 침대 안전가드 화이트",
+      "price": 20000,
+      "description": "침대 낙상 방지를 위한 안전 손잡이예요. 가로 60cm, 세로 50cm 크기의 화이트 프레임으로 구성되어 있어요. 침대 옆에 설치하여 기상 시 도움을 받을 수 있는 제품이에요. 안전한 일상을 위해 유용하게 사용해요.\n아버지 의료용침대 구입으로 \n거의 사용 못하고 판매합니다~",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/c75b4461-9350-4a63-9441-ae7f15906c84.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%86%8C%EC%86%8C%EC%98%A8%EA%B0%80-%EC%B9%A8%EB%8C%80-%EC%95%88%EC%A0%84%EA%B0%80%EB%93%9C-%ED%99%94%EC%9D%B4%ED%8A%B8-8vy2e9v1u8be/",
+      "meta": "감이동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "이보쉴드 야구 암가드+풋가드 레드 세트",
+      "price": 130000,
+      "description": "이보쉴드 암가드 풋가드 셋트 입니다.\n보시다시피 상태 너무 좋으며, 스트랩은 최근에 새거로\n싹 다 한번 교체해둔 상태입니다. 발등보호대는 성형을\n진행 안해서 새것의 상태이며, 평균성인 남자 기준으로\n성형을 해두어서 왠만하면 다 맞습니다.\n혹시몰라 제 신체사이즈는 177에 75입니다.\n암가드는 거의 안차서 새것의 상태입니다.\n네고문의는 피해주시고, 쿨거래 부탁합니다.\n현재 이 제품은 품절상태라 구하기 힘듭니다. 많은 연락주세요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17970724820261b6144d605041e7df5f3b4e59d4f8d6f8b0024c9fbb1c8fe12610ddc122ec3d10.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9D%B4%EB%B3%B4%EC%89%B4%EB%93%9C-%EC%95%BC%EA%B5%AC-%EC%95%94%EA%B0%80%EB%93%9C-%ED%92%8B%EA%B0%80%EB%93%9C-%EB%A0%88%EB%93%9C-%EC%84%B8%ED%8A%B8-s87e3gc1xjmf/",
+      "meta": "단계동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "아가드 가스레인지 안전가드 새상푸ㅇ",
+      "price": 11000,
+      "description": "가스레인지 사용 시 안전을 도와주는 가드예요. 박스에 제품 정보가 상세히 적혀 있어요. 주방 안전을 위해 필요한 아이템이에요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1a4ea65a-4fdb-47ae-a41b-6cec6d6cca7f.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%84%EA%B0%80%EB%93%9C-%EA%B0%80%EC%8A%A4%EB%A0%88%EC%9D%B8%EC%A7%80-%EC%95%88%EC%A0%84%EA%B0%80%EB%93%9C-%EC%83%88%EC%83%81%ED%91%B8-v71r2kkh7oa1/",
+      "meta": "거제동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "루보 원목 아기 안전문 가드",
+      "price": 80000,
+      "description": "올해 4월에 구매해서 6월에 설치해서 6개월가량 사용\n상태는 매우 좋습니다. \n폭 341-348가능한 사이즈입니다. \n저희는 거실 폭 347에 사용했습니다. \n\n안전문 대형 (75-82) 1개\n연장패널 70 3개\n연장패널 28 2개\n+L자 지지대 12개, 논슬립연장패드4개입니다.\n\n잃어버린 거 없이 다 있어서 바로 사용가능한 정도이며\n비슷한 폭 이신분들은 추가로 패널 한두개만 사셔서 사용하시면 될 것 같습니다. \n \n깨끗하게 사용해서 사용감 많지않으며\n두번째 사진의 나무 조금 긁힌 부분있습니다.\n\n*부피 크고 무거워서 문고리만 가능합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17962964143559d4d3c6584d337e158c531268015e9ae5d9f2dac7a15933c36a804f2f2f7c7220.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%A3%A8%EB%B3%B4-%EC%9B%90%EB%AA%A9-%EC%95%84%EA%B8%B0-%EC%95%88%EC%A0%84%EB%AC%B8-%EA%B0%80%EB%93%9C-vkejg98maak1/",
+      "meta": "원천동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "LOOVO 화이트 울타리 안전가드",
+      "price": 50000,
+      "description": "깔끔한 화이트 색상의 LOOVO 안전울타리예요\n연결 부속품과 설치 가이드가 모두 포함되어 있어요\n아이 안전을 위해 꼭 필요한 구성품들로 준비되어 있어요\n안전한 놀이 공간을 만들어주고 싶은 분들에게 추천드려요\n안전울타리 입니다. 부속품 다있습니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/a80aeead-696e-4c5c-ac23-3433b6b195a0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/loovo-%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%9A%B8%ED%83%80%EB%A6%AC-%EC%95%88%EC%A0%84%EA%B0%80%EB%93%9C-yicv22f2cxyo/",
+      "meta": "장림동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "화작 세이프가드",
+      "price": 44000,
+      "description": "화작 세이프가드 판매 합니다\n\n4개 일괄 가격입니다\n\n두번째 사진은 사용 예시 입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1794732694522d63734588ce17604806875369568f8007eab18a5b3e20ac9b9d4d18f3de4d6fa0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%99%94%EC%9E%91-%EC%84%B8%EC%9D%B4%ED%94%84%EA%B0%80%EB%93%9C-68k1vopuuwmv/",
+      "meta": "온천제3동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "올포홈 아기 침대 범퍼가드 신생아 낙상방지 연결형 커버+솜",
+      "price": 100000,
+      "description": "올포홈 아기 침대 범퍼가드 세트예요. 신생아 낙상방지 기능이 있는 연결형 커버와 솜으로 구성되어 있어요. 아이의 안전을 위해 준비해 보세요.\n\n작년 뒤집기 시작하면서 새상품 구입해서 사용 \n싱글침대사이즈면 잘맞아요 분리해서 사용도 가능하고 연결해서 사용도 가능해요 진작 철수해서 세탁해 넣어두었는데 시간이 없어 이제야 내놓아요 3개월정도 사용하다 둥이라 침대 구입하면서 사용하지 않아 깨끗해요\n솜 오염 없고 겉커버도 오염.이염된곳 없으며 따로 고지드릴만한 사항 없어요 \n물건 상태보시고 하셔도 되세요 \n\n빠른 판매를 위해 택배배송은 이불보관하는 새봉지에 진공 당겨서 박스에넣어 보내드릴수있어요\n더이상 가격내림은 없습니다 \n\n✔️ 육아중이라 문고리거래 희망해요 \n\n✔️ 육아중이라 답변이 느릴수 있어요\n\n✔️ 충분한 문의후 신중 구매 부탁 드립니다 🙏 \n\n✔️ 계좌입금 or 당근페이 해주시면 주소 알려드리고 차량등록 해드려요 (찜 해놓으시고 약속을 안지키는 분들이 간혹 계셔서 양해부탁드려요 🙏)",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202610/edacc5fa-0500-41e9-9580-3321af1e7c26.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%98%AC%ED%8F%AC%ED%99%88-%EC%95%84%EA%B8%B0-%EC%B9%A8%EB%8C%80-%EB%B2%94%ED%8D%BC%EA%B0%80%EB%93%9C-%EC%8B%A0%EC%83%9D%EC%95%84-%EB%82%99%EC%83%81%EB%B0%A9%EC%A7%80-%EC%97%B0%EA%B2%B0%ED%98%95-%EC%BB%A4%EB%B2%84-%EC%86%9C-tdwre877vtto/",
+      "meta": "세교동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "원목 침대 안전 가드 60cm",
+      "price": 16000,
+      "description": "아이들의 낙상을 방지해주는 원목 소재의 침대 가드예요. 가로 길이는 60cm이며 깔끔한 나무 색상으로 제작되었어요. 침대 옆에 설치하여 안전한 수면 환경을 만들어줘요.\n\n11.18일 구매해서 사용하려고 보관하다가 방 구조 상 필요없게되어 판매합니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/f7668a3c-b18f-4547-a621-50d049a37cb0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9B%90%EB%AA%A9-%EC%B9%A8%EB%8C%80-%EC%95%88%EC%A0%84-%EA%B0%80%EB%93%9C-60cm-gap4phter9vs/",
+      "meta": "반곡관설동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "모리모토 야구 풋가드 오렌지",
+      "price": 20000,
+      "description": "모리모토 브랜드의 야구용 풋가드예요. 선명한 오렌지 색상에 깔끔한 화이트 테두리가 포인트예요. 벨크로 스트랩이 있어 착용하기 편리해요. 야구 경기 시 다리를 안전하게 보호해줘요. 사놓고 시착빼곤 안썼어요 암가드만필요해서요",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/a5502459-9faf-4058-9f6e-0bf125a5f845.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%AA%A8%EB%A6%AC%EB%AA%A8%ED%86%A0-%EC%95%BC%EA%B5%AC-%ED%92%8B%EA%B0%80%EB%93%9C-%EC%98%A4%EB%A0%8C%EC%A7%80-b2kgtgdd1zt9/",
+      "meta": "용현5동 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "팰리세이드 도어가드 팔아요",
+      "price": 110000,
+      "description": "가디언 팰리세이드 도어가드 재당근 합니다\n구매하고 장착할려고 했으나 제 스타일이 아니였네요 ㅠ",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/d64c769c-2930-4016-993f-4580c2201435.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%8C%B0%EB%A6%AC%EC%84%B8%EC%9D%B4%EB%93%9C-%EB%8F%84%EC%96%B4%EA%B0%80%EB%93%9C-%ED%8C%94%EC%95%84%EC%9A%94-h645wzp4uief/",
+      "meta": "돌산읍 · 바로구매",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "이케아 침대가드",
+      "price": 30000,
+      "description": "아이침대에 설치 하려고 구매햇는데 \n사이즈가 안맞아서 판매합니다 \n박스 그대로 잇습니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17969517013338beaa17401a15dd920e2968e7fee44d5d399dd46f2d1bb4b7cff485326d9b7240.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9D%B4%EC%BC%80%EC%95%84-%EC%B9%A8%EB%8C%80%EA%B0%80%EB%93%9C-aksn5en3iyj2/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "원목 침대가드 팝니다",
+      "price": 10000,
+      "description": "원목침대가드에요 튼튼합니다 \n2달 사용했습니다 \n연결나사 다있고 60짜리2개 팝니다\n개당가격입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/900bde26-b41a-4cbf-b7ed-699ececd17c7.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%9B%90%EB%AA%A9-%EC%B9%A8%EB%8C%80%EA%B0%80%EB%93%9C-%ED%8C%9D%EB%8B%88%EB%8B%A4-647d8n4ugidj/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "베로로 에어 침대 가드 L 사이즈 3개(상태최최상)",
+      "price": 210000,
+      "description": "베로로 에어 침대 가드 L 사이즈 제품 3개입니다. \n\n보시다시피 올해 9월에 구매하고 한번 사용했는데 쌍둥이 데리고 설치하기도 어렵고 저희애들이 워낙 돌아다녀서 온돌방 위주로 여행가다보니 불필요해졌어요. \n\n에어펌프도 1개 포함이고, 진짜 걍 새거 수준입니다\n\n호텔에서 주는 침대가드 1개만 줘서 불안할때 많은데 3면을 전부 가드칠수있어서 좋긴했어요\n단태아면 아주 유용할것같습니다...저희는 둥이라....쉽지않네요\n\n여행때 안전 필수품입니다!\n\n보시면 아시겠지만 결제가격에 비해 정말 저렴하게 올립니다! 일괄판매 희망합니다~",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1796646871549bf2137749d2982e0d98ba3397aa5f318751fe769e56965b6f49b51a0580b77330.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B2%A0%EB%A1%9C%EB%A1%9C-%EC%97%90%EC%96%B4-%EC%B9%A8%EB%8C%80-%EA%B0%80%EB%93%9C-l-%EC%82%AC%EC%9D%B4%EC%A6%88-3%EA%B0%9C-%EC%83%81%ED%83%9C%EC%B5%9C%EC%B5%9C%EC%83%81-mg9gdekdt365/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "야구 암가드및 풋가드 다수",
+      "price": 60000,
+      "description": "야구 타자용 보호대 입니다\n아식스암가드 3만\n이보쉴드 암가드1만 좌타에 맞게성형함\n나인 풋(좌타용),암가드세트 1.5만 (풋가드커스텀도색)\n벨가드 암,풋가드 세트 1.5만\n\n다들사용감은있으나 기능적으로는 문제 없습니다\n\n일괄시 6만입니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/14ea284c-d179-4d99-b569-c84be75815d5.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%BC%EA%B5%AC-%EC%95%94%EA%B0%80%EB%93%9C%EB%B0%8F-%ED%92%8B%EA%B0%80%EB%93%9C-%EB%8B%A4%EC%88%98-gk9rovb9z9jw/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "홈앤힐 화이트 아기 침대 범퍼 가드",
+      "price": 100000,
+      "description": "홈앤힐 화이트 범퍼 가드 판매합니다~\n사용은 아기 태어나면서 9개월 정도 사용했습니다~",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/2aeb4dc3-772f-457a-ab22-4c625502c80e.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%99%88%EC%95%A4%ED%9E%90-%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%95%84%EA%B8%B0-%EC%B9%A8%EB%8C%80-%EB%B2%94%ED%8D%BC-%EA%B0%80%EB%93%9C-5qk1vwhwf89m/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "(새상품)골드 야구 암가드 팔꿈치 보호대",
+      "price": 60000,
+      "description": "원가 8만원에 샀고 봉지만 뜯은 새상품 입니다\n골드 브랜드의 야구 암가드 제품이에요. \n화면에 비쳐서 밑에부분이 황금으로 나왔는데 로고는 황금색이고 밑에부분은 은색입니다ㅎㅎ\n실제 모습이 훨씬이쁜거 같네요 야구 연습 시 팔꿈치를 안전하게 보호하기 좋아요. 중고 특성상 환불 불가합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1795424376412e64198b60955b9e16e031528be97a0e42e048a7e3de7f64e8904ebc9f4a9258d0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%83%88%EC%83%81%ED%92%88-%EA%B3%A8%EB%93%9C-%EC%95%BC%EA%B5%AC-%EC%95%94%EA%B0%80%EB%93%9C-%ED%8C%94%EA%BF%88%EC%B9%98-%EB%B3%B4%ED%98%B8%EB%8C%80-2iqrrzfao3xa/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "반려견 영유아 안전문 롤가드 2개 일괄",
+      "price": 39000,
+      "description": "사진의 제품은 아니에요. 형식을 보여드리고자 비슷한 상품 퍼옵니다.\n2개 일괄\n1개는 화이트 1개는 회색\n롤링 형식의 안전문이에요.\n두개고 작동 잘해요.\n구매처가 기억이 안나서 길이는 정확히 모르겠으나 일반적인 가정 방문 너비는 여유있게 가능해요.\n나사형식과 양면테이프 부착 방식 중 선택해서 설치하시면 돼요\n부착 테이프 제외 필요한 부속품 전부 있어요~\n\n💛거래위치-대전 유성구 둔곡동 서한이다음 2단지 (문고리거래)\n\n💛예민하신 분은 구매를 삼가주세요 (환불 불가)\n\n💛당근페이 환영합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/17939646625526eb62497c4340647355ec6bc347762d4b4c7d2d4a421b297574dc2ddf3e2ac6e0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B0%98%EB%A0%A4%EA%B2%AC-%EC%98%81%EC%9C%A0%EC%95%84-%EC%95%88%EC%A0%84%EB%AC%B8-%EB%A1%A4%EA%B0%80%EB%93%9C-2%EA%B0%9C-%EC%9D%BC%EA%B4%84-zdxfkqavut9p/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "발렌시아가 런웨이 올인원 가드 후드 자켓 쉘파카",
+      "price": 4724000,
+      "description": "발렌시아가 런웨이 컬렉션 제품인 올인원 가드 후드 쉘파카입니다. 블랙 컬러의 유니크한 디자인으로 런웨이 특유의 무드가 잘 느껴지는 아우터예요. 실루엣이 스타일리시해서 포인트 아이템으로 입기 좋습니다. \n\n팔과 몸톰전반에 걸쳐 디테일이 살아있는 포켓 디자인이 특징입니다. 2사이즈이지만 오버핏으로 105~110 여유있게 잘 맞습니다.\n겉은 튼튼한 나일론 소재로 오염이나 데미지에 강하며 일체형 후드집업이 있어 자연스러운 코디가 가능합니다.\n발렌시아가 로고가 기재되어 있는 앞2개와 뒤 1개 부분은 자크로 연결되어 있어 필요에 따라 분리 가능하여 여러 스타일 가능하구\n세련된 스트릿 무드를 연출하기에 아주 좋아요.\n\n참고로 쓸데없는 찔러보기 어처구니없는 가격제한 무조건 차단합니다.\n가격은 제가 알아서 내리던 올리던 할 예정이고 여지껏 찔러보기하면서 구매한 사람 전혀 없었습니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/e90da226-870a-4990-a25b-0ee813180fab.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B0%9C%EB%A0%8C%EC%8B%9C%EC%95%84%EA%B0%80-%EB%9F%B0%EC%9B%A8%EC%9D%B4-%EC%98%AC%EC%9D%B8%EC%9B%90-%EA%B0%80%EB%93%9C-%ED%9B%84%EB%93%9C-%EC%9E%90%EC%BC%93-%EC%89%98%ED%8C%8C%EC%B9%B4-cwibgi6trran/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "안데르센 세이프가드",
+      "price": 15000,
+      "description": "세이프 가드 포함된 모델로 샀는데 저희 애기는 아예 사용하지 않아서 판매합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17966067246221edeee124a065f8e34af14fc38f55696eb6081f89cffb03a13b85a60a5385ab80.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%95%88%EB%8D%B0%EB%A5%B4%EC%84%BC-%EC%84%B8%EC%9D%B4%ED%94%84%EA%B0%80%EB%93%9C-y13u5hq81egj/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "덴마크 베이비단 아기방 안전문가드 (연장패널추가)",
+      "price": 50000,
+      "description": "새상품 구매해서 썼고 자는것도 노는것도 다른방에서 아이들 생활해서 딱히 사용감이없어요\n크기는 사진으로 참고해주세요~\n엄청 튼튼하고 문열고닫을때 잡소음도 없고 화이트라 인테리어 분위기 헤치는것도 없습니다👍\n문크기에 맞춰사느라 연장패널 하나 추가해서 거의10만원에 구매했어요.\n연장패널 값은 가격으로 안매겨서 하셔도 안하셔도 가격 똑같습니다~!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1796219941388ff2f6dbfd6ee8df150b908215d4a1a429f650141f544b0aac4bc6bf6fa94b5fc0.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%8D%B4%EB%A7%88%ED%81%AC-%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%8B%A8-%EC%95%84%EA%B8%B0%EB%B0%A9-%EC%95%88%EC%A0%84%EB%AC%B8%EA%B0%80%EB%93%9C-%EC%97%B0%EC%9E%A5%ED%8C%A8%EB%84%90%EC%B6%94%EA%B0%80-a8f3ici13ovw/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "브루스볼트 풋가드 (미사용) YTH 사이즈",
+      "price": 100000,
+      "description": "브루스볼트 풋가드 (미사용) YTH(유소년) 사이즈\n\n직구했는데 사이즈 주문실수로 재판매합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/17967988203864f6c1053e2aef8dfe73f45019aa0499fb610139c81dfb812c2b4473f8356bf080.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%B8%8C%EB%A3%A8%EC%8A%A4%EB%B3%BC%ED%8A%B8-%ED%92%8B%EA%B0%80%EB%93%9C-%EB%AF%B8%EC%82%AC%EC%9A%A9-yth-%EC%82%AC%EC%9D%B4%EC%A6%88-43wpx1b6dann/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "엔젤키드 침대 안전 가드 화이트",
+      "price": 5000,
+      "description": "엔젤키드 브랜드의 침대용 안전 가드예요. 화이트 색상의 깔끔한 디자인으로 구성되어 있어요. 아이가 잠든 침대 옆에 설치하여 안전하게 사용할 수 있어요. 부모님의 마음을 담아 안전하게 설계된 제품이에요.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/1c59bcca-4030-447f-a345-8c12a2eb2f01.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%97%94%EC%A0%A4%ED%82%A4%EB%93%9C-%EC%B9%A8%EB%8C%80-%EC%95%88%EC%A0%84-%EA%B0%80%EB%93%9C-%ED%99%94%EC%9D%B4%ED%8A%B8-zuc6skm81rkx/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "신생아 안전 침대가드",
+      "price": 60000,
+      "description": "한번도 사용 못한 신생아 안전 침대가드에요\n\n나사 6개있고 연결하는 받침대에 고정하면 알아볼때 튼튼해 보여서 구매했었어요.\n\n못쓰고 있다가 정리하게 되었습니다.\nㄷ자 상태에서 줄자로 쟀을때\n가로 43 세로 96 나오고\n다 펼치면 170 정도 나오는것 같아요.\n\n인접 강원권은 직접 배송 가능해요\n관련문의는 채팅 부탁드립니다.",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/f26dadca-7ba9-483e-aaf7-dc9563b3c14d.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EC%8B%A0%EC%83%9D%EC%95%84-%EC%95%88%EC%A0%84-%EC%B9%A8%EB%8C%80%EA%B0%80%EB%93%9C-uw1fqqcatecp/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "더필더디자인 슈퍼싱글 침대 가드",
+      "price": 290000,
+      "description": "24년 4월 경 구매했어요\n이사하면서 인테리어 해서 아기방 가구 바꾸고 싶어서 당근 올립니다!\n\n현재는 난방텐트 사용하면서 좌측 가드를 떼고 \n사용중이에요. 편하신대로 가드 떼고 \n추후에는 다리도 달아서 사용할 수 있습니다!\n(매트리스 제외)\n\n상태는 좋아요^^ 분리수면이 안됐던 아가라.....ㅎㅎ\n\n자세한 상품 설명은 아래 참고해주세요!\n\nhttps://m.brand.naver.com/thefielder/products/6572712585?NaPm=ct%3Dmxkg6y59%7Cci%3Dcheckout%7Ctr%3Dmyv%7Ctrx%3Dnull%7Chk%3D484f4aac68b50de6b3bdff9163b14812848501c4\n\n용달은 직접 불러서 가져가셔야 합니다\n(택배거래 불가/바로구매 불가)\n주말에 오시면 도와드릴 수 있어요!\n\n12월 말까지만 판매합니다^^ \n가격은 더 이상 다운은 없어요! \n장소는 월계현대입니다!",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202612/1797081824965a47fee7dce05eb78c28257f7c38e02266d91ee9d4e1d5702cc7df5011a310e330.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%EB%8D%94%ED%95%84%EB%8D%94%EB%94%94%EC%9E%90%EC%9D%B8-%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80-%EC%B9%A8%EB%8C%80-%EA%B0%80%EB%93%9C-7jwyyywjvnvo/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    },
+    {
+      "title": "화이트 매쉬 가드",
+      "price": 45000,
+      "description": "깔끔한 화이트 색상의 롤스크린형 안전문이에요.\n설치에 필요한 브라켓과 부속품들이 함께 포함되어 있어요.\n아이들이나 반려동물이 있는 가정에서 사용하기 적합해요.\n공간을 효율적으로 분리하고 싶을 때 유용해요.\n\n90정도 높이에 3미터 길이입니다.\n거의 사용안해서 깨끗합니다",
+      "image": "https://img.kr.gcp-karroter.net/origin/article/202611/17953173988793dcf0b3d9f3a5a4f8c3b3087dca26bf50ab057ffd62fec8d60b8f1b73f128c680.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+      "url": "https://www.daangn.com/kr/buy-sell/%ED%99%94%EC%9D%B4%ED%8A%B8-%EB%A7%A4%EC%89%AC-%EA%B0%80%EB%93%9C-zrpshpvby99y/",
+      "meta": "빛가람동",
+      "matched_keyword": "가드",
+      "size_status": "unspecified"
+    }
+  ]
 }
