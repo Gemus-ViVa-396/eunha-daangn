@@ -23,10 +23,18 @@ def normalize_url_key(raw_url: str) -> str:
     return unquote(path).rstrip("/")
 
 
+def extract_slug_id(url_key: str) -> str:
+    """매물 URL 끝의 고유 슬러그 ID(예: xsm7qgupufpf)를 추출합니다."""
+    last_part = url_key.rstrip("/").split("/")[-1]
+    if "-" in last_part:
+        return last_part.split("-")[-1]
+    return last_part
+
+
 def resolve_region_param(region_name: str) -> str:
     """동네 이름(예: 빛가람동)으로 당근 지역 파라미터(빛가람동-2850)를 조회합니다."""
     region_name = region_name.strip()
-    if not region_name:
+    if not region_name or region_name in ("전국", "전체"):
         return ""
     if "-" in region_name and region_name.split("-")[-1].isdigit():
         return region_name
@@ -49,17 +57,31 @@ def resolve_region_param(region_name: str) -> str:
     return ""
 
 
-def extract_link_meta(soup: BeautifulSoup) -> dict[str, str]:
-    """HTML의 <a> 태그에서 매물별 '동네명 · 등록시간' 정보를 추출합니다."""
+def extract_page_signals(soup: BeautifulSoup) -> tuple[dict[str, str], dict[str, bool], str]:
+    """
+    HTML의 <a> 태그와 스크립트 데이터에서
+    1) 매물별 '동네명 · 등록시간'
+    2) 매물별 '바로구매' 여부
+    3) 전체 __remixContext 텍스트
+    를 추출합니다.
+    """
     meta_map: dict[str, str] = {}
+    instant_map: dict[str, bool] = {}
+
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if "/kr/buy-sell/" not in href or href.rstrip("/") == "/kr/buy-sell":
             continue
         key = normalize_url_key(href)
         text = " ".join(a.get_text(" ", strip=True).split())
-        # 예: "빛가람동 · 2시간 전" 또는 "오치1동 · 끌올 1일 전" 패턴 추출
-        m = re.search(r"([가-힣0-9]+(?:동|읍|면|리|가)\s*·\s*(?:끌올\s*)?[0-9]+\s*(?:초|분|시간|일|주|달|개월|년)\s*전)", text)
+
+        if "바로구매" in text:
+            instant_map[key] = True
+
+        m = re.search(
+            r"([가-힣0-9]+(?:동|읍|면|리|가)\s*·\s*(?:끌올\s*)?[0-9]+\s*(?:초|분|시간|일|주|달|개월|년)\s*전)",
+            text,
+        )
         if m:
             meta_map[key] = m.group(1)
         elif "·" in text:
@@ -68,7 +90,40 @@ def extract_link_meta(soup: BeautifulSoup) -> dict[str, str]:
                 loc_candidate = parts[-2].split()[-1]
                 time_candidate = parts[-1]
                 meta_map[key] = f"{loc_candidate} · {time_candidate}"
-    return meta_map
+
+    remix_blob = ""
+    for s in soup.find_all("script"):
+        if s.string and ("__remixContext" in s.string or "__reactRouterContext" in s.string):
+            remix_blob += s.string + "\n"
+
+    return meta_map, instant_map, remix_blob
+
+
+def check_instant_buy(
+    url_key: str,
+    title: str,
+    description: str,
+    instant_map: dict[str, bool],
+    remix_blob: str,
+) -> bool:
+    """HTML 배지, Remix JSON 상태, 본문 문구를 종합해 바로구매 가능 여부를 판별합니다."""
+    if instant_map.get(url_key):
+        return True
+    if "바로구매" in title or "바로구매" in description:
+        return True
+
+    slug_id = extract_slug_id(url_key)
+    if slug_id and len(slug_id) >= 6 and remix_blob:
+        idx = remix_blob.find(slug_id)
+        if idx != -1:
+            window = remix_blob[max(0, idx - 300) : idx + 700]
+            if (
+                "바로구매" in window
+                or '"instantBuy":true' in window
+                or '"isInstantBuy":true' in window
+            ):
+                return True
+    return False
 
 
 def extract_dimensions(text: str) -> list[tuple[float, float]]:
@@ -97,13 +152,6 @@ def evaluate_size(
     target_h: float | None,
     tolerance: float = 5.0,
 ) -> str:
-    """
-    반환값:
-    - 'no_filter': 규격 조건 미설정
-    - 'matched': 목표 규격 일치 (가로/세로 역순 및 cm/mm 10배 단위 차이 허용)
-    - 'unspecified': 본문/제목에 치수 표기가 없음
-    - 'mismatch': 다른 치수가 명시됨 (제외 대상)
-    """
     if target_w is None or target_h is None:
         return "no_filter"
 
@@ -160,7 +208,7 @@ def fetch_single_query(keyword: str, in_param: str, only_available: bool) -> lis
     resp.encoding = "utf-8"
 
     soup = BeautifulSoup(resp.text, "html.parser")
-    link_meta = extract_link_meta(soup)
+    link_meta, instant_map, remix_blob = extract_page_signals(soup)
     ld_tag = soup.find("script", type="application/ld+json")
     if not ld_tag or not ld_tag.string:
         return []
@@ -178,20 +226,25 @@ def fetch_single_query(keyword: str, in_param: str, only_available: bool) -> lis
         if not item_url:
             continue
         url_key = normalize_url_key(item_url)
+        title = item.get("name", "").strip()
+        desc = item.get("description", "").strip()
         image = item.get("image", "")
         if isinstance(image, list):
             image = image[0] if image else ""
 
+        is_instant = check_instant_buy(url_key, title, desc, instant_map, remix_blob)
+
         parsed.append(
             {
                 "url_key": url_key,
-                "title": item.get("name", "").strip(),
-                "description": item.get("description", "").strip(),
+                "title": title,
+                "description": desc,
                 "image": image,
                 "url": item_url,
                 "price": parse_int(str(offers.get("price", ""))),
                 "in_stock": "InStock" in offers.get("availability", ""),
                 "meta": link_meta.get(url_key, ""),
+                "instant_buy": is_instant,
             }
         )
     return parsed
@@ -201,8 +254,12 @@ def main() -> None:
     keywords_raw = os.getenv("KEYWORDS", "매트").strip() or "매트"
     keywords = [k.strip() for k in keywords_raw.split(",") if k.strip()]
 
-    regions_raw = os.getenv("REGIONS", "빛가람동").strip()
-    region_names = [r.strip() for r in regions_raw.split(",") if r.strip()]
+    regions_raw = os.getenv("REGIONS", "").strip()
+    region_names = [
+        r.strip()
+        for r in regions_raw.split(",")
+        if r.strip() and r.strip() not in ("전국", "전체")
+    ]
 
     target_w = parse_float(os.getenv("TARGET_W", ""))
     target_h = parse_float(os.getenv("TARGET_H", ""))
@@ -215,6 +272,7 @@ def main() -> None:
     exclude_words = [w.strip().lower() for w in exclude_raw.split(",") if w.strip()]
     only_available = os.getenv("ONLY_AVAILABLE", "true").lower() == "true"
     include_unspecified = os.getenv("INCLUDE_UNSPECIFIED", "true").lower() == "true"
+    only_instant_buy = os.getenv("ONLY_INSTANT_BUY", "false").lower() == "true"
 
     resolved_regions: list[tuple[str, str]] = []
     if region_names:
@@ -222,7 +280,7 @@ def main() -> None:
             in_param = resolve_region_param(r_name)
             resolved_regions.append((r_name, in_param))
     else:
-        resolved_regions.append(("전체", ""))
+        resolved_regions.append(("전국", ""))
 
     seen_keys: set[str] = set()
     results: list[dict] = []
@@ -249,6 +307,9 @@ def main() -> None:
                 if only_available and not item["in_stock"]:
                     continue
 
+                if only_instant_buy and not item["instant_buy"]:
+                    continue
+
                 price_val = item["price"]
                 if min_price is not None and (price_val is None or price_val < min_price):
                     continue
@@ -266,8 +327,7 @@ def main() -> None:
                 if size_status == "unspecified" and not include_unspecified:
                     continue
 
-                # 동네 정보가 HTML에서 안 잡혔다면 검색한 동네명 보완 표시
-                meta_text = item["meta"] or (in_param.split("-")[0] if in_param else "")
+                meta_text = item["meta"] or (in_param.split("-")[0] if in_param else "전국 매물")
 
                 results.append(
                     {
@@ -279,6 +339,7 @@ def main() -> None:
                         "meta": meta_text,
                         "matched_keyword": kw,
                         "size_status": size_status,
+                        "instant_buy": item["instant_buy"],
                     }
                 )
 
@@ -302,6 +363,7 @@ def main() -> None:
             "min_price": min_price,
             "max_price": max_price,
             "exclude_words": exclude_words,
+            "only_instant_buy": only_instant_buy,
         },
         "count": len(results),
         "items": results,
