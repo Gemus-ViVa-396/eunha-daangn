@@ -1,4 +1,4 @@
-name: 당근 맞춤 매물 검색
+name: 은하 당근 맞춤 매물 검색
 
 on:
   workflow_dispatch:
@@ -8,9 +8,9 @@ on:
         required: true
         default: "매트"
       regions:
-        description: "동네 이름 (쉼표로 여러 개 가능)"
+        description: "동네 이름 (비우면 전국 검색)"
         required: false
-        default: "빛가람동"
+        default: ""
       target_w:
         description: "목표 가로 규격"
         required: false
@@ -43,6 +43,10 @@ on:
         description: "규격 미기재 매물도 참고용으로 표시"
         required: false
         default: "true"
+      only_instant_buy:
+        description: "바로구매(택배)만 보기"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -74,6 +78,7 @@ jobs:
           EXCLUDE_WORDS: ${{ github.event.inputs.exclude_words }}
           ONLY_AVAILABLE: ${{ github.event.inputs.only_available }}
           INCLUDE_UNSPECIFIED: ${{ github.event.inputs.include_unspecified }}
+          ONLY_INSTANT_BUY: ${{ github.event.inputs.only_instant_buy }}
         run: python search_daangn.py
 
       - name: 검색 결과 반영
