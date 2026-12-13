@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>우리집 당근 맞춤 검색기</title>
+  <title>은하 당근</title>
   <style>
     :root {
       --primary: #ff6f0f;
@@ -91,12 +91,28 @@
       margin-bottom: 10px;
     }
     .field { margin-bottom: 10px; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
     label {
       display: block;
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 4px;
+    }
+    .label-row label { margin-bottom: 0; }
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
     }
     input[type="text"], input[type="number"], input[type="password"], select {
       width: 100%;
@@ -105,6 +121,10 @@
       border-radius: 8px;
       font-size: 15px;
       background: #fff;
+    }
+    input:disabled {
+      background: #f1f3f5;
+      color: #868e96;
     }
     .price-hint {
       font-size: 11px;
@@ -116,7 +136,7 @@
     .checks {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px 14px;
       margin: 8px 0 14px;
       font-size: 13px;
     }
@@ -127,6 +147,7 @@
       color: var(--text);
       font-weight: 500;
       margin: 0;
+      cursor: pointer;
     }
     button.btn-primary {
       width: 100%;
@@ -220,6 +241,7 @@
     .badge.unspecified { background: #fff9db; color: #f08c00; }
     .badge.no_filter { background: #f1f3f5; color: #495057; }
     .badge.new { background: #ffe3e3; color: #e03131; }
+    .badge.instant { background: #e7f5ff; color: #1971c2; }
     .hide-btn {
       position: absolute;
       top: 10px;
@@ -290,7 +312,7 @@
   </style>
 </head>
 <body>
-  <header>🥕 우리집 당근 맞춤 검색기</header>
+  <header>🥕 은하 당근</header>
 
   <div class="container">
     <div class="panel">
@@ -302,8 +324,13 @@
           <input type="text" id="keywords" value="매트" placeholder="예: 매트, 알집매트" oninput="saveFormState()" />
         </div>
         <div>
-          <label>동네 이름 (쉼표로 복수 입력)</label>
-          <input type="text" id="regions" value="빛가람동" placeholder="예: 빛가람동, 금천면" oninput="saveFormState()" />
+          <div class="label-row">
+            <label>검색 지역</label>
+            <label class="inline-check">
+              <input type="checkbox" id="nationwide" onchange="toggleNationwide(); saveFormState();" /> 전국 검색
+            </label>
+          </div>
+          <input type="text" id="regions" value="빛가람동" placeholder="예: 빛가람동, 첨단2동" oninput="saveFormState()" />
         </div>
       </div>
 
@@ -346,16 +373,18 @@
 
       <div class="checks">
         <label><input type="checkbox" id="only_available" checked onchange="saveFormState()" /> 판매중만 보기</label>
+        <label><input type="checkbox" id="only_instant_buy" onchange="saveFormState()" /> 🚚 바로구매(택배)만 보기</label>
         <label><input type="checkbox" id="include_unspecified" checked onchange="saveFormState()" /> 규격 미기재 매물도 참고용 표시</label>
       </div>
 
-      <button class="btn-primary" id="searchBtn" onclick="triggerSearch()">당근 매물 찾기</button>
+      <button class="btn-primary" id="searchBtn" onclick="triggerSearch()">은하 당근 매물 찾기</button>
       <div class="status-box" id="statusBox">조건을 입력하고 검색 버튼을 눌러주세요.</div>
     </div>
 
     <div class="toolbar">
       <div class="meta-info" id="metaInfo"></div>
       <div class="filter-controls">
+        <button class="mini-btn" id="onlyInstantBtn" onclick="toggleOnlyInstant()">🚚 바로구매만</button>
         <button class="mini-btn" id="onlyMatchedBtn" onclick="toggleOnlyMatched()">규격일치만</button>
         <select class="mini-select" id="sortSelect" onchange="renderCurrentData()">
           <option value="default">추천순</option>
@@ -389,8 +418,8 @@
   <script>
     const STORAGE_KEYS = {
       token: "daangn_gh_token",
-      form: "daangn_last_form_v1",
-      presets: "daangn_presets_v1",
+      form: "daangn_last_form_v2",
+      presets: "daangn_presets_v2",
       seen: "daangn_seen_urls_v1",
       hidden: "daangn_hidden_urls_v1"
     };
@@ -399,30 +428,48 @@
       {
         name: "거실 매트 280×240",
         keywords: "매트, 알집매트, 폴더매트",
+        nationwide: false,
         regions: "빛가람동",
         target_w: "280",
         target_h: "240",
         tolerance: "5",
         min_price: "",
         max_price: "200000",
-        exclude_words: "삽니다,고장,부품용"
+        exclude_words: "삽니다,고장,부품용",
+        only_instant_buy: false
+      },
+      {
+        name: "전국 바로구매(택배)",
+        keywords: "매트",
+        nationwide: true,
+        regions: "",
+        target_w: "",
+        target_h: "",
+        tolerance: "5",
+        min_price: "",
+        max_price: "",
+        exclude_words: "삽니다,고장,부품용",
+        only_instant_buy: true
       },
       {
         name: "빛가람동 전체 매트",
         keywords: "매트",
+        nationwide: false,
         regions: "빛가람동",
         target_w: "",
         target_h: "",
         tolerance: "5",
         min_price: "",
         max_price: "",
-        exclude_words: "삽니다,고장"
+        exclude_words: "삽니다,고장",
+        only_instant_buy: false
       }
     ];
 
     let currentData = null;
     let sessionSeenSnapshot = new Set();
     let onlyMatchedFilter = false;
+    let onlyInstantFilter = false;
     let showHiddenItems = false;
 
     function escapeHtml(str) {
@@ -432,6 +479,20 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function toggleNationwide() {
+      const isNationwide = document.getElementById("nationwide").checked;
+      const regionInput = document.getElementById("regions");
+      regionInput.disabled = isNationwide;
+      if (isNationwide) {
+        regionInput.dataset.prev = regionInput.value;
+        regionInput.value = "";
+        regionInput.placeholder = "전국 전체 지역 검색 중";
+      } else {
+        regionInput.value = regionInput.dataset.prev || "빛가람동";
+        regionInput.placeholder = "예: 빛가람동, 첨단2동";
+      }
     }
 
     function formatKoreanCurrency(numStr) {
@@ -475,13 +536,17 @@
       const p = getPresets()[idx];
       if (!p) return;
       document.getElementById("keywords").value = p.keywords || "";
+      document.getElementById("nationwide").checked = Boolean(p.nationwide);
       document.getElementById("regions").value = p.regions || "";
+      document.getElementById("regions").dataset.prev = p.regions || "빛가람동";
+      toggleNationwide();
       document.getElementById("target_w").value = p.target_w || "";
       document.getElementById("target_h").value = p.target_h || "";
       document.getElementById("tolerance").value = p.tolerance || "5";
       document.getElementById("min_price").value = p.min_price || "";
       document.getElementById("max_price").value = p.max_price || "";
       document.getElementById("exclude_words").value = p.exclude_words || "";
+      document.getElementById("only_instant_buy").checked = Boolean(p.only_instant_buy);
       updatePriceHints();
       saveFormState();
     }
@@ -494,13 +559,15 @@
       presets.push({
         name: name.trim(),
         keywords: kw,
+        nationwide: document.getElementById("nationwide").checked,
         regions: document.getElementById("regions").value.trim(),
         target_w: document.getElementById("target_w").value.trim(),
         target_h: document.getElementById("target_h").value.trim(),
         tolerance: document.getElementById("tolerance").value,
         min_price: document.getElementById("min_price").value.trim(),
         max_price: document.getElementById("max_price").value.trim(),
-        exclude_words: document.getElementById("exclude_words").value.trim()
+        exclude_words: document.getElementById("exclude_words").value.trim(),
+        only_instant_buy: document.getElementById("only_instant_buy").checked
       });
       localStorage.setItem(STORAGE_KEYS.presets, JSON.stringify(presets));
       renderPresets();
@@ -517,6 +584,7 @@
     function saveFormState() {
       const state = {
         keywords: document.getElementById("keywords").value,
+        nationwide: document.getElementById("nationwide").checked,
         regions: document.getElementById("regions").value,
         target_w: document.getElementById("target_w").value,
         target_h: document.getElementById("target_h").value,
@@ -525,6 +593,7 @@
         max_price: document.getElementById("max_price").value,
         exclude_words: document.getElementById("exclude_words").value,
         only_available: document.getElementById("only_available").checked,
+        only_instant_buy: document.getElementById("only_instant_buy").checked,
         include_unspecified: document.getElementById("include_unspecified").checked
       };
       localStorage.setItem(STORAGE_KEYS.form, JSON.stringify(state));
@@ -536,7 +605,12 @@
         if (!raw) return;
         const s = JSON.parse(raw);
         if (s.keywords !== undefined) document.getElementById("keywords").value = s.keywords;
-        if (s.regions !== undefined) document.getElementById("regions").value = s.regions;
+        if (s.nationwide !== undefined) document.getElementById("nationwide").checked = s.nationwide;
+        if (s.regions !== undefined) {
+          document.getElementById("regions").value = s.regions;
+          document.getElementById("regions").dataset.prev = s.regions || "빛가람동";
+        }
+        toggleNationwide();
         if (s.target_w !== undefined) document.getElementById("target_w").value = s.target_w;
         if (s.target_h !== undefined) document.getElementById("target_h").value = s.target_h;
         if (s.tolerance !== undefined) document.getElementById("tolerance").value = s.tolerance;
@@ -544,6 +618,7 @@
         if (s.max_price !== undefined) document.getElementById("max_price").value = s.max_price;
         if (s.exclude_words !== undefined) document.getElementById("exclude_words").value = s.exclude_words;
         if (s.only_available !== undefined) document.getElementById("only_available").checked = s.only_available;
+        if (s.only_instant_buy !== undefined) document.getElementById("only_instant_buy").checked = s.only_instant_buy;
         if (s.include_unspecified !== undefined) document.getElementById("include_unspecified").checked = s.include_unspecified;
       } catch (e) {}
     }
@@ -594,6 +669,12 @@
       renderCurrentData();
     }
 
+    function toggleOnlyInstant() {
+      onlyInstantFilter = !onlyInstantFilter;
+      document.getElementById("onlyInstantBtn").classList.toggle("active", onlyInstantFilter);
+      renderCurrentData();
+    }
+
     function toggleShowHidden() {
       showHiddenItems = !showHiddenItems;
       document.getElementById("showHiddenBtn").classList.toggle("active", showHiddenItems);
@@ -611,7 +692,6 @@
       for (const it of items) {
         if (it.url) merged.add(it.url);
       }
-      // 최근 1,000개까지만 보관
       const trimmed = [...merged].slice(-1000);
       localStorage.setItem(STORAGE_KEYS.seen, JSON.stringify(trimmed));
     }
@@ -621,7 +701,6 @@
       const { owner, repo } = getRepoInfo();
       let data = null;
 
-      // 1순위: GitHub API로 지연 없이 즉시 로드
       if (token && owner && repo) {
         try {
           const apiRes = await fetch(
@@ -640,7 +719,6 @@
         } catch (e) {}
       }
 
-      // 2순위: 일반 정적 파일 경로 로드
       if (!data) {
         try {
           const res = await fetch(`./results.json?t=${Date.now()}`, { cache: "no-store" });
@@ -652,7 +730,7 @@
 
       if (!data) {
         document.getElementById("resultsList").innerHTML =
-          `<div class="panel" style="text-align:center; color:#868e96;">아직 저장된 검색 결과가 없습니다.<br>위에서 조건을 입력하고 <b>당근 매물 찾기</b>를 눌러주세요.</div>`;
+          `<div class="panel" style="text-align:center; color:#868e96;">아직 저장된 검색 결과가 없습니다.<br>위에서 조건을 입력하고 <b>은하 당근 매물 찾기</b>를 눌러주세요.</div>`;
         return;
       }
 
@@ -669,6 +747,7 @@
 
       const q = currentData.query || {};
       const kwLabel = Array.isArray(q.keywords) ? q.keywords.join(", ") : (q.keyword || "");
+      const regLabel = Array.isArray(q.regions) ? q.regions.join(", ") : (q.region || "전국");
       const sizeTxt = (q.target_w && q.target_h) ? ` · ${q.target_w}×${q.target_h}` : "";
 
       const hiddenSet = getHiddenSet();
@@ -677,7 +756,7 @@
 
       if (hiddenCount > 0) {
         showHiddenBtn.style.display = "inline-block";
-        showHiddenBtn.textContent = showHiddenItems ? "숨긴 매물 다시 가리기" : `숨김(${hiddenCount})`;
+        showHiddenBtn.textContent = showHiddenItems ? "숨긴 매물 가리기" : `숨김(${hiddenCount})`;
       } else {
         showHiddenBtn.style.display = "none";
       }
@@ -685,6 +764,7 @@
       let filtered = allItems.filter(it => {
         if (!showHiddenItems && hiddenSet.has(it.url)) return false;
         if (onlyMatchedFilter && it.size_status !== "matched") return false;
+        if (onlyInstantFilter && !it.instant_buy) return false;
         return true;
       });
 
@@ -695,7 +775,7 @@
         filtered = [...filtered].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
       }
 
-      metaInfo.innerHTML = `<b>${escapeHtml(kwLabel)}</b>${escapeHtml(sizeTxt)} · 표시 ${filtered.length}건 <span style="color:#adb5bd;">(${escapeHtml(currentData.updated_at || "")})</span>`;
+      metaInfo.innerHTML = `<b>${escapeHtml(kwLabel)}</b> (${escapeHtml(regLabel)}${escapeHtml(sizeTxt)}) · ${filtered.length}건 <span style="color:#adb5bd;">(${escapeHtml(currentData.updated_at || "")})</span>`;
 
       if (filtered.length === 0) {
         list.innerHTML = `<div class="panel" style="text-align:center; color:#868e96;">표시할 매물이 없습니다.<br><small>${escapeHtml(currentData.status || "")}</small></div>`;
@@ -724,6 +804,7 @@
             <div class="info">
               <div class="badges">
                 ${isNew ? `<span class="badge new">NEW</span>` : ""}
+                ${item.instant_buy ? `<span class="badge instant">🚚 바로구매</span>` : ""}
                 <span class="badge ${escapeHtml(item.size_status)}">${badgeLabel[item.size_status] || ""}</span>
               </div>
               <div class="title">${escapeHtml(item.title)}</div>
@@ -758,11 +839,12 @@
       const statusBox = document.getElementById("statusBox");
 
       btn.disabled = true;
-      statusBox.textContent = "1/3. 당근 검색 로봇을 호출하는 중...";
+      statusBox.textContent = "1/3. 은하 당근 검색 로봇을 호출하는 중...";
 
+      const isNationwide = document.getElementById("nationwide").checked;
       const inputs = {
         keywords: document.getElementById("keywords").value.trim() || "매트",
-        regions: document.getElementById("regions").value.trim(),
+        regions: isNationwide ? "" : document.getElementById("regions").value.trim(),
         target_w: document.getElementById("target_w").value.trim(),
         target_h: document.getElementById("target_h").value.trim(),
         tolerance: document.getElementById("tolerance").value,
@@ -770,7 +852,8 @@
         max_price: document.getElementById("max_price").value.trim(),
         exclude_words: document.getElementById("exclude_words").value.trim(),
         only_available: String(document.getElementById("only_available").checked),
-        include_unspecified: String(document.getElementById("include_unspecified").checked)
+        include_unspecified: String(document.getElementById("include_unspecified").checked),
+        only_instant_buy: String(document.getElementById("only_instant_buy").checked)
       };
 
       const dispatchedAt = Date.now() - 5000;
@@ -793,7 +876,7 @@
           throw new Error(`실행 요청 실패 (HTTP ${dispatchRes.status}). 실행 키 권한을 확인해 주세요.`);
         }
 
-        statusBox.textContent = "2/3. 당근에서 매물을 찾고 규격을 분석하는 중... (약 15~25초 소요)";
+        statusBox.textContent = "2/3. 당근에서 매물을 찾고 규격·바로구매 여부를 분석하는 중... (약 15~25초 소요)";
 
         for (let i = 0; i < 25; i++) {
           await new Promise(r => setTimeout(r, 3000));
