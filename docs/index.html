@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리집 당근 맞춤 검색기</title>
+  <style>
+    :root {
+      --primary: #ff6f0f;
+      --primary-dark: #e55d00;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #212529;
+      --muted: #6c757d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 15px 18px;
+      font-size: 18px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff4e6;
+      color: var(--primary-dark);
+      border: 1px solid #ffd8a8;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-del {
+      color: #adb5bd;
+      font-weight: 700;
+      padding-left: 2px;
+    }
+    .preset-add {
+      background: #f1f3f5;
+      color: #495057;
+      border: 1px dashed #ced4da;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .field { margin-bottom: 10px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="number"], input[type="password"], select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .price-hint {
+      font-size: 11px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-top: 3px;
+      min-height: 15px;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 8px 0 14px;
+      font-size: 13px;
+    }
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-weight: 500;
+      margin: 0;
+    }
+    button.btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.btn-primary:disabled {
+      background: #adb5bd;
+      cursor: not-allowed;
+    }
+    .status-box {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 9px;
+      line-height: 1.45;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .meta-info {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .filter-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .mini-select, .mini-btn {
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid #dee2e6;
+      background: #fff;
+      color: #495057;
+      cursor: pointer;
+      width: auto;
+    }
+    .mini-btn.active {
+      background: #212529;
+      color: #fff;
+      border-color: #212529;
+    }
+    .item-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    .thumb {
+      width: 90px;
+      height: 90px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #f1f3f5;
+      flex-shrink: 0;
+    }
+    .info { flex: 1; min-width: 0; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+      padding-right: 22px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .badge.matched { background: #e6fcf5; color: #0ca678; }
+    .badge.unspecified { background: #fff9db; color: #f08c00; }
+    .badge.no_filter { background: #f1f3f5; color: #495057; }
+    .badge.new { background: #ffe3e3; color: #e03131; }
+    .hide-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #adb5bd;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      word-break: keep-all;
+    }
+    .sub-meta {
+      font-size: 12px;
+      color: #868e96;
+      margin-bottom: 4px;
+    }
+    .price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .desc {
+      font-size: 12px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .link-btn {
+      display: inline-block;
+      background: #fff4e6;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .copy-btn {
+      background: #f1f3f5;
+      border: none;
+      color: #495057;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    details summary {
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>🥕 우리집 당근 맞춤 검색기</header>
+
+  <div class="container">
+    <div class="panel">
+      <div class="preset-bar" id="presetBar"></div>
+
+      <div class="row">
+        <div>
+          <label>검색 키워드 (쉼표로 복수 입력)</label>
+          <input type="text" id="keywords" value="매트" placeholder="예: 매트, 알집매트" oninput="saveFormState()" />
+        </div>
+        <div>
+          <label>동네 이름 (쉼표로 복수 입력)</label>
+          <input type="text" id="regions" value="빛가람동" placeholder="예: 빛가람동, 금천면" oninput="saveFormState()" />
+        </div>
+      </div>
+
+      <div class="row-3">
+        <div>
+          <label>가로 규격</label>
+          <input type="number" id="target_w" placeholder="예: 280" oninput="saveFormState()" />
+        </div>
+        <div>
+          <label>세로 규격</label>
+          <input type="number" id="target_h" placeholder="예: 240" oninput="saveFormState()" />
+        </div>
+        <div>
+          <label>허용 오차</label>
+          <select id="tolerance" onchange="saveFormState()">
+            <option value="0">정확히 (±0)</option>
+            <option value="5" selected>여유 (±5)</option>
+            <option value="10">넓게 (±10)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>최소 가격 (원)</label>
+          <input type="number" id="min_price" placeholder="예: 10000" oninput="updatePriceHints(); saveFormState();" />
+          <div class="price-hint" id="minPriceHint"></div>
+        </div>
+        <div>
+          <label>최대 가격 (원)</label>
+          <input type="number" id="max_price" placeholder="예: 150000" oninput="updatePriceHints(); saveFormState();" />
+          <div class="price-hint" id="maxPriceHint"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>제외할 단어 (쉼표 구분)</label>
+        <input type="text" id="exclude_words" value="삽니다,고장,부품용" oninput="saveFormState()" />
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" id="only_available" checked onchange="saveFormState()" /> 판매중만 보기</label>
+        <label><input type="checkbox" id="include_unspecified" checked onchange="saveFormState()" /> 규격 미기재 매물도 참고용 표시</label>
+      </div>
+
+      <button class="btn-primary" id="searchBtn" onclick="triggerSearch()">당근 매물 찾기</button>
+      <div class="status-box" id="statusBox">조건을 입력하고 검색 버튼을 눌러주세요.</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="meta-info" id="metaInfo"></div>
+      <div class="filter-controls">
+        <button class="mini-btn" id="onlyMatchedBtn" onclick="toggleOnlyMatched()">규격일치만</button>
+        <select class="mini-select" id="sortSelect" onchange="renderCurrentData()">
+          <option value="default">추천순</option>
+          <option value="price_asc">낮은 가격순</option>
+          <option value="price_desc">높은 가격순</option>
+        </select>
+        <button class="mini-btn" id="showHiddenBtn" onclick="toggleShowHidden()" style="display:none;"></button>
+      </div>
+    </div>
+
+    <div id="resultsList"></div>
+
+    <div class="panel">
+      <details id="setupDetails">
+        <summary>⚙️ 최초 1회 실행 키 설정 (저장소 소유자용)</summary>
+        <div style="margin-top:10px;">
+          <label>GitHub Fine-grained Token (Actions 권한 부여)</label>
+          <input type="password" id="tokenInput" placeholder="github_pat_..." />
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="copy-btn" onclick="saveToken()">이 기기에 저장</button>
+            <button class="copy-btn" onclick="copyShareLink()">아내 공유용 원클릭 링크 복사</button>
+          </div>
+          <p style="font-size:11px; color:#868e96; margin-top:8px;">
+            * 공유 링크를 아내분 카톡으로 보내 한 번만 열면 아내분 폰에도 자동 저장됩니다.
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      token: "daangn_gh_token",
+      form: "daangn_last_form_v1",
+      presets: "daangn_presets_v1",
+      seen: "daangn_seen_urls_v1",
+      hidden: "daangn_hidden_urls_v1"
+    };
+
+    const DEFAULT_PRESETS = [
+      {
+        name: "거실 매트 280×240",
+        keywords: "매트, 알집매트, 폴더매트",
+        regions: "빛가람동",
+        target_w: "280",
+        target_h: "240",
+        tolerance: "5",
+        min_price: "",
+        max_price: "200000",
+        exclude_words: "삽니다,고장,부품용"
+      },
+      {
+        name: "빛가람동 전체 매트",
+        keywords: "매트",
+        regions: "빛가람동",
+        target_w: "",
+        target_h: "",
+        tolerance: "5",
+        min_price: "",
+        max_price: "",
+        exclude_words: "삽니다,고장"
+      }
+    ];
+
+    let currentData = null;
+    let sessionSeenSnapshot = new Set();
+    let onlyMatchedFilter = false;
+    let showHiddenItems = false;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatKoreanCurrency(numStr) {
+      const n = parseInt(numStr, 10);
+      if (!n || n <= 0) return "";
+      const man = Math.floor(n / 10000);
+      const rest = n % 10000;
+      if (man > 0 && rest > 0) return `→ ${man.toLocaleString()}만 ${rest.toLocaleString()}원`;
+      if (man > 0) return `→ ${man.toLocaleString()}만 원`;
+      return `→ ${rest.toLocaleString()}원`;
+    }
+
+    function updatePriceHints() {
+      document.getElementById("minPriceHint").textContent =
+        formatKoreanCurrency(document.getElementById("min_price").value);
+      document.getElementById("maxPriceHint").textContent =
+        formatKoreanCurrency(document.getElementById("max_price").value);
+    }
+
+    function getPresets() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.presets);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      localStorage.setItem(STORAGE_KEYS.presets, JSON.stringify(DEFAULT_PRESETS));
+      return DEFAULT_PRESETS;
+    }
+
+    function renderPresets() {
+      const bar = document.getElementById("presetBar");
+      const presets = getPresets();
+      bar.innerHTML = presets.map((p, idx) => `
+        <span class="preset-chip" onclick="applyPreset(${idx})">
+          ${escapeHtml(p.name)}
+          <span class="preset-del" onclick="deletePreset(event, ${idx})">×</span>
+        </span>
+      `).join("") + `<button class="preset-add" onclick="addCurrentPreset()">+ 현재 조건 저장</button>`;
+    }
+
+    function applyPreset(idx) {
+      const p = getPresets()[idx];
+      if (!p) return;
+      document.getElementById("keywords").value = p.keywords || "";
+      document.getElementById("regions").value = p.regions || "";
+      document.getElementById("target_w").value = p.target_w || "";
+      document.getElementById("target_h").value = p.target_h || "";
+      document.getElementById("tolerance").value = p.tolerance || "5";
+      document.getElementById("min_price").value = p.min_price || "";
+      document.getElementById("max_price").value = p.max_price || "";
+      document.getElementById("exclude_words").value = p.exclude_words || "";
+      updatePriceHints();
+      saveFormState();
+    }
+
+    function addCurrentPreset() {
+      const kw = document.getElementById("keywords").value.trim();
+      const name = prompt("저장할 프리셋 이름을 입력하세요:", kw || "내 검색 조건");
+      if (!name) return;
+      const presets = getPresets();
+      presets.push({
+        name: name.trim(),
+        keywords: kw,
+        regions: document.getElementById("regions").value.trim(),
+        target_w: document.getElementById("target_w").value.trim(),
+        target_h: document.getElementById("target_h").value.trim(),
+        tolerance: document.getElementById("tolerance").value,
+        min_price: document.getElementById("min_price").value.trim(),
+        max_price: document.getElementById("max_price").value.trim(),
+        exclude_words: document.getElementById("exclude_words").value.trim()
+      });
+      localStorage.setItem(STORAGE_KEYS.presets, JSON.stringify(presets));
+      renderPresets();
+    }
+
+    function deletePreset(e, idx) {
+      e.stopPropagation();
+      const presets = getPresets();
+      presets.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEYS.presets, JSON.stringify(presets));
+      renderPresets();
+    }
+
+    function saveFormState() {
+      const state = {
+        keywords: document.getElementById("keywords").value,
+        regions: document.getElementById("regions").value,
+        target_w: document.getElementById("target_w").value,
+        target_h: document.getElementById("target_h").value,
+        tolerance: document.getElementById("tolerance").value,
+        min_price: document.getElementById("min_price").value,
+        max_price: document.getElementById("max_price").value,
+        exclude_words: document.getElementById("exclude_words").value,
+        only_available: document.getElementById("only_available").checked,
+        include_unspecified: document.getElementById("include_unspecified").checked
+      };
+      localStorage.setItem(STORAGE_KEYS.form, JSON.stringify(state));
+    }
+
+    function restoreFormState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.form);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.keywords !== undefined) document.getElementById("keywords").value = s.keywords;
+        if (s.regions !== undefined) document.getElementById("regions").value = s.regions;
+        if (s.target_w !== undefined) document.getElementById("target_w").value = s.target_w;
+        if (s.target_h !== undefined) document.getElementById("target_h").value = s.target_h;
+        if (s.tolerance !== undefined) document.getElementById("tolerance").value = s.tolerance;
+        if (s.min_price !== undefined) document.getElementById("min_price").value = s.min_price;
+        if (s.max_price !== undefined) document.getElementById("max_price").value = s.max_price;
+        if (s.exclude_words !== undefined) document.getElementById("exclude_words").value = s.exclude_words;
+        if (s.only_available !== undefined) document.getElementById("only_available").checked = s.only_available;
+        if (s.include_unspecified !== undefined) document.getElementById("include_unspecified").checked = s.include_unspecified;
+      } catch (e) {}
+    }
+
+    function getRepoInfo() {
+      const hostParts = window.location.hostname.split(".");
+      const owner = hostParts[0];
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      const repo = pathParts[0] || "";
+      return { owner, repo };
+    }
+
+    function saveToken() {
+      const val = document.getElementById("tokenInput").value.trim();
+      localStorage.setItem(STORAGE_KEYS.token, val);
+      alert("이 기기에 실행 키가 저장되었습니다.");
+    }
+
+    function copyShareLink() {
+      const val = document.getElementById("tokenInput").value.trim();
+      if (!val) {
+        alert("먼저 실행 키를 입력해 주세요.");
+        return;
+      }
+      const shareUrl = `${window.location.origin}${window.location.pathname}?key=${encodeURIComponent(val)}`;
+      navigator.clipboard.writeText(shareUrl);
+      alert("공유 링크가 복사되었습니다. 아내분 카톡으로 보내 한 번만 열어달라고 해주세요!");
+    }
+
+    function getHiddenSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.hidden) || "[]"));
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function hideItem(url) {
+      const hidden = getHiddenSet();
+      hidden.add(url);
+      localStorage.setItem(STORAGE_KEYS.hidden, JSON.stringify([...hidden]));
+      renderCurrentData();
+    }
+
+    function toggleOnlyMatched() {
+      onlyMatchedFilter = !onlyMatchedFilter;
+      document.getElementById("onlyMatchedBtn").classList.toggle("active", onlyMatchedFilter);
+      renderCurrentData();
+    }
+
+    function toggleShowHidden() {
+      showHiddenItems = !showHiddenItems;
+      document.getElementById("showHiddenBtn").classList.toggle("active", showHiddenItems);
+      renderCurrentData();
+    }
+
+    function updateSeenHistory(items) {
+      let prevSeen = new Set();
+      try {
+        prevSeen = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.seen) || "[]"));
+      } catch (e) {}
+      sessionSeenSnapshot = new Set(prevSeen);
+
+      const merged = new Set(prevSeen);
+      for (const it of items) {
+        if (it.url) merged.add(it.url);
+      }
+      // 최근 1,000개까지만 보관
+      const trimmed = [...merged].slice(-1000);
+      localStorage.setItem(STORAGE_KEYS.seen, JSON.stringify(trimmed));
+    }
+
+    async function loadResults() {
+      const token = localStorage.getItem(STORAGE_KEYS.token) || "";
+      const { owner, repo } = getRepoInfo();
+      let data = null;
+
+      // 1순위: GitHub API로 지연 없이 즉시 로드
+      if (token && owner && repo) {
+        try {
+          const apiRes = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}/contents/docs/results.json?ref=main&t=${Date.now()}`,
+            {
+              headers: {
+                "Authorization": `Bearer ${token}`,
+                "Accept": "application/vnd.github.raw+json"
+              },
+              cache: "no-store"
+            }
+          );
+          if (apiRes.ok) {
+            data = await apiRes.json();
+          }
+        } catch (e) {}
+      }
+
+      // 2순위: 일반 정적 파일 경로 로드
+      if (!data) {
+        try {
+          const res = await fetch(`./results.json?t=${Date.now()}`, { cache: "no-store" });
+          if (res.ok) {
+            data = await res.json();
+          }
+        } catch (e) {}
+      }
+
+      if (!data) {
+        document.getElementById("resultsList").innerHTML =
+          `<div class="panel" style="text-align:center; color:#868e96;">아직 저장된 검색 결과가 없습니다.<br>위에서 조건을 입력하고 <b>당근 매물 찾기</b>를 눌러주세요.</div>`;
+        return;
+      }
+
+      currentData = data;
+      updateSeenHistory(data.items || []);
+      renderCurrentData();
+    }
+
+    function renderCurrentData() {
+      if (!currentData) return;
+      const metaInfo = document.getElementById("metaInfo");
+      const list = document.getElementById("resultsList");
+      const showHiddenBtn = document.getElementById("showHiddenBtn");
+
+      const q = currentData.query || {};
+      const kwLabel = Array.isArray(q.keywords) ? q.keywords.join(", ") : (q.keyword || "");
+      const sizeTxt = (q.target_w && q.target_h) ? ` · ${q.target_w}×${q.target_h}` : "";
+
+      const hiddenSet = getHiddenSet();
+      const allItems = currentData.items || [];
+      const hiddenCount = allItems.filter(it => hiddenSet.has(it.url)).length;
+
+      if (hiddenCount > 0) {
+        showHiddenBtn.style.display = "inline-block";
+        showHiddenBtn.textContent = showHiddenItems ? "숨긴 매물 다시 가리기" : `숨김(${hiddenCount})`;
+      } else {
+        showHiddenBtn.style.display = "none";
+      }
+
+      let filtered = allItems.filter(it => {
+        if (!showHiddenItems && hiddenSet.has(it.url)) return false;
+        if (onlyMatchedFilter && it.size_status !== "matched") return false;
+        return true;
+      });
+
+      const sortMode = document.getElementById("sortSelect").value;
+      if (sortMode === "price_asc") {
+        filtered = [...filtered].sort((a, b) => (a.price ?? 999999999) - (b.price ?? 999999999));
+      } else if (sortMode === "price_desc") {
+        filtered = [...filtered].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+      }
+
+      metaInfo.innerHTML = `<b>${escapeHtml(kwLabel)}</b>${escapeHtml(sizeTxt)} · 표시 ${filtered.length}건 <span style="color:#adb5bd;">(${escapeHtml(currentData.updated_at || "")})</span>`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="panel" style="text-align:center; color:#868e96;">표시할 매물이 없습니다.<br><small>${escapeHtml(currentData.status || "")}</small></div>`;
+        return;
+      }
+
+      const badgeLabel = {
+        matched: "✅ 규격 일치",
+        unspecified: "❔ 규격 미기재",
+        no_filter: "검색 결과"
+      };
+
+      list.innerHTML = filtered.map(item => {
+        const priceStr = item.price !== null && item.price !== undefined
+          ? `${Number(item.price).toLocaleString()}원`
+          : "가격 미표기";
+        const imgHtml = item.image
+          ? `<img class="thumb" src="${escapeHtml(item.image)}" alt="" loading="lazy" />`
+          : `<div class="thumb"></div>`;
+        const isNew = sessionSeenSnapshot.size > 0 && !sessionSeenSnapshot.has(item.url);
+
+        return `
+          <div class="item-card">
+            <button class="hide-btn" title="이 매물 숨기기" data-url="${escapeHtml(item.url)}" onclick="hideItem(this.dataset.url)">✕</button>
+            ${imgHtml}
+            <div class="info">
+              <div class="badges">
+                ${isNew ? `<span class="badge new">NEW</span>` : ""}
+                <span class="badge ${escapeHtml(item.size_status)}">${badgeLabel[item.size_status] || ""}</span>
+              </div>
+              <div class="title">${escapeHtml(item.title)}</div>
+              ${item.meta ? `<div class="sub-meta">${escapeHtml(item.meta)}</div>` : ""}
+              <div class="price">${priceStr}</div>
+              <div class="desc">${escapeHtml(item.description || "")}</div>
+              <div class="actions">
+                <a class="link-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">당근에서 보기</a>
+                <button class="copy-btn" data-title="${escapeHtml(item.title)}" onclick="copyTitle(this.dataset.title)">제목 복사</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyTitle(title) {
+      navigator.clipboard.writeText(title);
+      alert("제목이 복사되었습니다. 당근 앱 검색창에 붙여넣어 보세요.");
+    }
+
+    async function triggerSearch() {
+      const token = localStorage.getItem(STORAGE_KEYS.token) || "";
+      if (!token) {
+        alert("하단의 [최초 1회 실행 키 설정]에서 실행 키를 먼저 저장해 주세요.");
+        document.getElementById("setupDetails").open = true;
+        return;
+      }
+
+      const { owner, repo } = getRepoInfo();
+      const btn = document.getElementById("searchBtn");
+      const statusBox = document.getElementById("statusBox");
+
+      btn.disabled = true;
+      statusBox.textContent = "1/3. 당근 검색 로봇을 호출하는 중...";
+
+      const inputs = {
+        keywords: document.getElementById("keywords").value.trim() || "매트",
+        regions: document.getElementById("regions").value.trim(),
+        target_w: document.getElementById("target_w").value.trim(),
+        target_h: document.getElementById("target_h").value.trim(),
+        tolerance: document.getElementById("tolerance").value,
+        min_price: document.getElementById("min_price").value.trim(),
+        max_price: document.getElementById("max_price").value.trim(),
+        exclude_words: document.getElementById("exclude_words").value.trim(),
+        only_available: String(document.getElementById("only_available").checked),
+        include_unspecified: String(document.getElementById("include_unspecified").checked)
+      };
+
+      const dispatchedAt = Date.now() - 5000;
+
+      try {
+        const dispatchRes = await fetch(
+          `https://api.github.com/repos/${owner}/${repo}/actions/workflows/search.yml/dispatches`,
+          {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ ref: "main", inputs })
+          }
+        );
+
+        if (!dispatchRes.ok) {
+          throw new Error(`실행 요청 실패 (HTTP ${dispatchRes.status}). 실행 키 권한을 확인해 주세요.`);
+        }
+
+        statusBox.textContent = "2/3. 당근에서 매물을 찾고 규격을 분석하는 중... (약 15~25초 소요)";
+
+        for (let i = 0; i < 25; i++) {
+          await new Promise(r => setTimeout(r, 3000));
+          const runsRes = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}/actions/runs?event=workflow_dispatch&per_page=5&t=${Date.now()}`,
+            {
+              headers: {
+                "Authorization": `Bearer ${token}`,
+                "Accept": "application/vnd.github+json"
+              }
+            }
+          );
+          if (!runsRes.ok) continue;
+          const runsData = await runsRes.json();
+          const targetRun = (runsData.workflow_runs || []).find(
+            r => new Date(r.created_at).getTime() >= dispatchedAt
+          );
+          if (targetRun && targetRun.status === "completed") {
+            statusBox.textContent = "3/3. 완료! 최신 목록을 즉시 불러옵니다.";
+            await loadResults();
+            statusBox.textContent = "검색이 완료되었습니다.";
+            btn.disabled = false;
+            return;
+          }
+        }
+        statusBox.textContent = "처리가 조금 지연되고 있습니다. 잠시 후 페이지를 새로고침해 주세요.";
+      } catch (err) {
+        statusBox.textContent = `오류: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    (function bootstrap() {
+      const params = new URLSearchParams(window.location.search);
+      const urlKey = params.get("key");
+      if (urlKey) {
+        localStorage.setItem(STORAGE_KEYS.token, urlKey.trim());
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      const savedToken = localStorage.getItem(STORAGE_KEYS.token) || "";
+      document.getElementById("tokenInput").value = savedToken;
+      if (!savedToken) {
+        document.getElementById("setupDetails").open = true;
+      }
+
+      renderPresets();
+      restoreFormState();
+      updatePriceHints();
+      loadResults();
+    })();
+  </script>
+</body>
+</html>
