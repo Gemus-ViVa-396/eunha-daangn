@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 13:56:18 KST",
+  "updated_at": "2026-12-13 13:56:54 KST",
   "status": "정상 조회 완료",
   "query": {
     "keywords": [
@@ -11,7 +11,7 @@
     ],
     "target_w": null,
     "target_h": null,
-    "tolerance": 5.0,
+    "tolerance": 0.0,
     "min_price": null,
     "max_price": null,
     "exclude_words": [
