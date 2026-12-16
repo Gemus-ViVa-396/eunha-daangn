@@ -1,0 +1,3188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Last Z: ViVa 연맹 통합 관리기 (S396)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #0b0f19;
+      color: #e2e8f0;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      backdrop-filter: blur(10px);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #0f172a;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .mode-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #f59e0b;
+      color: #fbbf24;
+    }
+    .pos-btn.active-atk {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+    .pos-btn.active-def {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: #3b82f6;
+      color: #93c5fd;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-amber-500/20">
+          ViVa
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg md:text-xl font-extrabold tracking-tight text-white">Last Z 연맹 통합 관리기</h1>
+            <span class="px-2 py-0.5 text-xs font-mono-num font-semibold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Server 396</span>
+          </div>
+          <p class="text-xs text-slate-400">전력 비교 정찰 · VS 리그 승부 판단 · 협곡전 정산 · 경기장 순위표 · 영문 우편</p>
+        </div>
+      </div>
+
+      <!-- Gemini API Key Status & Management Bar -->
+      <div id="apiKeyContainer" class="rounded-xl px-3 py-2 border transition-all duration-200 bg-slate-900/95 border-slate-800">
+        <!-- State 1: Configured Summary View -->
+        <div id="apiConfiguredView" class="hidden flex flex-wrap items-center gap-2">
+          <span id="apiVerifiedBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Gemini API 연결됨</span>
+          </span>
+          <span id="apiMaskedPreview" class="text-xs font-mono-num px-2 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800" title="브라우저에 저장된 API 키 요약">
+            AIzaSy••••0000
+          </span>
+          <div class="flex items-center gap-1.5 ml-auto sm:ml-0">
+            <button id="apiTestBtn" onclick="testGeminiApiKey()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-sky-300 border border-slate-700 transition" title="실제 호출 가능 여부 즉시 확인">
+              🧪 연결 테스트
+            </button>
+            <button onclick="openApiKeyEditor()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
+              ✏️ 변경
+            </button>
+            <button onclick="deleteGeminiApiKey()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-950/70 text-xs font-medium text-slate-400 hover:text-rose-300 border border-slate-700 transition" title="저장된 키 삭제">
+              🗑️
+            </button>
+          </div>
+        </div>
+
+        <!-- State 2: Unset or Editing Input View -->
+        <div id="apiEditorView" class="flex flex-wrap items-center gap-2">
+          <span id="apiUnsetBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/35 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span>API 키 미설정</span>
+          </span>
+          <div class="flex items-center bg-slate-950 border border-slate-700 focus-within:border-amber-500 rounded-lg px-2.5 py-1 flex-1 min-w-[190px] sm:w-56">
+            <input id="apiKeyInput" type="password" placeholder="AIza... 또는 AQ... 키 입력"
+              onkeydown="if(event.key==='Enter') saveGeminiApiKeyFromInput()"
+              class="bg-transparent text-xs text-slate-200 focus:outline-none w-full font-mono-num" />
+            <button type="button" onclick="toggleApiKeyVisibility()" class="text-xs text-slate-400 hover:text-slate-200 pl-1.5" title="입력값 표시/숨김">👁️</button>
+          </div>
+          <button onclick="saveGeminiApiKeyFromInput()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap transition">
+            💾 저장
+          </button>
+          <button id="apiCancelEditBtn" onclick="cancelApiKeyEditor()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition">
+            취소
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-3">
+      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-900/80 p-1.5 rounded-xl border border-slate-800">
+        <button id="tab-btn-power" onclick="switchTab('power')" class="tab-btn active py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 transition flex items-center justify-center gap-1.5">
+          <span>📊</span><span>전력 비교 분석</span>
+        </button>
+        <button id="tab-btn-canyon" onclick="switchTab('canyon')" class="tab-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5">
+          <span>🏜️</span><span>협곡전 정산</span>
+        </button>
+        <button id="tab-btn-arena" onclick="switchTab('arena')" class="tab-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5">
+          <span>🏆</span><span>경기장 순위표</span>
+        </button>
+        <button id="tab-btn-mail" onclick="switchTab('mail')" class="tab-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 transition flex items-center justify-center gap-1.5">
+          <span>✉️</span><span>우편 공지</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- =========================================================
+         TAB 1: 전력 비교 분석 (SvS / VS + 리그 결산 판단 / 영광의 전투)
+    ========================================================== -->
+    <section id="panel-power" class="space-y-5">
+
+      <!-- Snapshot Status & My Alliance Settings -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800 pb-3.5">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-white">자동 랭킹 스냅샷 기반 전력 비교기</h2>
+              <span id="snapshotBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">로딩 중...</span>
+            </div>
+            <p id="snapshotMeta" class="text-xs text-slate-400 mt-0.5">GitHub Actions가 수집한 rankings.json 데이터를 자동으로 불러옵니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="loadRankingsData(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
+              🔄 데이터 새로고침
+            </button>
+            <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 cursor-pointer transition">
+              📂 JSON 직접 열기
+              <input type="file" accept=".json" onchange="handleManualJsonUpload(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- My Server / Tag Config -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <label class="block text-[11px] text-slate-400 mb-1">내 서버 번호</label>
+            <input id="myServerInput" type="text" value="396" onchange="savePowerConfig(); runPowerAnalysis();"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-mono-num text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <label class="block text-[11px] text-slate-400 mb-1">내 연맹 태그 (대소문자 무관)</label>
+            <input id="myTagInput" type="text" value="ViVa" onchange="savePowerConfig(); runPowerAnalysis();"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-mono-num text-white focus:border-amber-500 focus:outline-none" />
+            <p id="myTagWarningBadge" class="hidden text-[11px] text-amber-300 mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Battle Mode Selector -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <button id="mode-btn-svs" onclick="setPowerMode('svs')" class="mode-btn active glass-card rounded-2xl p-4 text-left border-2 border-transparent transition">
+          <div class="flex items-center justify-between">
+            <span class="text-base font-bold">🌐 SvS (서버전)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">전 연맹 연합</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1.5">침공/수비 선택 · 396서버 전 연맹 합산 vs 상대 서버 전체 전력 & Top 5 비교</p>
+        </button>
+
+        <button id="mode-btn-vs" onclick="setPowerMode('vs')" class="mode-btn glass-card rounded-2xl p-4 text-left border-2 border-transparent transition">
+          <div class="flex items-center justify-between">
+            <span class="text-base font-bold">🔥 연맹 대결 (VS)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">1:1 · 리그 승부 판단</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1.5">1:1 연맹 전력 비교 + 4주 리그 승패 현황·결산 보상 기반 [총력전 vs 자원 비축] 판단</p>
+        </button>
+
+        <button id="mode-btn-glory" onclick="setPowerMode('glory')" class="mode-btn glass-card rounded-2xl p-4 text-left border-2 border-transparent transition">
+          <div class="flex items-center justify-between">
+            <span class="text-base font-bold">⚔️ 영광의 전투</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">공격 vs 수비 · 미사일</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1.5">AC1 공격/수비 핵심 지표 비교 + 서버 Top 5 기준 군벌 미사일 보유 여부 자동 판별</p>
+        </button>
+      </div>
+
+      <!-- Matchup Input Controls -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+
+          <!-- Position Toggle (Shown for SvS and Glory War) -->
+          <div id="positionControlWrap" class="md:col-span-5 space-y-1.5">
+            <label id="positionControlLabel" class="block text-xs font-semibold text-slate-300">전투 포지션 선택</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="pos-btn-atk" onclick="setBattlePosition('attack')" class="pos-btn active-atk py-2 px-3 rounded-xl border border-slate-700 text-xs sm:text-sm font-bold transition">
+                ⚔️ 침공 (Invasion)
+              </button>
+              <button id="pos-btn-def" onclick="setBattlePosition('defense')" class="pos-btn py-2 px-3 rounded-xl border border-slate-700 text-xs sm:text-sm font-bold text-slate-400 transition">
+                🛡️ 수비 (Defense)
+              </button>
+            </div>
+          </div>
+
+          <!-- Opponent Server Input -->
+          <div id="oppServerWrap" class="md:col-span-3 space-y-1.5">
+            <label class="block text-xs font-semibold text-slate-300">상대 서버 번호</label>
+            <input id="oppServerInput" type="text" placeholder="예: 395" oninput="saveOppServerConfig(); onOppServerChange()"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-mono-num text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <!-- Opponent Alliance Dropdown (Shown for VS and Glory War) -->
+          <div id="oppAllianceWrap" class="md:col-span-4 space-y-1.5 hidden">
+            <label class="block text-xs font-semibold text-slate-300">상대 연맹 선택</label>
+            <select id="oppAllianceSelect" onchange="runPowerAnalysis()"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none">
+              <option value="">상대 서버 번호를 먼저 입력하세요</option>
+            </select>
+          </div>
+
+          <!-- Quick Analyze Button -->
+          <div id="analyzeBtnWrap" class="md:col-span-4">
+            <button onclick="runPowerAnalysis()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition">
+              📊 전력 분석 리포트 생성
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Comparison Metrics Dashboard -->
+        <div id="visualMetricsContainer" class="hidden pt-3 border-t border-slate-800 space-y-3">
+          <div id="missileBannerWrap" class="hidden"></div>
+          <div id="metricsCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          <div id="svsLineupGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- VS League Standing & Win/Save Decision Simulator (Shown ONLY in VS mode) -->
+        <div id="vsLeaguePanel" class="hidden pt-4 border-t border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-amber-300">🏅 4주 리그 승패 현황 & 결산 보상 기반 승부 결정기</h3>
+              <p class="text-xs text-slate-400">주차별 승패(버튼 클릭 전환)와 리그 티어를 선택하면 이번 주 총력전(승리 목표) vs 자원 비축(패배 허용) 전략을 시뮬레이션합니다.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-slate-400 whitespace-nowrap">현재 리그 티어:</label>
+              <select id="vsLeagueTierSelect" onchange="saveVsLeagueState(); runPowerAnalysis();"
+                class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-300 focus:border-amber-500 focus:outline-none">
+                <option value="diamond">💎 다이아몬드 리그</option>
+                <option value="gold">🥇 골드 리그</option>
+                <option value="silver">🥈 실버 리그</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4-Week Record Toggles + Stance Override -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+            <div class="lg:col-span-7 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">주차별 승리 현황 (클릭하여 승 / 패 / 예정 전환)</span>
+                <span id="vsRecordSummaryBadge" class="text-xs font-mono-num font-bold text-amber-300">현재 2승 1패 (4주차 진행중)</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <button id="vs-week-btn-0" onclick="cycleVsWeek(0)" class="py-2 px-2 rounded-lg border text-xs font-bold transition"></button>
+                <button id="vs-week-btn-1" onclick="cycleVsWeek(1)" class="py-2 px-2 rounded-lg border text-xs font-bold transition"></button>
+                <button id="vs-week-btn-2" onclick="cycleVsWeek(2)" class="py-2 px-2 rounded-lg border text-xs font-bold transition"></button>
+                <button id="vs-week-btn-3" onclick="cycleVsWeek(3)" class="py-2 px-2 rounded-lg border text-xs font-bold transition"></button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-1.5">
+              <label class="block text-xs font-semibold text-slate-300">금주 연맹 운영 방침 (우편 공지 반영)</label>
+              <select id="vsStrategyStanceSelect" onchange="saveVsLeagueState(); runPowerAnalysis();"
+                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-white focus:border-amber-500 focus:outline-none">
+                <option value="auto">🤖 자동 판정 (전력 차이 + 리그 결산 보상 기준)</option>
+                <option value="push">🔥 총력전 (승급·상위 결산 보상 목표 — 자원 집중 투입)</option>
+                <option value="save">🛡️ 자원 비축 (잔류 안정권/강적 회피 — 가속·경찰 휘장 아끼기)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Strategic Verdict Banner -->
+          <div id="vsDecisionBanner" class="rounded-xl border p-3.5 text-xs leading-relaxed"></div>
+
+          <!-- Win vs Loss League Settlement Comparison Cards -->
+          <div id="vsOutcomeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Generated Text Report Box -->
+        <div class="space-y-2 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-300">📋 생성된 전력 & 전략 브리핑 리포트</span>
+            <div class="flex items-center gap-2">
+              <span id="analysisCharCount" class="text-xs font-mono-num text-slate-400">0 / 3,000자</span>
+              <button onclick="copyAnalysisText()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700 transition">
+                📋 분석 결과 복사
+              </button>
+              <button onclick="sendAnalysisToMail()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition">
+                ✉️ 우편 공지 탭으로 보내기
+              </button>
+            </div>
+          </div>
+          <textarea id="analysisOutputArea" rows="13" readonly placeholder="상대 서버 번호(및 상대 연맹)를 선택하면 전력 비교 및 리그 전략 리포트가 자동으로 생성됩니다."
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed focus:outline-none font-sans"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 협곡전 정산 (2,000점 초과 참여자 추출)
+    ========================================================== -->
+    <section id="panel-canyon" class="hidden space-y-5">
+
+      <!-- Contextual API Key Missing Alert -->
+      <div class="api-missing-banner hidden rounded-2xl bg-rose-950/50 border border-rose-500/40 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="text-xs text-rose-200">
+          <span class="font-bold text-rose-300">⚠️ Gemini API 키가 설정되지 않았습니다.</span> 스크린샷에서 점수를 자동 추출하려면 상단에 API 키를 먼저 등록해 주세요.
+        </div>
+        <button onclick="focusApiKeySetup()" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs whitespace-nowrap transition">
+          🔑 지금 API 키 입력하기 ↑
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">🏜️ 협곡전(Canyon Clash) 기준 점수 초과자 정산</h2>
+            <p class="text-xs text-slate-400 mt-0.5">점수판 스크린샷을 여러 장 올리면 기준 점수 초과 연맹원만 중복 없이 추출합니다.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs text-slate-400">기준 점수 초과:</label>
+            <input id="canyonThreshold" type="number" value="2000" oninput="saveCanyonConfig(); renderCanyonOutputs();"
+              class="w-24 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-mono-num text-amber-300 text-right" />
+            <span class="text-xs text-slate-400">점</span>
+          </div>
+        </div>
+
+        <!-- Upload Area -->
+        <div id="canyonDropZone" onclick="document.getElementById('canyonFileInput').click()"
+          class="border-2 border-dashed border-slate-700 hover:border-amber-500/70 rounded-2xl p-6 text-center cursor-pointer bg-slate-900/50 transition">
+          <p class="text-sm font-semibold text-slate-200">📸 협곡전 점수 스크린샷 업로드 (클릭 또는 드래그 / Ctrl+V 붙여넣기)</p>
+          <p class="text-xs text-slate-400 mt-1">여러 장 동시 선택 가능 · 닉네임 및 개인 점수 자동 인식</p>
+          <input id="canyonFileInput" type="file" accept="image/*" multiple onchange="handleImageUpload(event, 'canyon')" class="hidden" />
+        </div>
+
+        <div id="canyonPreviewGrid" class="flex flex-wrap gap-2"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <button onclick="clearImages('canyon')" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 이미지 초기화</button>
+            <span id="canyonUploadCount" class="hidden text-xs font-mono-num text-amber-300"></span>
+          </div>
+          <button id="canyonAnalyzeBtn" onclick="analyzeCanyonImages()"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition">
+            🔍 Gemini AI 점수 추출 실행
+          </button>
+        </div>
+      </div>
+
+      <!-- Canyon Output -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-300">💬 연맹 채팅 공지용 (1줄 쉼표 구분)</span>
+            <button onclick="copyTextById('canyonChatOut')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">📋 복사</button>
+          </div>
+          <textarea id="canyonChatOut" rows="5" readonly placeholder="추출 결과가 여기에 표시됩니다."
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none"></textarea>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-300">✉️ 연맹 우편 발송용 (점수순 명단)</span>
+            <button onclick="copyTextById('canyonMailOut')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">📋 복사</button>
+          </div>
+          <textarea id="canyonMailOut" rows="5" readonly placeholder="점수별 상세 명단이 여기에 표시됩니다."
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: 경기장 순위표 (연맹원 100명 2단 PNG 생성)
+    ========================================================== -->
+    <section id="panel-arena" class="hidden space-y-5">
+
+      <!-- Contextual API Key Missing Alert -->
+      <div class="api-missing-banner hidden rounded-2xl bg-rose-950/50 border border-rose-500/40 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="text-xs text-rose-200">
+          <span class="font-bold text-rose-300">⚠️ Gemini API 키가 설정되지 않았습니다.</span> 순위 스크린샷을 인식해 2단 이미지로 변환하려면 상단에 API 키를 먼저 등록해 주세요.
+        </div>
+        <button onclick="focusApiKeySetup()" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs whitespace-nowrap transition">
+          🔑 지금 API 키 입력하기 ↑
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">🏆 연맹 경기장(Arena) 순위표 · 2단 고화질 이미지 생성</h2>
+            <p class="text-xs text-slate-400 mt-0.5">연맹원 100명의 순위 스크린샷을 올리면 자동 정렬 후 한눈에 보는 2단 PNG 표로 변환합니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <select id="arenaLimitSelect" onchange="saveArenaConfig(); onArenaLimitChange();"
+              class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-300 focus:border-amber-500 focus:outline-none">
+              <option value="all">전체 인원</option>
+              <option value="10">상위 10명</option>
+              <option value="20">상위 20명</option>
+              <option value="30">상위 30명</option>
+              <option value="50">상위 50명</option>
+            </select>
+            <input id="arenaTitleInput" type="text" value="ViVa 연맹 경기장 전투력 순위표" oninput="saveArenaConfig(); onArenaLimitChange();"
+              class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white flex-1 sm:w-60" />
+          </div>
+        </div>
+
+        <div id="arenaDropZone" onclick="document.getElementById('arenaFileInput').click()"
+          class="border-2 border-dashed border-slate-700 hover:border-amber-500/70 rounded-2xl p-6 text-center cursor-pointer bg-slate-900/50 transition">
+          <p class="text-sm font-semibold text-slate-200">📸 경기장 순위 스크린샷 업로드 (클릭 또는 드래그 / Ctrl+V 붙여넣기)</p>
+          <p class="text-xs text-slate-400 mt-1">1~100위 분할 캡처 이미지를 모두 올리면 순위 중복을 자동 병합합니다.</p>
+          <input id="arenaFileInput" type="file" accept="image/*" multiple onchange="handleImageUpload(event, 'arena')" class="hidden" />
+        </div>
+
+        <div id="arenaPreviewGrid" class="flex flex-wrap gap-2"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <button onclick="clearImages('arena')" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 이미지 초기화</button>
+            <span id="arenaUploadCount" class="hidden text-xs font-mono-num text-amber-300"></span>
+          </div>
+          <button id="arenaAnalyzeBtn" onclick="analyzeArenaImages()"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition">
+            🏆 순위표 추출 및 2단 이미지 생성
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas Output -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="arenaCountBadge" class="text-xs font-semibold text-slate-300">인식된 인원: 0명</span>
+          <div class="flex items-center gap-2">
+            <button onclick="copyArenaText()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">📝 텍스트 복사</button>
+            <button onclick="copyArenaCanvas()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 border border-slate-700">📋 이미지 클립보드 복사</button>
+            <button onclick="downloadArenaCanvas()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950">🖼️ PNG 다운로드</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto bg-slate-950 rounded-xl p-3 border border-slate-800 flex justify-center">
+          <canvas id="arenaCanvas" class="max-w-full h-auto rounded-lg shadow-xl"></canvas>
+        </div>
+
+        <!-- Arena Quick Edit Panel -->
+        <div id="arenaQuickEditWrap" class="hidden pt-3 border-t border-slate-800 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-amber-300">✏️ 추출 결과 빠른 보정 (오탈자·누락 수정 후 PNG 다시 그리기)</span>
+              <p class="text-[11px] text-slate-400">형식: <code class="text-slate-300">#순위 | 닉네임 | 전투력</code> (한 줄에 한 명씩)</p>
+            </div>
+            <button onclick="applyArenaEdits()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
+              🔄 수정 내용으로 이미지 다시 그리기
+            </button>
+          </div>
+          <textarea id="arenaEditTextarea" rows="6"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono-num text-slate-200 leading-relaxed focus:border-amber-500 focus:outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 우편 공지 (템플릿 + Gemini 영문 번역 + R등급 공지 생성기)
+    ========================================================== -->
+    <section id="panel-mail" class="hidden space-y-5">
+
+      <!-- Contextual API Key Missing Alert -->
+      <div class="api-missing-banner hidden rounded-2xl bg-rose-950/50 border border-rose-500/40 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="text-xs text-rose-200">
+          <span class="font-bold text-rose-300">⚠️ Gemini API 키가 설정되지 않았습니다.</span> 영문 자동 번역 버튼을 사용하려면 상단에 API 키를 먼저 등록해 주세요.
+        </div>
+        <button onclick="focusApiKeySetup()" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs whitespace-nowrap transition">
+          🔑 지금 API 키 입력하기 ↑
+        </button>
+      </div>
+
+      <!-- Mail Sub-Navigation Bar (Option A: Unified Mail & R-Rank Generator) -->
+      <div class="glass-card rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+        <div class="grid grid-cols-2 gap-1.5 flex-1">
+          <button type="button" id="mailSubBtn-general" onclick="switchMailSubTab('general')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 shadow">
+            <span>✉️</span><span>일반 / 템플릿 우편 &amp; 영문 번역</span>
+          </button>
+          <button type="button" id="mailSubBtn-rrank" onclick="switchMailSubTab('rrank')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-300 hover:bg-slate-800/70">
+            <span>🎖️</span><span>연맹 대결(VS) R등급 공지 생성기</span>
+          </button>
+        </div>
+        <span class="hidden md:inline-flex items-center px-3 py-1 text-[11px] text-slate-400">
+          생성 후 영문 번역 에디터로 바로 연동 가능
+        </span>
+      </div>
+
+      <!-- SUB-VIEW 1: 일반 / 템플릿 우편 작성 & 영문 번역 -->
+      <div id="mailSubView-general" class="space-y-5">
+
+
+
+      <!-- Preset & Custom Templates -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <h2 class="text-base font-bold text-white">✉️ 연맹 우편 공지 작성 & 영문 번역기</h2>
+          <div class="flex items-center gap-2">
+            <button onclick="saveCustomTemplate()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-emerald-300 border border-slate-700">
+              ➕ 현재 문구 템플릿 저장
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-[11px] text-slate-400 block">기본 공지 템플릿 선택:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="applyMailPreset('svs')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">🌐 SvS 서버전</button>
+            <button onclick="applyMailPreset('vs')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">🔥 VS 연맹 대결</button>
+            <button onclick="applyMailPreset('glory')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">⚔️ 영광의 전투</button>
+            <button onclick="applyMailPreset('canyon')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">🏜️ 협곡전 안내</button>
+            <button onclick="applyMailPreset('event')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">🏛️ 수도/이벤트</button>
+            <button onclick="applyMailPreset('general')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">📢 일반 공지</button>
+          </div>
+          <div id="customTemplatesList" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- Subject Line -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-slate-300">우편 제목</label>
+            <button onclick="copyTextById('mailSubjectInput')" class="text-xs text-amber-300 hover:underline">📋 제목 복사</button>
+          </div>
+          <input id="mailSubjectInput" type="text" placeholder="[ViVa] 공지 제목을 입력하세요"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-amber-500 focus:outline-none" />
+        </div>
+
+        <!-- Korean Input & Translated Output -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-300">🇰🇷 한글 공지 초안 (또는 전력 분석 삽입 내용)</label>
+                <span id="mailTranslationStaleBadge" class="hidden text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">⚠️ 수정됨 · 재번역 권장</span>
+              </div>
+              <button id="translateMailBtn" onclick="translateMailDraft()"
+                class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                🌐 Gemini 영문 번역
+              </button>
+            </div>
+            <textarea id="mailKoreanInput" rows="12" oninput="onMailKoreanInput()"
+              placeholder="한글로 공지 내용을 작성한 뒤 [Gemini 영문 번역]을 누르세요."
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-slate-200 leading-relaxed focus:border-amber-500 focus:outline-none"></textarea>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-300">📤 최종 우편 본문</label>
+                <select id="mailFormatSelect" onchange="updateFinalMailOutput()"
+                  class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-0.5 text-xs text-amber-300">
+                  <option value="bilingual">영어 + 한글 병기</option>
+                  <option value="enOnly">영어만 출력</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="mailCharCounter" class="text-xs font-mono-num text-slate-400">0 / 3,000자</span>
+                <button onclick="copyTextById('mailFinalOutput')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700">
+                  📋 본문 복사
+                </button>
+              </div>
+            </div>
+            <textarea id="mailFinalOutput" rows="12"
+              placeholder="번역 완료 시 영어+한글 또는 영어 전용 최종 우편문이 자동 조합됩니다."
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs sm:text-sm text-slate-200 leading-relaxed focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+      </div><!-- End of #mailSubView-general -->
+
+      <!-- SUB-VIEW 2: 연맹 대결(VS) R등급 공지문구 생성기 -->
+      <div id="mailSubView-rrank" class="hidden space-y-5">
+        <!-- Top Banner & Sample Loader -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-300 text-lg shrink-0">
+              🎖️
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">연맹 대결(VS) R등급 공지문구 생성기</h2>
+              <p class="text-xs text-slate-400">주간 운영 옵션(강등 적용/미적용) 선택 및 인게임 우편 전용 공지 자동 작성</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Two-Column Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left Column: Controls & Score Input (7 cols) -->
+          <div class="lg:col-span-7 space-y-5">
+
+            <!-- Step 1: Weekly Operation Mode -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">STEP 1 · 주간 운영 옵션</span>
+                <span id="rr_modeSummaryChip" class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold">
+                  패배 시 강등 적용
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="주간 운영 옵션">
+                <!-- Option A: Demotion Applied -->
+                <button
+                  type="button"
+                  data-rr-mode="strict"
+                  class="rr-mode-btn text-left p-4 rounded-xl border-2 transition-all border-amber-500 bg-amber-500/15 shadow-md"
+                >
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-bold text-sm text-white">강등 적용 (필승 주간)</span>
+                    <span class="w-4 h-4 rounded-full border-4 border-amber-400 bg-slate-950 rr-mode-dot"></span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    일일/주간 패배 시 점수 하위 인원 강등 (0점 미접속 제외), 주간 승리 시 전원 1단계 승급
+                  </p>
+                </button>
+
+                <!-- Option B: No Demotion -->
+                <button
+                  type="button"
+                  data-rr-mode="safe"
+                  class="rr-mode-btn text-left p-4 rounded-xl border-2 transition-all border-slate-800 bg-slate-950/60 hover:border-slate-700"
+                >
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-bold text-sm text-white">강등 미적용 (안전 / 도전 주간)</span>
+                    <span class="w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-950 rr-mode-dot"></span>
+                  </div>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    패배해도 리그 강등이 확정되지 않아 R등급 강등 없음, 주간 승리 시 전원 1단계 승급 유지
+                  </p>
+                </button>
+              </div>
+
+              <!-- Fine-tuning Sub-options -->
+              <div id="rr_strictSubOptions" class="pt-4 border-t border-slate-800/80">
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+                  <div>
+                    <label for="rr_demoteCountInput" class="block text-xs font-semibold text-slate-200">강등 하위 인원 수</label>
+                    <span class="text-[11px] text-slate-400">기본 5명 (0점자 제외 후 정확히 N명 산정)</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      id="rr_demoteCountInput"
+                      type="number"
+                      min="1"
+                      max="30"
+                      value="5"
+                      class="w-16 text-center bg-slate-900 border border-slate-700 rounded-lg py-1.5 text-sm font-mono-num font-bold text-white focus:outline-none focus:border-amber-500"
+                    />
+                    <span class="text-xs text-slate-400">명</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Announcement Stage & Outcome -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <span class="block text-xs font-bold uppercase tracking-wider text-amber-400">STEP 2 · 공지 시점 및 승패 선택</span>
+
+              <div class="grid grid-cols-3 gap-2 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
+                <button type="button" data-rr-stage="start" class="rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow">
+                  주간 시작 공지
+                </button>
+                <button type="button" data-rr-stage="daily" class="rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-slate-200">
+                  일일 대결 결과
+                </button>
+                <button type="button" data-rr-stage="weekly" class="rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-slate-200">
+                  주간 최종 결과
+                </button>
+              </div>
+
+              <!-- Dynamic Stage Details -->
+              <div id="rr_stageDetailControls" class="hidden pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div id="rr_daySelectorWrap" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                  <label for="rr_daySelect" class="block text-xs font-semibold text-slate-300 mb-1.5">진행 일차 선택</label>
+                  <select
+                    id="rr_daySelect"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-amber-500"
+                  >
+                    <option value="1일차 (개조 차량 강화)">1일차 (월 · 개조 차량 강화)</option>
+                    <option value="2일차 (대피소 업그레이드)">2일차 (화 · 대피소 업그레이드)</option>
+                    <option value="3일차 (과학의 시대)">3일차 (수 · 과학의 시대)</option>
+                    <option value="4일차 (영웅 주도권)">4일차 (목 · 영웅 주도권)</option>
+                    <option value="5일차 (종합 성장)">5일차 (금 · 종합 성장)</option>
+                    <option value="6일차 (적 섬멸자)">6일차 (토 · 적 섬멸자)</option>
+                  </select>
+                </div>
+
+                <div id="rr_outcomeSelectorWrap" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                  <span class="block text-xs font-semibold text-slate-300 mb-1.5">대결 결과</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      data-rr-outcome="win"
+                      class="rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-emerald-500 bg-emerald-500/20 text-emerald-300"
+                    >
+                      승리 (WIN)
+                    </button>
+                    <button
+                      type="button"
+                      data-rr-outcome="loss"
+                      class="rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700"
+                    >
+                      패배 (LOSS)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Score Input -->
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">STEP 3 · 대결 점수표 입력</span>
+                <span id="rr_scoreRequirementBadge" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-medium">
+                  점수 입력 불필요 (주간 시작 공지)
+                </span>
+              </div>
+
+              <div id="rr_scoreDisabledNotice" class="rounded-xl bg-slate-950/70 border border-slate-800/90 p-3.5 text-xs text-slate-300 flex items-start gap-2.5">
+                <span class="text-amber-400 shrink-0">ℹ️</span>
+                <span id="rr_scoreDisabledReason">주간 시작 안내 공지이므로 점수 입력 없이 규칙 안내 문구만 즉시 생성됩니다.</span>
+              </div>
+
+              <div id="rr_scoreInputContainer" class="hidden space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>형식: <code class="text-slate-300">닉네임 점수</code>, <code class="text-slate-300">닉네임, 점수</code> 또는 엑셀/순위표 붙여넣기</span>
+                  <button type="button" id="rr_btnClearScore" class="text-slate-400 hover:text-rose-400 underline">입력 지우기</button>
+                </div>
+                <textarea
+                  id="rr_scoreTextarea"
+                  rows="7"
+                  placeholder="예시:&#10;별빛기사 4,820,000&#10;강철심장 3,150,000&#10;새벽바람 1,240,000&#10;잠수유저 0"
+                  class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none p-3.5 text-xs sm:text-sm text-slate-100 placeholder-slate-600 leading-relaxed"
+                ></textarea>
+                <div id="rr_parseStatusLine" class="text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+                  <span>인식된 인원: 0명 (0점 미접속 제외: 0명)</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Ready-to-Copy Announcement Output (5 cols) -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="glass-card rounded-2xl p-5 border border-amber-500/30 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+                <div>
+                  <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <span>생성된 우편 공지문구</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">공지문구 전용</span>
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-0.5">부가 설명 없이 인게임 우편에 바로 붙여넣을 수 있습니다.</p>
+                </div>
+                <span id="rr_charCountBadge" class="text-xs font-mono-num font-semibold text-slate-300 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">
+                  현재 글자 수: 0자
+                </span>
+              </div>
+
+              <textarea
+                id="rr_outputAnnouncement"
+                rows="16"
+                readonly
+                class="w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs sm:text-sm text-slate-100 leading-relaxed focus:outline-none resize-y"
+              ></textarea>
+
+              <div class="space-y-2.5">
+                <button
+                  type="button"
+                  id="rr_btnCopyOutput"
+                  class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2"
+                >
+                  <span id="rr_copyBtnIcon">📋</span>
+                  <span id="rr_copyBtnText">공지문구 복사</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="rr_btnSendToMail"
+                  class="w-full py-2.5 px-4 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/35 active:scale-[0.99] text-indigo-200 border border-indigo-500/40 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2"
+                >
+                  <span>🌐</span>
+                  <span>영문 번역 우편으로 보내기</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- End of #mailSubView-rrank -->
+
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-amber-500/50 text-xs sm:text-sm font-medium text-white shadow-2xl"></div>
+
+  <script>
+    // =========================================================
+    // GLOBAL STATE & INITIALIZATION
+    // =========================================================
+    let rankingsData = null;
+    let currentPowerMode = 'svs';      // 'svs' | 'vs' | 'glory'
+    let currentPosition = 'attack';    // 'attack' | 'defense'
+    let lastTranslatedEnglish = '';
+    let uploadedImages = { canyon: [], arena: [] };
+    let canyonExtractedPlayers = [];
+    let arenaMembers = [];
+
+    // 4-Week VS League Record State: 'W' | 'L' | 'P' (Pending/Current)
+    let vsWeeklyRecord = ['L', 'W', 'W', 'P'];
+
+    // Fallback Flash models used only if /v1beta/models discovery fails
+    const GEMINI_FALLBACK_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    let discoveredFlashModel = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshApiKeyUI();
+
+      // Load saved configs
+      const savedServer = localStorage.getItem('viva_my_server');
+      const savedTag = localStorage.getItem('viva_my_tag');
+      const savedOppServer = localStorage.getItem('viva_opp_server');
+      const savedCanyonThreshold = localStorage.getItem('viva_canyon_threshold');
+      const savedArenaTitle = localStorage.getItem('viva_arena_title');
+      const savedArenaLimit = localStorage.getItem('viva_arena_limit');
+
+      if (savedServer) document.getElementById('myServerInput').value = savedServer;
+      if (savedTag) document.getElementById('myTagInput').value = savedTag;
+      if (savedOppServer) document.getElementById('oppServerInput').value = savedOppServer;
+      if (savedCanyonThreshold !== null && savedCanyonThreshold !== '') {
+        document.getElementById('canyonThreshold').value = savedCanyonThreshold;
+      }
+      if (savedArenaTitle) document.getElementById('arenaTitleInput').value = savedArenaTitle;
+      if (savedArenaLimit) document.getElementById('arenaLimitSelect').value = savedArenaLimit;
+
+      // Setup Drag & Drop for Canyon & Arena
+      setupDropZone('canyonDropZone', 'canyon');
+      setupDropZone('arenaDropZone', 'arena');
+
+      // Load VS league state
+      loadVsLeagueState();
+      renderVsWeekButtons();
+
+      renderCustomTemplates();
+      drawEmptyArenaCanvas();
+      loadRankingsData(false);
+
+      // Global paste listener for screenshots
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        const files = [];
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const f = item.getAsFile();
+            if (f) files.push(f);
+          }
+        }
+        if (files.length > 0) {
+          const activeTab = !document.getElementById('panel-canyon').classList.contains('hidden') ? 'canyon'
+            : !document.getElementById('panel-arena').classList.contains('hidden') ? 'arena' : null;
+          if (activeTab) {
+            processImageFiles(files, activeTab);
+            showToast(`📋 클립보드 이미지 ${files.length}장이 추가되었습니다.`);
+          }
+        }
+      });
+    });
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    async function copyToClipboard(text, successMsg = '📋 클립보드에 복사되었습니다.') {
+      if (!text) return false;
+      let copied = false;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        if (successMsg) showToast(successMsg);
+      } else {
+        showToast('⚠️ 브라우저 보안 설정으로 자동 복사에 실패했습니다. 직접 선택 후 복사해 주세요.');
+      }
+      return copied;
+    }
+
+    function switchTab(tabName) {
+      ['power', 'canyon', 'arena', 'mail'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === tabName);
+      });
+    }
+
+    // =========================================================
+    // GEMINI API KEY UI & VERIFICATION MANAGEMENT
+    // =========================================================
+    function getStoredApiKey() {
+      return (localStorage.getItem('viva_gemini_api_key') || '').trim();
+    }
+
+    function maskApiKey(key) {
+      if (!key) return '';
+      if (key.length <= 10) return `${key.slice(0, 4)}••••`;
+      return `${key.slice(0, 6)}••••${key.slice(-4)}`;
+    }
+
+    function refreshApiKeyUI(isEditing = false) {
+      const key = getStoredApiKey();
+      const container = document.getElementById('apiKeyContainer');
+      const configuredView = document.getElementById('apiConfiguredView');
+      const editorView = document.getElementById('apiEditorView');
+      const cancelBtn = document.getElementById('apiCancelEditBtn');
+      const unsetBadge = document.getElementById('apiUnsetBadge');
+      const missingBanners = document.querySelectorAll('.api-missing-banner');
+
+      missingBanners.forEach(b => b.classList.toggle('hidden', Boolean(key)));
+
+      if (key && !isEditing) {
+        container.className = 'rounded-xl px-3 py-2 border transition-all duration-200 bg-emerald-950/20 border-emerald-500/40';
+        configuredView.classList.remove('hidden');
+        editorView.classList.add('hidden');
+        document.getElementById('apiMaskedPreview').textContent = maskApiKey(key);
+        document.getElementById('apiKeyInput').value = key;
+      } else {
+        container.className = key
+          ? 'rounded-xl px-3 py-2 border transition-all duration-200 bg-slate-900 border-amber-500/50'
+          : 'rounded-xl px-3 py-2 border transition-all duration-200 bg-rose-950/25 border-rose-500/55';
+        configuredView.classList.add('hidden');
+        editorView.classList.remove('hidden');
+
+        if (key) {
+          unsetBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/35 whitespace-nowrap';
+          unsetBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>키 수정 중</span>';
+          cancelBtn.classList.remove('hidden');
+          document.getElementById('apiKeyInput').value = key;
+        } else {
+          unsetBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/35 whitespace-nowrap';
+          unsetBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>API 키 미설정</span>';
+          cancelBtn.classList.add('hidden');
+          document.getElementById('apiKeyInput').value = '';
+        }
+      }
+    }
+
+    function openApiKeyEditor() {
+      refreshApiKeyUI(true);
+      const inp = document.getElementById('apiKeyInput');
+      inp.type = 'text';
+      inp.focus();
+      inp.select();
+    }
+
+    function cancelApiKeyEditor() {
+      document.getElementById('apiKeyInput').type = 'password';
+      refreshApiKeyUI(false);
+    }
+
+    function saveGeminiApiKeyFromInput() {
+      const inp = document.getElementById('apiKeyInput');
+      const val = inp.value.trim();
+      if (!val) {
+        showToast('⚠️ 저장할 Gemini API 키를 입력해 주세요.');
+        inp.focus();
+        return;
+      }
+      if (!val.startsWith('AIza') && !val.startsWith('AQ.')) {
+        showToast('⚠️ Gemini API 키 형식을 다시 확인해 주세요 (보통 AIza 또는 AQ.로 시작).');
+      }
+      localStorage.setItem('viva_gemini_api_key', val);
+      discoveredFlashModel = null;
+      inp.type = 'password';
+      const vBadge = document.getElementById('apiVerifiedBadge');
+      vBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+      vBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Gemini API 연결됨</span>';
+      refreshApiKeyUI(false);
+      showToast(`✅ Gemini API 키(${maskApiKey(val)})가 저장되었습니다.`);
+    }
+
+    function deleteGeminiApiKey() {
+      if (!confirm('저장된 Gemini API 키를 브라우저에서 삭제하시겠습니까?')) return;
+      localStorage.removeItem('viva_gemini_api_key');
+      discoveredFlashModel = null;
+      refreshApiKeyUI(false);
+      showToast('🗑️ 저장된 API 키가 삭제되었습니다.');
+    }
+
+    function toggleApiKeyVisibility() {
+      const inp = document.getElementById('apiKeyInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function focusApiKeySetup() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      refreshApiKeyUI(true);
+      setTimeout(() => {
+        const inp = document.getElementById('apiKeyInput');
+        inp.focus();
+      }, 250);
+    }
+
+    function scoreFlashModel(name) {
+      const verMatch = name.match(/gemini-(\d+)(?:\.(\d+))?/i);
+      const major = verMatch ? parseInt(verMatch[1], 10) : 0;
+      const minor = verMatch && verMatch[2] ? parseInt(verMatch[2], 10) : 0;
+      const isPreviewOrExp = /(preview|exp)/i.test(name);
+      const isLite = /lite/i.test(name);
+      const stability = !isPreviewOrExp && !isLite ? 3 : (!isPreviewOrExp ? 2 : 1);
+      return { major, minor, stability, name };
+    }
+
+    async function discoverBestFlashModel(apiKey) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      const models = (data.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => m.name.replace(/^models\//, ''))
+        .filter(name => /flash/i.test(name) && !/(embedding|tts|image|audio|live|thinking|robotics|computer-use|customtools)/i.test(name));
+
+      models.sort((a, b) => {
+        const sa = scoreFlashModel(a);
+        const sb = scoreFlashModel(b);
+        if (sb.major !== sa.major) return sb.major - sa.major;
+        if (sb.minor !== sa.minor) return sb.minor - sa.minor;
+        if (sb.stability !== sa.stability) return sb.stability - sa.stability;
+        return b.localeCompare(a, undefined, { numeric: true });
+      });
+      return models[0] || null;
+    }
+
+    async function testGeminiApiKey() {
+      const key = getStoredApiKey();
+      if (!key) return focusApiKeySetup();
+      const btn = document.getElementById('apiTestBtn');
+      const vBadge = document.getElementById('apiVerifiedBadge');
+      btn.disabled = true;
+      btn.textContent = '⏳ 확인 중...';
+
+      try {
+        const bestModel = await discoverBestFlashModel(key);
+        if (bestModel) discoveredFlashModel = bestModel;
+        const activeLabel = bestModel || GEMINI_FALLBACK_MODELS[0];
+        vBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/50';
+        vBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>검증됨 (${activeLabel})</span>`;
+        showToast(`✅ Gemini API 인증 완료! 사용 모델: ${activeLabel}`);
+      } catch (err) {
+        vBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/50';
+        vBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>키 오류 확인 필요</span>';
+        alert(`API 키 연결 테스트 실패:\n${err.message}\n\n[변경] 버튼을 눌러 유효한 키를 다시 입력해 주세요.`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🧪 연결 테스트';
+      }
+    }
+
+    function savePowerConfig() {
+      localStorage.setItem('viva_my_server', document.getElementById('myServerInput').value.trim() || '396');
+      localStorage.setItem('viva_my_tag', document.getElementById('myTagInput').value.trim() || 'ViVa');
+    }
+
+    function saveOppServerConfig() {
+      localStorage.setItem('viva_opp_server', document.getElementById('oppServerInput').value.trim());
+    }
+
+    function saveCanyonConfig() {
+      localStorage.setItem('viva_canyon_threshold', document.getElementById('canyonThreshold').value.trim());
+    }
+
+    function saveArenaConfig() {
+      localStorage.setItem('viva_arena_title', document.getElementById('arenaTitleInput').value);
+      localStorage.setItem('viva_arena_limit', document.getElementById('arenaLimitSelect').value);
+    }
+
+    // =========================================================
+    // VS 4-WEEK LEAGUE STATE & REWARD DATA
+    // =========================================================
+    const VS_LEAGUE_TIERS = {
+      diamond: {
+        nameKo: '다이아몬드 리그',
+        nameEn: 'Diamond League',
+        promoteKo: '최상위 티어 유지 / 명예의 전당권 (1~3위)',
+        promoteEn: 'Top-tier Diamond Elite contention (Rank 1–3)',
+        relegateKo: '골드 리그 강등 (13~16위)',
+        relegateEn: 'Relegation to Gold League (Rank 13–16)',
+        rewards: {
+          rank1: '경찰 휘장 약 20,000개 + 연구 가속 약 300시간',
+          rank2_3: '경찰 휘장 약 17,500개 + 가속 약 280시간',
+          rank4_8: '경찰 휘장 약 11,000~14,000개 + 가속 약 250시간',
+          rank9_16: '경찰 휘장 약 7,000~9,500개 + 가속 약 220시간'
+        },
+        rewardsEn: {
+          rank1: '~20,000 Police Badges + ~300h Speedups',
+          rank2_3: '~17,500 Police Badges + ~280h Speedups',
+          rank4_8: '~11,000–14,000 Police Badges + ~250h Speedups',
+          rank9_16: '~7,000–9,500 Police Badges + ~220h Speedups'
+        }
+      },
+      gold: {
+        nameKo: '골드 리그',
+        nameEn: 'Gold League',
+        promoteKo: '다이아몬드 리그 승급 (1~3위)',
+        promoteEn: 'Promotion to Diamond League (Rank 1–3)',
+        relegateKo: '실버 리그 강등 (13~16위)',
+        relegateEn: 'Relegation to Silver League (Rank 13–16)',
+        rewards: {
+          rank1: '다이아 승급 + 골드 1위 결산 경찰 휘장·가속 패키지',
+          rank2_3: '다이아 승급 + 골드 2~3위 결산 경찰 휘장·가속 패키지',
+          rank4_8: '골드 잔류 + 4~8위 중상위 결산 보상',
+          rank9_16: '9~12위 잔류 / 13~16위 강등 및 하위 결산 보상'
+        },
+        rewardsEn: {
+          rank1: 'Diamond Promotion + Gold Rank 1 Police Badges & Speedups',
+          rank2_3: 'Diamond Promotion + Gold Rank 2–3 Police Badges & Speedups',
+          rank4_8: 'Gold Stay + Rank 4–8 Mid-Upper Settlement Rewards',
+          rank9_16: 'Rank 9–12 Stay / Rank 13–16 Relegation & Lower Rewards'
+        }
+      },
+      silver: {
+        nameKo: '실버 리그',
+        nameEn: 'Silver League',
+        promoteKo: '골드 리그 승급 (1~3위)',
+        promoteEn: 'Promotion to Gold League (Rank 1–3)',
+        relegateKo: '최하위 티어 (강등 없음)',
+        relegateEn: 'Base Tier (No Relegation)',
+        rewards: {
+          rank1: '골드 승급 + 실버 1위 결산 경찰 휘장·가속 패키지',
+          rank2_3: '골드 승급 + 실버 2~3위 결산 경찰 휘장·가속 패키지',
+          rank4_8: '실버 4~8위 중상위 결산 보상',
+          rank9_16: '실버 9~16위 기본 결산 보상'
+        },
+        rewardsEn: {
+          rank1: 'Gold Promotion + Silver Rank 1 Police Badges & Speedups',
+          rank2_3: 'Gold Promotion + Silver Rank 2–3 Police Badges & Speedups',
+          rank4_8: 'Silver Rank 4–8 Mid-Upper Settlement Rewards',
+          rank9_16: 'Silver Rank 9–16 Base Settlement Rewards'
+        }
+      }
+    };
+
+    function loadVsLeagueState() {
+      try {
+        const savedRec = JSON.parse(localStorage.getItem('viva_vs_weekly_record') || 'null');
+        if (Array.isArray(savedRec) && savedRec.length === 4) {
+          vsWeeklyRecord = savedRec;
+        }
+        const savedTier = localStorage.getItem('viva_vs_league_tier');
+        if (savedTier && VS_LEAGUE_TIERS[savedTier]) {
+          document.getElementById('vsLeagueTierSelect').value = savedTier;
+        }
+        const savedStance = localStorage.getItem('viva_vs_stance');
+        if (savedStance) {
+          document.getElementById('vsStrategyStanceSelect').value = savedStance;
+        }
+      } catch (_) {}
+    }
+
+    function saveVsLeagueState() {
+      localStorage.setItem('viva_vs_weekly_record', JSON.stringify(vsWeeklyRecord));
+      localStorage.setItem('viva_vs_league_tier', document.getElementById('vsLeagueTierSelect').value);
+      localStorage.setItem('viva_vs_stance', document.getElementById('vsStrategyStanceSelect').value);
+    }
+
+    function cycleVsWeek(idx) {
+      const order = ['P', 'W', 'L'];
+      const cur = vsWeeklyRecord[idx] || 'P';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      vsWeeklyRecord[idx] = next;
+      saveVsLeagueState();
+      renderVsWeekButtons();
+      runPowerAnalysis();
+    }
+
+    function renderVsWeekButtons() {
+      let wins = 0;
+      let losses = 0;
+      let pending = 0;
+
+      vsWeeklyRecord.forEach((state, idx) => {
+        const btn = document.getElementById(`vs-week-btn-${idx}`);
+        if (!btn) return;
+        if (state === 'W') {
+          wins++;
+          btn.className = 'py-2 px-2 rounded-lg border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 text-xs font-bold transition';
+          btn.textContent = `${idx + 1}주차: 승리 (W)`;
+        } else if (state === 'L') {
+          losses++;
+          btn.className = 'py-2 px-2 rounded-lg border border-rose-500/50 bg-rose-500/15 text-rose-300 text-xs font-bold transition';
+          btn.textContent = `${idx + 1}주차: 패배 (L)`;
+        } else {
+          pending++;
+          btn.className = 'py-2 px-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 text-xs font-bold transition';
+          btn.textContent = `${idx + 1}주차: 진행/예정`;
+        }
+      });
+
+      const currentWeekNum = Math.min(4, wins + losses + 1);
+      const badge = document.getElementById('vsRecordSummaryBadge');
+      if (badge) {
+        badge.textContent = pending > 0
+          ? `현재 ${wins}승 ${losses}패 (${currentWeekNum}주차 기준)`
+          : `4주 최종 ${wins}승 ${losses}패`;
+      }
+    }
+
+    function getLeagueProjection(wins, losses) {
+      // Based on 16-alliance Swiss-style 4-week bracket distribution:
+      // 4W0L (1 team: #1)
+      // 3W1L (4 teams: #2-#5)
+      // 2W2L (6 teams: #6-#11)
+      // 1W3L (4 teams: #12-#15)
+      // 0W4L (1 team: #16)
+      const totalPlayed = wins + losses;
+      const rem = Math.max(0, 4 - totalPlayed);
+      const bestW = wins + rem;
+      const bestL = losses;
+      const worstW = wins;
+      const worstL = losses + rem;
+
+      function mapRecordToBracket(w, l) {
+        if (w >= 4) return { rankRange: '1위 확정권', bracketKey: 'rank1', statusKo: '우승 및 상위 리그 승급 확정', statusEn: 'Champion & Promotion Secured' };
+        if (w === 3) return { rankRange: '2위 ~ 5위', bracketKey: 'rank2_3', statusKo: '상위 리그 승급권(1~3위) 도전 & 2~3위/4~8위 보상', statusEn: 'Promotion Contention (Top 3) & Rank 2–3 / 4–8 Rewards' };
+        if (w === 2) return { rankRange: '6위 ~ 11위', bracketKey: 'rank4_8', statusKo: '현 리그 잔류 확정(강등 면제) & 4~8위 / 9~16위 경계', statusEn: 'League Stay Secured (No Relegation) & Rank 4–8 / 9–16 Borderline' };
+        if (w === 1) return { rankRange: '12위 ~ 15위', bracketKey: 'rank9_16', statusKo: '강등 위험권 (13~16위 강등 주의)', statusEn: 'Relegation Danger Zone (Rank 13–16 Relegated)' };
+        return { rankRange: '16위', bracketKey: 'rank9_16', statusKo: '최하위 강등권', statusEn: 'Bottom Relegation Zone' };
+      }
+
+      return {
+        wins,
+        losses,
+        rem,
+        bestW,
+        bestL,
+        worstW,
+        worstL,
+        winCase: mapRecordToBracket(bestW, bestL),
+        lossCase: mapRecordToBracket(worstW, worstL)
+      };
+    }
+
+    // =========================================================
+    // RANKINGS.JSON LOADER & FORMATTERS
+    // =========================================================
+    async function loadRankingsData(isManualRefresh) {
+      const badge = document.getElementById('snapshotBadge');
+      const meta = document.getElementById('snapshotMeta');
+      badge.textContent = '불러오는 중...';
+      try {
+        const res = await fetch(`./rankings.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !data.servers) throw new Error('Invalid rankings.json schema');
+        rankingsData = data;
+        const dt = data.updatedAt ? new Date(data.updatedAt).toLocaleString('ko-KR') : '알 수 없음';
+        badge.textContent = '정상 연결됨';
+        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        meta.textContent = `데이터 기준: ${dt} · 총 ${data.serverCount || Object.keys(data.servers).length}개 서버 (${data.totalAlliances || 0}개 연맹)`;
+        if (isManualRefresh) showToast('✅ 최신 rankings.json 데이터를 불러왔습니다.');
+        onOppServerChange();
+      } catch (err) {
+        badge.textContent = '파일 대기 중';
+        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        meta.textContent = 'rankings.json이 아직 없거나 로컬 파일 모드입니다. GitHub Actions 실행 후 자동 연결되며, 우측 버튼으로 샘플 테스트나 JSON 직접 열기가 가능합니다.';
+      }
+    }
+
+    function handleManualJsonUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data.servers) throw new Error('Invalid format');
+          rankingsData = data;
+          const badge = document.getElementById('snapshotBadge');
+          badge.textContent = '수동 JSON 로드됨';
+          badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          document.getElementById('snapshotMeta').textContent = `파일명: ${file.name} · 총 ${Object.keys(data.servers).length}개 서버 로드 완료`;
+          showToast('✅ JSON 랭킹 데이터를 성공적으로 불러왔습니다.');
+          onOppServerChange();
+        } catch (err) {
+          alert('올바른 rankings.json 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+
+
+    function formatPower(raw) {
+      if (!raw || isNaN(raw)) return '0';
+      const abs = Math.abs(raw);
+      const sign = raw < 0 ? '-' : '';
+      if (abs >= 1e12) return `${sign}${(abs / 1e12).toFixed(2)}T`;
+      if (abs >= 1e9) return `${sign}${(abs / 1e9).toFixed(2)}B`;
+      if (abs >= 1e6) return `${sign}${(abs / 1e6).toFixed(1)}M`;
+      if (abs >= 1e3) return `${sign}${(abs / 1e3).toFixed(0)}K`;
+      return `${sign}${abs}`;
+    }
+
+    function formatSignedPower(diff) {
+      const prefix = diff > 0 ? '+' : '';
+      return `${prefix}${formatPower(diff)}`;
+    }
+
+    function formatSignedPct(pct) {
+      const prefix = pct > 0 ? '+' : '';
+      return `${prefix}${pct.toFixed(1)}%`;
+    }
+
+    // =========================================================
+    // POWER COMPARISON MODE & POSITION CONTROLS
+    // =========================================================
+    function setPowerMode(mode) {
+      currentPowerMode = mode;
+      ['svs', 'vs', 'glory'].forEach(m => {
+        document.getElementById(`mode-btn-${m}`).classList.toggle('active', m === mode);
+      });
+
+      const posWrap = document.getElementById('positionControlWrap');
+      const oppSrvWrap = document.getElementById('oppServerWrap');
+      const oppAllWrap = document.getElementById('oppAllianceWrap');
+      const btnWrap = document.getElementById('analyzeBtnWrap');
+      const atkBtn = document.getElementById('pos-btn-atk');
+      const defBtn = document.getElementById('pos-btn-def');
+      const vsLeaguePanel = document.getElementById('vsLeaguePanel');
+
+      vsLeaguePanel.classList.toggle('hidden', mode !== 'vs');
+
+      if (mode === 'svs') {
+        posWrap.classList.remove('hidden');
+        oppAllWrap.classList.add('hidden');
+        oppSrvWrap.className = 'md:col-span-3 space-y-1.5';
+        btnWrap.className = 'md:col-span-4';
+        document.getElementById('positionControlLabel').textContent = 'SvS 침략권 포지션';
+        atkBtn.textContent = '⚔️ 침공 (Invasion)';
+        defBtn.textContent = '🛡️ 수비 (Defense)';
+      } else if (mode === 'vs') {
+        posWrap.classList.add('hidden');
+        oppAllWrap.classList.remove('hidden');
+        oppSrvWrap.className = 'md:col-span-3 space-y-1.5';
+        oppAllWrap.className = 'md:col-span-5 space-y-1.5';
+        btnWrap.className = 'md:col-span-4';
+      } else if (mode === 'glory') {
+        posWrap.classList.remove('hidden');
+        oppAllWrap.classList.remove('hidden');
+        oppSrvWrap.className = 'md:col-span-3 space-y-1.5';
+        oppAllWrap.className = 'md:col-span-4 space-y-1.5';
+        btnWrap.className = 'md:col-span-12';
+        document.getElementById('positionControlLabel').textContent = '영광의 전투 포지션 (AC1 기준)';
+        atkBtn.textContent = '⚔️ 공격 (AC1 파괴)';
+        defBtn.textContent = '🛡️ 수비 (AC1 방어)';
+      }
+
+      onOppServerChange();
+    }
+
+    function setBattlePosition(pos) {
+      currentPosition = pos;
+      const atkBtn = document.getElementById('pos-btn-atk');
+      const defBtn = document.getElementById('pos-btn-def');
+      if (pos === 'attack') {
+        atkBtn.className = 'pos-btn active-atk py-2 px-3 rounded-xl border text-xs sm:text-sm font-bold transition';
+        defBtn.className = 'pos-btn py-2 px-3 rounded-xl border border-slate-700 text-xs sm:text-sm font-bold text-slate-400 transition';
+      } else {
+        atkBtn.className = 'pos-btn py-2 px-3 rounded-xl border border-slate-700 text-xs sm:text-sm font-bold text-slate-400 transition';
+        defBtn.className = 'pos-btn active-def py-2 px-3 rounded-xl border text-xs sm:text-sm font-bold transition';
+      }
+      runPowerAnalysis();
+    }
+
+    function clearPowerAnalysisOutputs() {
+      document.getElementById('visualMetricsContainer').classList.add('hidden');
+      document.getElementById('analysisOutputArea').value = '';
+      const charEl = document.getElementById('analysisCharCount');
+      charEl.textContent = '0 / 3,000자';
+      charEl.className = 'text-xs font-mono-num text-slate-400';
+      window._lastAnalysisSubject = '';
+      window._lastAnalysisEn = '';
+      window._lastAnalysisKo = '';
+
+      const banner = document.getElementById('vsDecisionBanner');
+      const grid = document.getElementById('vsOutcomeGrid');
+      if (banner) {
+        banner.className = 'rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 text-xs text-slate-400';
+        banner.textContent = '유효한 상대 서버 번호와 연맹을 선택하면 리그 승부 판단 결과가 표시됩니다.';
+      }
+      if (grid) grid.innerHTML = '';
+    }
+
+    function onOppServerChange() {
+      const oppSrv = document.getElementById('oppServerInput').value.trim();
+      const select = document.getElementById('oppAllianceSelect');
+
+      if (!rankingsData || !rankingsData.servers) {
+        select.innerHTML = '<option value="">rankings.json 데이터를 먼저 로드하세요</option>';
+        clearPowerAnalysisOutputs();
+        return;
+      }
+
+      const list = rankingsData.servers[oppSrv];
+      if (!oppSrv) {
+        select.innerHTML = '<option value="">상대 서버 번호를 입력하세요</option>';
+        clearPowerAnalysisOutputs();
+        return;
+      }
+      if (!list || list.length === 0) {
+        select.innerHTML = `<option value="">${oppSrv}서버 데이터가 스냅샷에 없습니다</option>`;
+        clearPowerAnalysisOutputs();
+        return;
+      }
+
+      select.innerHTML = list.map((a, idx) => {
+        const missileTag = (a.rank || 999) <= 5 ? '🚀미사일' : '미사일없음';
+        return `<option value="${idx}">#${a.rank} [${a.tag}] ${a.name} — ${a.powerStr} (${a.members}/${a.maxMembers || 100} · ${missileTag})</option>`;
+      }).join('');
+
+      runPowerAnalysis();
+    }
+
+    // =========================================================
+    // CORE POWER ANALYSIS ENGINE
+    // =========================================================
+    function runPowerAnalysis() {
+      if (!rankingsData || !rankingsData.servers) return;
+
+      const mySrv = document.getElementById('myServerInput').value.trim() || '396';
+      const rawTag = document.getElementById('myTagInput').value.trim() || 'ViVa';
+      const myTag = rawTag.toLowerCase();
+      const oppSrv = document.getElementById('oppServerInput').value.trim();
+      const lang = 'bilingual';
+
+      const myServerList = rankingsData.servers[mySrv] || [];
+      const oppServerList = rankingsData.servers[oppSrv] || [];
+
+      const warnEl = document.getElementById('myTagWarningBadge');
+      if (myServerList.length === 0) {
+        warnEl.textContent = `⚠️ ${mySrv}서버 데이터가 스냅샷에 없습니다.`;
+        warnEl.classList.remove('hidden');
+        clearPowerAnalysisOutputs();
+        return;
+      }
+
+      const matchedMy = myServerList.find(a => a.tag.toLowerCase() === myTag);
+      if (!matchedMy) {
+        warnEl.textContent = `⚠️ [${rawTag}] 미발견 → #${myServerList[0].rank} [${myServerList[0].tag}] 기준 대체`;
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+        warnEl.textContent = '';
+      }
+
+      if (oppServerList.length === 0) {
+        clearPowerAnalysisOutputs();
+        return;
+      }
+
+      const myAlliance = matchedMy || myServerList[0];
+
+      if (currentPowerMode === 'svs') {
+        analyzeSvS(mySrv, oppSrv, myServerList, oppServerList, myAlliance, lang);
+      } else if (currentPowerMode === 'vs') {
+        const oppIdx = parseInt(document.getElementById('oppAllianceSelect').value, 10) || 0;
+        const oppAlliance = oppServerList[oppIdx] || oppServerList[0];
+        analyzeVS(mySrv, oppSrv, myAlliance, oppAlliance, lang);
+      } else if (currentPowerMode === 'glory') {
+        const oppIdx = parseInt(document.getElementById('oppAllianceSelect').value, 10) || 0;
+        const oppAlliance = oppServerList[oppIdx] || oppServerList[0];
+        analyzeGloryWar(mySrv, oppSrv, myServerList, oppServerList, myAlliance, oppAlliance, lang);
+      }
+    }
+
+    function renderMetricCards(cards, lineupHtml = '', missileBannerHtml = '') {
+      const container = document.getElementById('visualMetricsContainer');
+      const missileWrap = document.getElementById('missileBannerWrap');
+      const grid = document.getElementById('metricsCardsGrid');
+      const lineupGrid = document.getElementById('svsLineupGrid');
+
+      container.classList.remove('hidden');
+
+      if (missileBannerHtml) {
+        missileWrap.classList.remove('hidden');
+        missileWrap.innerHTML = missileBannerHtml;
+      } else {
+        missileWrap.classList.add('hidden');
+        missileWrap.innerHTML = '';
+      }
+
+      grid.innerHTML = cards.map(c => {
+        const badgeColor = c.diff > 0
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+          : c.diff < 0
+            ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+            : 'bg-slate-800 text-slate-300 border-slate-700';
+        return `
+          <div class="bg-slate-900/95 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-slate-400">${c.title}</span>
+              <span class="text-[11px] font-mono-num font-bold px-2 py-0.5 rounded border ${badgeColor}">${c.badge}</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 pt-1">
+              <div>
+                <div class="text-[10px] text-amber-400 font-semibold">${c.myLabel}</div>
+                <div class="text-base font-mono-num font-extrabold text-white">${c.myVal}</div>
+              </div>
+              <div class="text-xs text-slate-500 font-bold">VS</div>
+              <div class="text-right">
+                <div class="text-[10px] text-slate-400 font-semibold">${c.oppLabel}</div>
+                <div class="text-base font-mono-num font-extrabold text-slate-200">${c.oppVal}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (lineupHtml) {
+        lineupGrid.classList.remove('hidden');
+        lineupGrid.innerHTML = lineupHtml;
+      } else {
+        lineupGrid.classList.add('hidden');
+        lineupGrid.innerHTML = '';
+      }
+    }
+
+    function setAnalysisOutput(subject, enText, koText, lang) {
+      window._lastAnalysisSubject = subject;
+      window._lastAnalysisEn = enText;
+      window._lastAnalysisKo = koText;
+
+      let finalStr = '';
+      if (lang === 'en') finalStr = enText;
+      else if (lang === 'ko') finalStr = koText;
+      else finalStr = `${enText}\n\n────────────────────\n\n${koText}`;
+
+      const area = document.getElementById('analysisOutputArea');
+      area.value = finalStr;
+      const len = finalStr.length;
+      const charEl = document.getElementById('analysisCharCount');
+      charEl.textContent = `${len.toLocaleString()} / 3,000자`;
+      charEl.className = len > 3000
+        ? 'text-xs font-mono-num text-rose-400 font-bold'
+        : len > 2700
+          ? 'text-xs font-mono-num text-amber-400 font-bold'
+          : 'text-xs font-mono-num text-slate-400';
+    }
+
+    // 1) SvS Full-Server Coalition Analysis
+    function analyzeSvS(mySrv, oppSrv, myList, oppList, myAlliance, lang) {
+      const myTotalPower = myList.reduce((acc, a) => acc + a.powerRaw, 0);
+      const oppTotalPower = oppList.reduce((acc, a) => acc + a.powerRaw, 0);
+      const myTotalMembers = myList.reduce((acc, a) => acc + a.members, 0);
+      const oppTotalMembers = oppList.reduce((acc, a) => acc + a.members, 0);
+
+      const powerDiff = myTotalPower - oppTotalPower;
+      const powerPct = oppTotalPower > 0 ? (powerDiff / oppTotalPower) * 100 : 0;
+      const memberDiff = myTotalMembers - oppTotalMembers;
+
+      const myTop5 = myList.slice(0, 5);
+      const oppTop5 = oppList.slice(0, 5);
+      const myTop1Share = myTotalPower > 0 ? (myList[0].powerRaw / myTotalPower) * 100 : 0;
+      const oppTop1Share = oppTotalPower > 0 ? (oppList[0].powerRaw / oppTotalPower) * 100 : 0;
+      const myAllianceShare = myTotalPower > 0 ? (myAlliance.powerRaw / myTotalPower) * 100 : 0;
+
+      const isInv = currentPosition === 'attack';
+      const posEn = isInv ? `INVASION (Attacking Server ${oppSrv})` : `DEFENSE (Defending Server ${mySrv})`;
+      const posKo = isInv ? `침공 (${oppSrv}서버 원정 공격)` : `수비 (${mySrv}서버 본서버 방어)`;
+
+      renderMetricCards([
+        {
+          title: '서버 전체 연맹 합산 전투력',
+          badge: `${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})`,
+          diff: powerDiff,
+          myLabel: `${mySrv}서버 (${myList.length}개 연맹)`,
+          myVal: formatPower(myTotalPower),
+          oppLabel: `${oppSrv}서버 (${oppList.length}개 연맹)`,
+          oppVal: formatPower(oppTotalPower)
+        },
+        {
+          title: '전 연맹 총 가용 인원수',
+          badge: `${memberDiff >= 0 ? '+' : ''}${memberDiff}명`,
+          diff: memberDiff,
+          myLabel: `${mySrv}서버 총원`,
+          myVal: `${myTotalMembers.toLocaleString()}명`,
+          oppLabel: `${oppSrv}서버 총원`,
+          oppVal: `${oppTotalMembers.toLocaleString()}명`
+        },
+        {
+          title: `[${myAlliance.tag}] 서버 내 전력 비중`,
+          badge: `서버 #${myAlliance.rank} · ${myAllianceShare.toFixed(1)}%`,
+          diff: 1,
+          myLabel: `[${myAlliance.tag}] 전투력`,
+          myVal: myAlliance.powerStr,
+          oppLabel: `상대 #${myAlliance.rank} [${(oppList.find(a => a.rank === myAlliance.rank) || oppList[myAlliance.rank - 1])?.tag || '-'}]`,
+          oppVal: (oppList.find(a => a.rank === myAlliance.rank) || oppList[myAlliance.rank - 1])?.powerStr || '-'
+        }
+      ], `
+        <div class="bg-slate-900/95 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-xs font-bold text-amber-300 mb-2">🛡️ ${mySrv}서버 상위 5개 주력 라인업</div>
+          <div class="space-y-1 text-xs">
+            ${myTop5.map(a => `<div class="flex justify-between ${a.tag === myAlliance.tag ? 'text-amber-300 font-bold' : 'text-slate-300'}"><span>#${a.rank} [${a.tag}] ${a.name}</span><span class="font-mono-num">${a.powerStr} (${a.members}/100)</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="bg-slate-900/95 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-xs font-bold text-rose-300 mb-2">⚔️ ${oppSrv}서버 상위 5개 라인업</div>
+          <div class="space-y-1 text-xs">
+            ${oppTop5.map(a => `<div class="flex justify-between text-slate-300"><span>#${a.rank} [${a.tag}] ${a.name}</span><span class="font-mono-num">${a.powerStr} (${a.members}/100)</span></div>`).join('')}
+          </div>
+        </div>
+      `);
+
+      let diagEn = '';
+      let diagKo = '';
+      const structureNoteEn = oppTop1Share > myTop1Share + 4
+        ? `Server ${oppSrv} is heavily concentrated in #1 [${oppList[0].tag}] (${oppTop1Share.toFixed(1)}% of server power), whereas Server ${mySrv} has broader coalition depth across #2–#5 alliances.`
+        : myTop1Share > oppTop1Share + 4
+          ? `Server ${mySrv} holds stronger top-end spearhead concentration in #1 [${myList[0].tag}] (${myTop1Share.toFixed(1)}%), while Server ${oppSrv} distributes power more evenly.`
+          : `Both servers show a balanced power distribution across their top 5 alliances.`;
+
+      const structureNoteKo = oppTop1Share > myTop1Share + 4
+        ? `상대 ${oppSrv}서버는 1위 [${oppList[0].tag}]에 서버 전력의 ${oppTop1Share.toFixed(1)}%가 집중된 구조인 반면, ${mySrv}서버는 2~5위권 동맹 연맹의 허리 전력이 탄탄합니다.`
+        : myTop1Share > oppTop1Share + 4
+          ? `우리 ${mySrv}서버는 1위 [${myList[0].tag}] 중심의 최상위 집결 화력 비중(${myTop1Share.toFixed(1)}%)이 높고, ${oppSrv}서버는 상위권 전력이 고르게 분산된 구조입니다.`
+          : `양 서버 모두 상위 1~5위권 연맹의 전력 분포가 유사한 균형형 구조입니다.`;
+
+      if (powerPct >= 8) {
+        diagEn = isInv
+          ? `S${mySrv} holds a clear full-server power advantage (${formatSignedPct(powerPct)}) and ${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} active commanders for expeditionary rallies. ${structureNoteEn}`
+          : `S${mySrv} enters home defense with a strong total power lead (${formatSignedPct(powerPct)}) and deep coalition garrison capacity. ${structureNoteEn}`;
+        diagKo = isInv
+          ? `${mySrv}서버가 전체 연합 총전투력(${formatSignedPct(powerPct)})과 가용 인원(${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})에서 우위를 점해 원정 침공 화력전에서 유리한 구도입니다. ${structureNoteKo}`
+          : `${mySrv}서버가 본서버 방어전에서 전체 연합 총전투력(${formatSignedPct(powerPct)}) 우위를 확보해 수도·포탑 수성 물량에서 앞섭니다. ${structureNoteKo}`;
+      } else if (powerPct <= -8) {
+        diagEn = isInv
+          ? `S${oppSrv} leads in total server power (${formatSignedPct(Math.abs(powerPct))}). Breaking entrenched home defenders on S${oppSrv} will require tightly coordinated multi-alliance spearhead rallies. ${structureNoteEn}`
+          : `S${oppSrv} brings superior total invasion power (${formatSignedPct(Math.abs(powerPct))}). Sustaining turret rotations across all S${mySrv} alliances will be critical against their top rallies. ${structureNoteEn}`;
+        diagKo = isInv
+          ? `상대 ${oppSrv}서버가 전체 총전투력에서 ${Math.abs(powerPct).toFixed(1)}% 앞서 있어, 원정 침공 시 상대 본서버 수비 진형을 뚫기 위한 주력 연맹 간 동시 집결 화력 집중이 중요합니다. ${structureNoteKo}`
+          : `침공해 오는 ${oppSrv}서버의 전체 총전투력이 ${Math.abs(powerPct).toFixed(1)}% 우세하므로, ${mySrv}서버 전 연맹의 포탑 분산 수비와 증원 회전력이 핵심 변수입니다. ${structureNoteKo}`;
+      } else {
+        diagEn = `Highly competitive, evenly matched full-server coalition battle (${formatSignedPct(powerPct)} power difference, ${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} active commanders). ${structureNoteEn}`;
+        diagKo = `양 서버 전체 연합 총전투력 격차가 ${formatSignedPct(powerPct)}에 불과한 초박빙 백중세입니다(가용 인원 ${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`}). ${structureNoteKo}`;
+      }
+
+      const myTop5Line = myTop5.map(a => `#${a.rank} [${a.tag}] ${a.powerStr} (${a.members}/100)`).join(' | ');
+      const oppTop5Line = oppTop5.map(a => `#${a.rank} [${a.tag}] ${a.powerStr} (${a.members}/100)`).join(' | ');
+
+      const subject = `[${myAlliance.tag}] SvS Power Intel: S${mySrv} vs S${oppSrv} (${isInv ? 'Invasion' : 'Defense'})`;
+
+      const enText = `[SvS Server-Wide Coalition Power Analysis: S${mySrv} vs S${oppSrv}]
+- Position: ${posEn}
+- Total Server Power (All Alliances): S${mySrv} ${formatPower(myTotalPower)} (${myTotalMembers} members / ${myList.length} alliances) vs S${oppSrv} ${formatPower(oppTotalPower)} (${oppTotalMembers} members / ${oppList.length} alliances) → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- S${mySrv} Top 5 Spearhead: ${myTop5Line}
+- [${myAlliance.tag}] Coalition Share: Server #${myAlliance.rank} (${myAlliance.powerStr}, ${myAllianceShare.toFixed(1)}% of S${mySrv} total power)
+- S${oppSrv} Top 5 Lineup: ${oppTop5Line}
+- Power Assessment: ${diagEn}`;
+
+      const koText = `[SvS 전 연맹 연합 전력 비교 분석: ${mySrv}서버 vs ${oppSrv}서버]
+- 전투 포지션: ${posKo}
+- 서버 전체 연맹 합산: ${mySrv}서버 ${formatPower(myTotalPower)} (총 ${myTotalMembers}명 / ${myList.length}개 연맹) vs ${oppSrv}서버 ${formatPower(oppTotalPower)} (총 ${oppTotalMembers}명 / ${oppList.length}개 연맹) → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- ${mySrv}서버 상위 5개 주력: ${myTop5Line}
+- [${myAlliance.tag}] 연합 기여 비중: 서버 ${myAlliance.rank}위 (${myAlliance.powerStr}, ${mySrv}서버 전체의 ${myAllianceShare.toFixed(1)}%)
+- ${oppSrv}서버 상위 5개 주력: ${oppTop5Line}
+- 전력 진단: ${diagKo}`;
+
+      setAnalysisOutput(subject, enText, koText, lang);
+    }
+
+    // 2) Alliance Duel (VS) 1:1 Power + 4-Week League Decision Simulator
+    function analyzeVS(mySrv, oppSrv, myA, oppA, lang) {
+      const powerDiff = myA.powerRaw - oppA.powerRaw;
+      const powerPct = oppA.powerRaw > 0 ? (powerDiff / oppA.powerRaw) * 100 : 0;
+      const memberDiff = myA.members - oppA.members;
+
+      const myAvg = myA.members > 0 ? myA.powerRaw / myA.members : 0;
+      const oppAvg = oppA.members > 0 ? oppA.powerRaw / oppA.members : 0;
+      const avgDiff = myAvg - oppAvg;
+      const avgPct = oppAvg > 0 ? (avgDiff / oppAvg) * 100 : 0;
+
+      renderMetricCards([
+        {
+          title: '연맹 총전투력 (1:1)',
+          badge: `${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})`,
+          diff: powerDiff,
+          myLabel: `[${myA.tag}] (S${mySrv} #${myA.rank})`,
+          myVal: myA.powerStr,
+          oppLabel: `[${oppA.tag}] (S${oppSrv} #${oppA.rank})`,
+          oppVal: oppA.powerStr
+        },
+        {
+          title: '가용 인원수 (일일 상자 물량)',
+          badge: `${memberDiff >= 0 ? '+' : ''}${memberDiff}명`,
+          diff: memberDiff,
+          myLabel: `[${myA.tag}] 인원`,
+          myVal: `${myA.members}/${myA.maxMembers || 100}명`,
+          oppLabel: `[${oppA.tag}] 인원`,
+          oppVal: `${oppA.members}/${oppA.maxMembers || 100}명`
+        },
+        {
+          title: '1인당 평균 전투력',
+          badge: `${formatSignedPct(avgPct)}`,
+          diff: avgDiff,
+          myLabel: `[${myA.tag}] 평균`,
+          myVal: formatPower(myAvg),
+          oppLabel: `[${oppA.tag}] 평균`,
+          oppVal: formatPower(oppAvg)
+        }
+      ]);
+
+      // League Record & Settlement Reward Simulation
+      const tierKey = document.getElementById('vsLeagueTierSelect').value || 'diamond';
+      const tierInfo = VS_LEAGUE_TIERS[tierKey] || VS_LEAGUE_TIERS.diamond;
+      const stance = document.getElementById('vsStrategyStanceSelect').value || 'auto';
+
+      const wins = vsWeeklyRecord.filter(s => s === 'W').length;
+      const losses = vsWeeklyRecord.filter(s => s === 'L').length;
+      const patternKo = vsWeeklyRecord.map(s => s === 'W' ? '승' : s === 'L' ? '패' : '예정').join(' · ');
+      const patternEn = vsWeeklyRecord.map(s => s === 'W' ? 'W' : s === 'L' ? 'L' : 'TBD').join(' - ');
+      const proj = getLeagueProjection(wins, losses);
+
+      const winRewardDescKo = tierInfo.rewards[proj.winCase.bracketKey];
+      const lossRewardDescKo = tierInfo.rewards[proj.lossCase.bracketKey];
+      const winRewardDescEn = tierInfo.rewardsEn[proj.winCase.bracketKey];
+      const lossRewardDescEn = tierInfo.rewardsEn[proj.lossCase.bracketKey];
+
+      // Determine recommended stance ('push' vs 'save')
+      let effectiveStance = stance;
+      let autoReasonKo = '';
+      let autoReasonEn = '';
+
+      if (stance === 'auto') {
+        if (wins >= 3 && losses === 0 && powerPct <= -15) {
+          effectiveStance = 'save';
+          autoReasonKo = `이미 ${wins}승 무패로 승급·최상위 결산 보상권이 확보된 상태에서 상대 [${oppA.tag}]가 +${Math.abs(powerPct).toFixed(1)}% 강적이므로, 무리한 출혈 대신 가속·경찰 휘장을 비축하는 것이 유리합니다.`;
+          autoReasonEn = `With ${wins}W 0L already securing promotion/top rewards against a +${Math.abs(powerPct).toFixed(1)}% stronger opponent [${oppA.tag}], conserving speedups and Police Badges is optimal.`;
+        } else if (wins === 2 && losses === 1 && powerPct <= -18) {
+          effectiveStance = 'save';
+          autoReasonKo = `현재 2승 1패로 패배하더라도(2승 2패) 현 리그 잔류가 확정되는 안전권인 반면, 상대 [${oppA.tag}]의 총전투력이 +${Math.abs(powerPct).toFixed(1)}% 앞서 출혈이 큰 매치업입니다. 승부 여부를 신중히 저울질하거나 자원 비축을 권장합니다.`;
+          autoReasonEn = `At 2W 1L, league stay is already safe even with a loss (2W 2L), while [${oppA.tag}] holds a +${Math.abs(powerPct).toFixed(1)}% power lead. Conserving resources unless opponent shows low activity is recommended.`;
+        } else if (wins === 1 && losses === 2) {
+          effectiveStance = 'push';
+          autoReasonKo = `현재 1승 2패로 패배 시 1승 3패(12~15위 강등 위험권)에 빠지므로, 현 리그 잔류 및 경찰 휘장 결산 보상을 지키기 위해 금주 총력 승리가 필수적입니다.`;
+          autoReasonEn = `At 1W 2L, a loss drops the alliance into 1W 3L (Rank 12–15 relegation danger). Pushing for a win this week is critical to avoid relegation.`;
+        } else if (wins === 2 && losses === 1) {
+          effectiveStance = 'push';
+          autoReasonKo = `현재 2승 1패 상태에서 승리 시 3승 1패(2~5위권)로 상위 리그 승급 도전과 대폭 상향된 결산 보상을 노릴 수 있고, 상대 [${oppA.tag}]와의 전력 차(${formatSignedPct(powerPct)})도 승부해 볼 만한 구간입니다.`;
+          autoReasonEn = `At 2W 1L, winning reaches 3W 1L (Rank 2–5) for promotion contention and a major Police Badge reward jump, with a contestable power gap (${formatSignedPct(powerPct)}) against [${oppA.tag}].`;
+        } else if (powerPct >= -8) {
+          effectiveStance = 'push';
+          autoReasonKo = `상대 [${oppA.tag}]와의 전력 비교(${formatSignedPct(powerPct)})상 충분히 승리를 노릴 수 있는 대진이며, 주간 승리 보상(경찰 휘장 1,500개·주황 조각 6개·다이아 1,000개) 및 상위 결산 구간 확보 가치가 큽니다.`;
+          autoReasonEn = `Against [${oppA.tag}] (${formatSignedPct(powerPct)}), [${myA.tag}] has strong win potential to capture weekly victory rewards (1,500 Police Badges, 6 Orange Frags, 1,000 Diamonds) and climb the league table.`;
+        } else {
+          effectiveStance = 'save';
+          autoReasonKo = `상대 [${oppA.tag}]의 전력 우위(+${Math.abs(powerPct).toFixed(1)}%)가 커 무리한 자원 소모 시 효율이 떨어지므로, 개인 상자 목표만 달성하며 자원을 비축하는 전략이 유리합니다.`;
+          autoReasonEn = `Due to [${oppA.tag}]'s +${Math.abs(powerPct).toFixed(1)}% power advantage, focusing on personal chest milestones while saving resources for favorable matchups is recommended.`;
+        }
+      } else if (stance === 'push') {
+        autoReasonKo = `간부진 전략 설정: 이번 주는 리그 승급 및 상위 결산 보상 확보를 위해 자원(가속·경찰 휘장)을 집중 투입하는 총력전 주간입니다.`;
+        autoReasonEn = `Officer Directive: Full-push week to secure league promotion and higher settlement rewards.`;
+      } else {
+        autoReasonKo = `간부진 전략 설정: 이번 주는 무리한 경쟁을 피하고 개인 보상 상자 위주로 운영하며 다음 주/다음 시즌을 위해 가속·경찰 휘장을 비축합니다.`;
+        autoReasonEn = `Officer Directive: Resource-conservation week — secure personal chests while saving speedups and Police Badges.`;
+      }
+
+      const isPush = effectiveStance === 'push';
+      const bannerEl = document.getElementById('vsDecisionBanner');
+      bannerEl.className = isPush
+        ? 'rounded-xl border border-emerald-500/40 bg-emerald-950/35 p-3.5 text-xs leading-relaxed text-emerald-100'
+        : 'rounded-xl border border-amber-500/40 bg-amber-950/35 p-3.5 text-xs leading-relaxed text-amber-100';
+
+      bannerEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <span class="font-extrabold text-sm ${isPush ? 'text-emerald-300' : 'text-amber-300'}">
+            ${isPush ? '🔥 금주 전략 권고: 총력전 (승리 목표 추진)' : '🛡️ 금주 전략 권고: 자원 비축 (무리한 출혈 자제)'}
+          </span>
+          <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-black/30">
+            ${tierInfo.nameKo} · 전적 [${patternKo}] · 상대 전력차 ${formatSignedPct(powerPct)}
+          </span>
+        </div>
+        <p>${autoReasonKo}</p>
+      `;
+
+      const winCardTitle = proj.rem === 0
+        ? `🏁 4주 최종 확정 (${proj.wins}승 ${proj.losses}패)`
+        : proj.rem === 1
+          ? `✅ 이번 주 승리 시 (${proj.bestW}승 ${proj.bestL}패)`
+          : `✅ 남은 ${proj.rem}주 전승 시 (${proj.bestW}승 ${proj.bestL}패)`;
+      const lossCardTitle = proj.rem === 1
+        ? `❌ 이번 주 패배 시 (${proj.worstW}승 ${proj.worstL}패)`
+        : `❌ 남은 ${proj.rem}주 전패 시 (${proj.worstW}승 ${proj.worstL}패)`;
+
+      document.getElementById('vsOutcomeGrid').innerHTML = proj.rem === 0
+        ? `
+          <div class="md:col-span-2 bg-slate-900/95 border border-amber-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300">${winCardTitle}</span>
+              <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">최종 ${proj.winCase.rankRange}</span>
+            </div>
+            <div class="text-xs text-slate-200 font-semibold">${proj.winCase.statusKo}</div>
+            <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-emerald-300">${winRewardDescKo}</span></div>
+          </div>
+        `
+        : `
+          <div class="bg-slate-900/95 border border-emerald-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300">${winCardTitle}</span>
+              <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">예상 ${proj.winCase.rankRange}</span>
+            </div>
+            <div class="text-xs text-slate-200 font-semibold">${proj.winCase.statusKo}</div>
+            <div class="text-[11px] text-slate-400">• 주간 승리 보상: <span class="text-slate-200">경찰 휘장 1,500개 · 주황 영웅 조각 6개 · 다이아 1,000개</span></div>
+            <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-emerald-300">${winRewardDescKo}</span></div>
+          </div>
+
+          <div class="bg-slate-900/95 border border-rose-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-rose-300">${lossCardTitle}</span>
+              <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">예상 ${proj.lossCase.rankRange}</span>
+            </div>
+            <div class="text-xs text-slate-200 font-semibold">${proj.lossCase.statusKo}</div>
+            <div class="text-[11px] text-slate-400">• 주간 패배 보상: <span class="text-slate-200">경찰 휘장 1,000개 (승리 대비 -500개)</span></div>
+            <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-amber-300">${lossRewardDescKo}</span></div>
+          </div>
+        `;
+
+      const stanceLabelEn = isPush ? 'FULL PUSH (Target Victory)' : 'CONSERVE RESOURCES (Personal Chests Focus)';
+      const stanceLabelKo = isPush ? '총력전 (금주 승리 목표)' : '자원 비축 (개인 보상 위주 · 출혈 자제)';
+
+      const subject = isPush
+        ? `[${myA.tag}] VS League Push vs [${oppA.tag}] (S${oppSrv}) — ${tierInfo.nameEn}`
+        : `[${myA.tag}] VS Resource Save Plan vs [${oppA.tag}] (S${oppSrv})`;
+
+      const enText = `[Alliance Duel (VS) Power & League Decision Briefing: [${myA.tag}] vs [${oppA.tag}]]
+- Opponent Intel: [${oppA.tag}] (S${oppSrv} #${oppA.rank}) ${oppA.powerStr} vs [${myA.tag}] (S${mySrv} #${myA.rank}) ${myA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- Active Roster & Avg Power: [${myA.tag}] ${myA.members}/${myA.maxMembers || 100} (Avg ${formatPower(myAvg)}) vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100} (Avg ${formatPower(oppAvg)})
+- League Standing (${tierInfo.nameEn}): Record [${patternEn}] (${wins}W ${losses}L)
+  • If Win (${proj.bestW}W ${proj.bestL}L → Est. ${proj.winCase.rankRange}): ${proj.winCase.statusEn} | Settlement: ${winRewardDescEn}
+  • If Loss (${proj.worstW}W ${proj.worstL}L → Est. ${proj.lossCase.rankRange}): ${proj.lossCase.statusEn} | Settlement: ${lossRewardDescEn}
+- Weekly Alliance Directive: ${stanceLabelEn}
+  → ${autoReasonEn}`;
+
+      const koText = `[연맹 대결(VS) 전력 비교 및 리그 승부 결정 브리핑: [${myA.tag}] vs ${oppSrv}서버 [${oppA.tag}]]
+- 상대 연맹 전력: [${myA.tag}] (${mySrv}서버 ${myA.rank}위) ${myA.powerStr} vs [${oppA.tag}] (${oppSrv}서버 ${oppA.rank}위) ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- 가용 인원 & 1인 평균: [${myA.tag}] ${myA.members}/${myA.maxMembers || 100}명 (평균 ${formatPower(myAvg)}) vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100}명 (평균 ${formatPower(oppAvg)})
+- 리그 현황 (${tierInfo.nameKo}): 주차별 전적 [${patternKo}] (${wins}승 ${losses}패)
+  • 이번 주 승리 시 (${proj.bestW}승 ${proj.bestL}패 → 예상 ${proj.winCase.rankRange}): ${proj.winCase.statusKo} (주간 보상 경찰 휘장 1,500개·주황 조각 6개·다이아 1,000개 + 결산: ${winRewardDescKo})
+  • 이번 주 패배 시 (${proj.worstW}승 ${proj.worstL}패 → 예상 ${proj.lossCase.rankRange}): ${proj.lossCase.statusKo} (주간 보상 경찰 휘장 1,000개 + 결산: ${lossRewardDescKo})
+- 금주 연맹 운영 방침: ${stanceLabelKo}
+  → ${autoReasonKo}`;
+
+      setAnalysisOutput(subject, enText, koText, lang);
+    }
+
+    // 3) Glory War Power Analysis (Attack vs Defense + Warlord Missile Top 5 Check)
+    function analyzeGloryWar(mySrv, oppSrv, myList, oppList, myA, oppA, lang) {
+      const isAtk = currentPosition === 'attack';
+
+      const powerDiff = myA.powerRaw - oppA.powerRaw;
+      const powerPct = oppA.powerRaw > 0 ? (powerDiff / oppA.powerRaw) * 100 : 0;
+      const memberDiff = myA.members - oppA.members;
+
+      const myAvg = myA.members > 0 ? myA.powerRaw / myA.members : 0;
+      const oppAvg = oppA.members > 0 ? oppA.powerRaw / oppA.members : 0;
+      const avgDiff = myAvg - oppAvg;
+      const avgPct = oppAvg > 0 ? (avgDiff / oppAvg) * 100 : 0;
+
+      const mySrvTotal = myList.reduce((acc, a) => acc + a.powerRaw, 0);
+      const oppSrvTotal = oppList.reduce((acc, a) => acc + a.powerRaw, 0);
+      const srvDiff = mySrvTotal - oppSrvTotal;
+      const srvPct = oppSrvTotal > 0 ? (srvDiff / oppSrvTotal) * 100 : 0;
+
+      // Warlord Missile Check (Server Top 5)
+      const myHasMissile = (myA.rank || 999) <= 5;
+      const oppHasMissile = (oppA.rank || 999) <= 5;
+
+      const myMissileEn = myHasMissile ? `Available (S${mySrv} #${myA.rank})` : `None (S${mySrv} #${myA.rank})`;
+      const oppMissileEn = oppHasMissile ? `Available (S${oppSrv} #${oppA.rank})` : `None (S${oppSrv} #${oppA.rank})`;
+      const myMissileKo = myHasMissile ? `보유 (${mySrv}서버 ${myA.rank}위)` : `미보유 (${mySrv}서버 ${myA.rank}위)`;
+      const oppMissileKo = oppHasMissile ? `보유 (${oppSrv}서버 ${oppA.rank}위)` : `미보유 (${oppSrv}서버 ${oppA.rank}위)`;
+
+      let missileNoteEn = '';
+      let missileNoteKo = '';
+      let missileSummaryBadge = '';
+      let missileBannerClass = '';
+
+      if (myHasMissile && oppHasMissile) {
+        missileNoteEn = `Both alliances rank within their server's Top 5 and hold Warlord Missile launch authority.`;
+        missileNoteKo = `양측 모두 서버 Top 5 이내로 군벌 미사일 사용이 가능합니다.`;
+        missileSummaryBadge = '🚀 양측 모두 미사일 보유';
+        missileBannerClass = 'bg-slate-900/95 border-amber-500/40 text-amber-200';
+      } else if (myHasMissile && !oppHasMissile) {
+        missileNoteEn = `[${myA.tag}] holds an exclusive asymmetric Warlord Missile advantage (S${mySrv} #${myA.rank}), whereas [${oppA.tag}] (S${oppSrv} #${oppA.rank}) is outside Top 5 and has no missile access.`;
+        missileNoteKo = `[${myA.tag}](${mySrv}서버 ${myA.rank}위)만 단독으로 군벌 미사일을 보유하고 상대 [${oppA.tag}](${oppSrv}서버 ${oppA.rank}위)는 미보유 상태라 비대칭 미사일 우위를 점합니다.`;
+        missileSummaryBadge = '🚀 우리 단독 미사일 보유 우위';
+        missileBannerClass = 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200';
+      } else if (!myHasMissile && oppHasMissile) {
+        missileNoteEn = `Caution: [${oppA.tag}] (S${oppSrv} #${oppA.rank}) holds exclusive Warlord Missile access while [${myA.tag}] (S${mySrv} #${myA.rank}) ranks outside Top 5.`;
+        missileNoteKo = `주의: 상대 [${oppA.tag}](${oppSrv}서버 ${oppA.rank}위)만 단독으로 군벌 미사일을 보유하고 [${myA.tag}](${mySrv}서버 ${myA.rank}위)는 미보유 상태입니다.`;
+        missileSummaryBadge = '⚠️ 상대 단독 미사일 보유 주의';
+        missileBannerClass = 'bg-rose-950/50 border-rose-500/40 text-rose-200';
+      } else {
+        missileNoteEn = `Neither alliance ranks in their server's Top 5, so Warlord Missiles are unavailable for both sides.`;
+        missileNoteKo = `양측 모두 서버 6위 이하로 군벌 미사일이 없는 순수 병력 교전 구도입니다.`;
+        missileSummaryBadge = '🚫 양측 모두 미사일 미보유';
+        missileBannerClass = 'bg-slate-900/95 border-slate-700 text-slate-300';
+      }
+
+      const missileBannerHtml = `
+        <div class="rounded-xl border px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 ${missileBannerClass}">
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span>🚀 군벌 미사일 권한 (서버 Top 5 기준):</span>
+            <span class="px-2 py-0.5 rounded bg-black/30">${missileSummaryBadge}</span>
+          </div>
+          <div class="text-xs font-mono-num">
+            [${myA.tag}] <strong>${myMissileKo}</strong> <span class="opacity-60 mx-1">vs</span> [${oppA.tag}] <strong>${oppMissileKo}</strong>
+          </div>
+        </div>
+      `;
+
+      if (isAtk) {
+        renderMetricCards([
+          {
+            title: '① 연맹 총전투력 (AC1 돌파 화력)',
+            badge: `${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})`,
+            diff: powerDiff,
+            myLabel: `[${myA.tag}] 공격 측`,
+            myVal: myA.powerStr,
+            oppLabel: `[${oppA.tag}] 수비 측`,
+            oppVal: oppA.powerStr
+          },
+          {
+            title: '② 1인당 평균 전투력 (핵심 돌파 밀도)',
+            badge: `${formatSignedPct(avgPct)}`,
+            diff: avgDiff,
+            myLabel: `[${myA.tag}] 평균`,
+            myVal: formatPower(myAvg),
+            oppLabel: `[${oppA.tag}] 평균`,
+            oppVal: formatPower(oppAvg)
+          },
+          {
+            title: '③ 가용 인원수 (AC1 내구도 차감 물량)',
+            badge: `${memberDiff >= 0 ? '+' : ''}${memberDiff}명`,
+            diff: memberDiff,
+            myLabel: `[${myA.tag}] 인원`,
+            myVal: `${myA.members}/${myA.maxMembers || 100}명`,
+            oppLabel: `[${oppA.tag}] 인원`,
+            oppVal: `${oppA.members}/${oppA.maxMembers || 100}명`
+          }
+        ], '', missileBannerHtml);
+
+        let diagEn = '';
+        let diagKo = '';
+        if (powerPct >= 8 && avgPct >= 0) {
+          diagEn = `Strong offensive advantage. [${myA.tag}] leads in both total breakthrough firepower (${formatSignedPct(powerPct)}) and per-commander power density (${formatSignedPct(avgPct)}). ${missileNoteEn}`;
+          diagKo = `공격 측에 유리한 전력 구도입니다. [${myA.tag}]가 연맹 총전투력(${formatSignedPct(powerPct)})과 1인당 평균 돌파 화력(${formatSignedPct(avgPct)}) 모두 우세해 상대 AC1 방어 진형 돌파 및 내구도 차감전에서 앞섭니다. ${missileNoteKo}`;
+        } else if (powerPct <= -8) {
+          diagEn = `Challenging offensive matchup against a stronger defender ([${oppA.tag}] +${Math.abs(powerPct).toFixed(1)}% total power). Because attackers suffer permanent casualties while defenders rotate wounded troops, concentrated top-squad breakthroughs and ${memberDiff >= 0 ? `[${myA.tag}]'s +${memberDiff} roster count` : 'coordinated strike timing'} are critical. ${missileNoteEn}`;
+          diagKo = `수비 측 [${oppA.tag}]의 총전투력이 ${Math.abs(powerPct).toFixed(1)}% 우세해 공격 난이도가 높은 대진입니다. 공격 측은 교전 시 사망자가 누적되고 수비 측은 부상병 치료 회전이 가능하므로, 최상위 주력 부대의 집중 돌파력과 ${memberDiff >= 0 ? `[${myA.tag}]의 +${memberDiff}명 인원 물량` : '동시 타격 밀도'}이 핵심입니다. ${missileNoteKo}`;
+        } else {
+          diagEn = `Evenly matched Glory War assault (${formatSignedPct(powerPct)} total power, ${formatSignedPct(avgPct)} avg power/member). ${missileNoteEn} [${myA.tag}]'s ${memberDiff >= 0 ? `+${memberDiff}-member active roster edge` : 'frontline breakthrough density'} will determine AC1 durability drain speed against defender garrison recovery.`;
+          diagKo = `총전투력(${formatSignedPct(powerPct)})과 1인당 평균 화력(${formatSignedPct(avgPct)})이 팽팽한 접전 구도입니다. ${missileNoteKo} 수비 측 AC1 내구도 회복 속도를 상회하려면 [${myA.tag}]의 ${memberDiff >= 0 ? `+${memberDiff}명 가용 인원 물량` : '주력 돌파 화력'}을 AC1 진입 타이밍에 집중하는 것이 관건입니다.`;
+        }
+
+        const subject = `[${myA.tag}] Glory War Intel (Attack) vs [${oppA.tag}] (S${oppSrv})`;
+
+        const enText = `[Glory War Power Analysis: [${myA.tag}] (Attack) vs [${oppA.tag}] (Defense)]
+- Matchup Role: [${myA.tag}] Attacker (AC1 Assault) vs [${oppA.tag}] (S${oppSrv} #${oppA.rank}) Defender
+- Warlord Missile Authority (Server Top 5): [${myA.tag}] ${myMissileEn} vs [${oppA.tag}] ${oppMissileEn}
+- Total Alliance Power (Breakthrough Firepower): [${myA.tag}] ${myA.powerStr} vs [${oppA.tag}] ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- Avg Power / Member (Assault Density): [${myA.tag}] ${formatPower(myAvg)} vs [${oppA.tag}] ${formatPower(oppAvg)} (${formatSignedPct(avgPct)})
+- Active Roster (AC1 Durability Drain Volume): [${myA.tag}] ${myA.members}/${myA.maxMembers || 100} vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100} (${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} members)
+- Offense Power Assessment: ${diagEn}`;
+
+        const koText = `[영광의 전투 전력 분석: [${myA.tag}] 공격 vs ${oppSrv}서버 [${oppA.tag}] 수비]
+- 전투 포지션: [${myA.tag}] 공격 측 (AC1 파괴 목표) vs [${oppA.tag}] (${oppSrv}서버 ${oppA.rank}위) 수비 측
+- 군벌 미사일 권한 (서버 Top 5 기준): [${myA.tag}] ${myMissileKo} vs [${oppA.tag}] ${oppMissileKo}
+- 연맹 총전투력 (돌파 화력): [${myA.tag}] ${myA.powerStr} vs [${oppA.tag}] ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- 1인당 평균 전투력 (핵심 돌파 밀도): [${myA.tag}] ${formatPower(myAvg)} vs [${oppA.tag}] ${formatPower(oppAvg)} (${formatSignedPct(avgPct)})
+- 가용 인원수 (AC1 내구도 차감 물량): [${myA.tag}] ${myA.members}/${myA.maxMembers || 100}명 vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100}명 (${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})
+- 공격 전력 진단: ${diagKo}`;
+
+        setAnalysisOutput(subject, enText, koText, lang);
+
+      } else {
+        renderMetricCards([
+          {
+            title: '① 가용 인원수 (AC1 수비·회복 물량)',
+            badge: `${memberDiff >= 0 ? '+' : ''}${memberDiff}명`,
+            diff: memberDiff,
+            myLabel: `[${myA.tag}] 수비 측`,
+            myVal: `${myA.members}/${myA.maxMembers || 100}명`,
+            oppLabel: `[${oppA.tag}] 공격 측`,
+            oppVal: `${oppA.members}/${oppA.maxMembers || 100}명`
+          },
+          {
+            title: '② 연맹 총전투력',
+            badge: `${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})`,
+            diff: powerDiff,
+            myLabel: `[${myA.tag}] 총전투력`,
+            myVal: myA.powerStr,
+            oppLabel: `[${oppA.tag}] 총전투력`,
+            oppVal: oppA.powerStr
+          },
+          {
+            title: '③ 서버 외곽 지원 체급 (전 연맹 합산)',
+            badge: `${formatSignedPct(srvPct)}`,
+            diff: srvDiff,
+            myLabel: `${mySrv}서버 전체`,
+            myVal: formatPower(mySrvTotal),
+            oppLabel: `${oppSrv}서버 전체`,
+            oppVal: formatPower(oppSrvTotal)
+          }
+        ], '', missileBannerHtml);
+
+        let diagEn = '';
+        let diagKo = '';
+        if (memberDiff >= 3 && powerPct >= -5) {
+          diagEn = `Favorable defensive setup. [${myA.tag}] holds a +${memberDiff}-member active roster advantage for AC1 durability recovery and wounded-troop rotation, supported by ${srvPct >= 0 ? `a stronger S${mySrv} server coalition (${formatSignedPct(srvPct)})` : `S${mySrv} allied support`} on the outer perimeter. ${missileNoteEn}`;
+          diagKo = `수비에 유리한 구도입니다. AC1 내구도 회복 및 부상병 치료 회전에서 가장 중요한 가용 인원수가 +${memberDiff}명 앞서며, 외곽 적 전차 정리를 지원할 ${mySrv}서버 전체 체급(${formatSignedPct(srvPct)})도 탄탄합니다. ${missileNoteKo}`;
+        } else if (powerPct <= -10 && memberDiff < 0) {
+          diagEn = `[${oppA.tag}] brings superior assault power (+${Math.abs(powerPct).toFixed(1)}%) and +${Math.abs(memberDiff)} more commanders. Leveraging defender wounded-troop recovery and S${mySrv} outer-perimeter allied support (${formatSignedPct(srvPct)}) will be essential to hold AC1. ${missileNoteEn}`;
+          diagKo = `공격 측 [${oppA.tag}]가 총전투력(+${Math.abs(powerPct).toFixed(1)}%)과 인원(+${Math.abs(memberDiff)}명) 모두 우세한 열세 수비전입니다. 수비 측 고유 이점인 부상병 치료 회전율과 ${mySrv}서버 동맹 연맹들의 외곽 적 전차 견제(${formatSignedPct(srvPct)})가 AC1 방어의 핵심 변수입니다. ${missileNoteKo}`;
+        } else {
+          diagEn = `Balanced defensive battle (${formatSignedPct(powerPct)} alliance power, ${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} roster headcount). ${missileNoteEn} Defender troop rotation efficiency and S${mySrv} vs S${oppSrv} outer support (${formatSignedPct(srvPct)}) give [${myA.tag}] solid holding potential.`;
+          diagKo = `연맹 전력(${formatSignedPct(powerPct)})과 가용 인원(${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})이 대등한 수비전입니다. ${missileNoteKo} 수비 측의 부상병 회전 이점과 양 서버 외곽 지원 체급(${formatSignedPct(srvPct)})을 감안할 때 AC1 시간 방어 경쟁력이 충분합니다.`;
+        }
+
+        const subject = `[${myA.tag}] Glory War Intel (Defense) vs [${oppA.tag}] (S${oppSrv})`;
+
+        const enText = `[Glory War Power Analysis: [${myA.tag}] (Defense) vs [${oppA.tag}] (Attack)]
+- Matchup Role: [${myA.tag}] Defender (AC1 Hold) vs [${oppA.tag}] (S${oppSrv} #${oppA.rank}) Attacker
+- Warlord Missile Authority (Server Top 5): [${myA.tag}] ${myMissileEn} vs [${oppA.tag}] ${oppMissileEn}
+- Active Roster (Defense & AC1 Recovery Volume): [${myA.tag}] ${myA.members}/${myA.maxMembers || 100} vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100} (${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} members)
+- Total Alliance Power: [${myA.tag}] ${myA.powerStr} vs [${oppA.tag}] ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- Server Outer Support Context (All Alliances): S${mySrv} ${formatPower(mySrvTotal)} vs S${oppSrv} ${formatPower(oppSrvTotal)} (${formatSignedPct(srvPct)})
+- Defense Power Assessment: ${diagEn}`;
+
+        const koText = `[영광의 전투 전력 분석: [${myA.tag}] 수비 vs ${oppSrv}서버 [${oppA.tag}] 공격]
+- 전투 포지션: [${myA.tag}] 수비 측 (AC1 방어 목표) vs [${oppA.tag}] (${oppSrv}서버 ${oppA.rank}위) 공격 측
+- 군벌 미사일 권한 (서버 Top 5 기준): [${myA.tag}] ${myMissileKo} vs [${oppA.tag}] ${oppMissileKo}
+- 가용 인원수 (AC1 수비·회복 물량): [${myA.tag}] ${myA.members}/${myA.maxMembers || 100}명 vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100}명 (${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})
+- 연맹 총전투력: [${myA.tag}] ${myA.powerStr} vs [${oppA.tag}] ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- 서버 외곽 지원 체급 (전 연맹 합산): ${mySrv}서버 ${formatPower(mySrvTotal)} vs ${oppSrv}서버 ${formatPower(oppSrvTotal)} (${formatSignedPct(srvPct)})
+- 수비 전력 진단: ${diagKo}`;
+
+        setAnalysisOutput(subject, enText, koText, lang);
+      }
+    }
+
+    function copyAnalysisText() {
+      const txt = document.getElementById('analysisOutputArea').value;
+      if (!txt) return showToast('⚠️ 먼저 전력 분석 결과를 생성해 주세요.');
+      copyToClipboard(txt, '📋 전력 분석 리포트가 클립보드에 복사되었습니다.');
+    }
+
+    function sendAnalysisToMail() {
+      const txt = document.getElementById('analysisOutputArea').value;
+      if (!txt) return showToast('⚠️ 먼저 전력 분석 결과를 생성해 주세요.');
+
+      document.getElementById('mailSubjectInput').value = window._lastAnalysisSubject || '[ViVa] Power Analysis';
+      document.getElementById('mailKoreanInput').value = window._lastAnalysisKo || txt;
+      lastTranslatedEnglish = window._lastAnalysisEn || '';
+      hideMailStaleBadge();
+      updateFinalMailOutput();
+      switchTab('mail');
+      switchMailSubTab('general');
+      showToast('✉️ 전력 분석 내용이 우편 공지 탭에 자동 입력되었습니다.');
+    }
+
+    // =========================================================
+    // GEMINI VISION API HELPER (WITH AUTO-DISCOVERY FALLBACK)
+    // =========================================================
+    async function invokeModelOnce(apiKey, model, parts, responseMimeType) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{ parts }],
+        generationConfig: {
+          temperature: 0.1,
+          ...(responseMimeType ? { responseMimeType } : {})
+        }
+      };
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Empty response from Gemini');
+      return text;
+    }
+
+    function cleanJsonOutput(raw) {
+      return String(raw || '')
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+    }
+
+    async function callGeminiAPI(parts, responseMimeType = 'application/json') {
+      const apiKey = getStoredApiKey();
+      if (!apiKey) {
+        focusApiKeySetup();
+        showToast('⚠️ 상단에 Gemini API 키를 먼저 입력하고 저장해 주세요.');
+        throw new Error('Missing API Key');
+      }
+
+      if (!discoveredFlashModel) {
+        try {
+          const autoModel = await discoverBestFlashModel(apiKey);
+          if (autoModel) discoveredFlashModel = autoModel;
+        } catch (_) {
+          // Proceed to fallback models if model discovery fails
+        }
+      }
+
+      const candidates = [];
+      if (discoveredFlashModel) candidates.push(discoveredFlashModel);
+      for (const m of GEMINI_FALLBACK_MODELS) {
+        if (!candidates.includes(m)) candidates.push(m);
+      }
+
+      let lastError = null;
+      for (const model of candidates) {
+        try {
+          const text = await invokeModelOnce(apiKey, model, parts, responseMimeType);
+          discoveredFlashModel = model;
+          return responseMimeType === 'application/json' ? cleanJsonOutput(text) : text;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      throw lastError || new Error('Gemini API 호출에 실패했습니다.');
+    }
+
+    function setupDropZone(elementId, target) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      ['dragenter', 'dragover'].forEach(evtName => {
+        el.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.classList.add('border-amber-500', 'bg-amber-500/10');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evtName => {
+        el.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.classList.remove('border-amber-500', 'bg-amber-500/10');
+        });
+      });
+      el.addEventListener('drop', (e) => {
+        const files = Array.from(e.dataTransfer?.files || []).filter(f => f.type.startsWith('image/'));
+        if (files.length === 0) {
+          showToast('⚠️ 이미지 파일만 드롭할 수 있습니다.');
+          return;
+        }
+        processImageFiles(files, target);
+        showToast(`📸 이미지 ${files.length}장이 추가되었습니다.`);
+      });
+    }
+
+    function handleImageUpload(event, target) {
+      const files = Array.from(event.target.files || []);
+      processImageFiles(files, target);
+      event.target.value = '';
+    }
+
+    function processImageFiles(files, target) {
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          const base64 = dataUrl.split(',')[1];
+          uploadedImages[target].push({ mimeType: file.type || 'image/png', data: base64, preview: dataUrl });
+          renderImagePreviews(target);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderImagePreviews(target) {
+      const grid = document.getElementById(`${target}PreviewGrid`);
+      const countEl = document.getElementById(`${target}UploadCount`);
+      const count = uploadedImages[target].length;
+      if (countEl) {
+        countEl.textContent = `업로드됨: ${count}장`;
+        countEl.classList.toggle('hidden', count === 0);
+      }
+      grid.innerHTML = uploadedImages[target].map((img, idx) => `
+        <div class="relative group w-20 h-20 rounded-xl overflow-hidden border border-slate-700">
+          <img src="${img.preview}" class="w-full h-full object-cover" />
+          <button onclick="removeImage('${target}', ${idx})"
+            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-950/80 text-rose-400 text-xs flex items-center justify-center opacity-90 hover:bg-rose-600 hover:text-white">×</button>
+        </div>
+      `).join('');
+    }
+
+    function removeImage(target, idx) {
+      uploadedImages[target].splice(idx, 1);
+      renderImagePreviews(target);
+    }
+
+    function clearImages(target) {
+      uploadedImages[target] = [];
+      renderImagePreviews(target);
+    }
+
+    // =========================================================
+    // TAB 2: CANYON CLASH EXTRACTION
+    // =========================================================
+    function renderCanyonOutputs() {
+      if (canyonExtractedPlayers.length === 0) return;
+      const rawVal = parseInt(document.getElementById('canyonThreshold').value, 10);
+      const threshold = Number.isNaN(rawVal) ? 2000 : rawVal;
+
+      const qualified = canyonExtractedPlayers
+        .filter(p => p.score > threshold)
+        .sort((a, b) => b.score - a.score);
+
+      const chatLine = qualified.map(p => p.name).join(', ');
+      const mailLines = [
+        `[ViVa] 협곡전 ${threshold.toLocaleString()}점 초과 참여자 명단 (총 ${qualified.length}명 / 전체 인식 ${canyonExtractedPlayers.length}명)`,
+        ...qualified.map((p, i) => `${i + 1}. ${p.name} (${p.score.toLocaleString()}점)`)
+      ].join('\n');
+
+      document.getElementById('canyonChatOut').value = chatLine || `${threshold.toLocaleString()}점 초과 인원이 없습니다.`;
+      document.getElementById('canyonMailOut').value = mailLines;
+      return qualified.length;
+    }
+
+    async function analyzeCanyonImages() {
+      const imgs = uploadedImages.canyon;
+      if (imgs.length === 0) return showToast('⚠️ 협곡전 스크린샷을 먼저 업로드해 주세요.');
+      const btn = document.getElementById('canyonAnalyzeBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Gemini 분석 중...';
+
+      try {
+        const prompt = `Extract all players and their scores from these Last Z Canyon Clash scoreboard screenshots.
+Return JSON strictly in this format:
+{"players": [{"name": "PlayerNickname", "score": 2500}]}
+Rules:
+- Extract exact player nicknames (preserve special characters, Korean, English, symbols).
+- Parse score as an integer.
+- Include all visible rows; filtering will be done in code.`;
+
+        const parts = [{ text: prompt }, ...imgs.map(i => ({ inlineData: { mimeType: i.mimeType, data: i.data } }))];
+        const rawJson = await callGeminiAPI(parts, 'application/json');
+        const parsed = JSON.parse(rawJson);
+
+        const dedup = new Map();
+        for (const p of (parsed.players || [])) {
+          const name = (p.name || '').trim();
+          const score = parseInt(p.score, 10) || 0;
+          if (!name) continue;
+          if (!dedup.has(name) || dedup.get(name) < score) {
+            dedup.set(name, score);
+          }
+        }
+
+        canyonExtractedPlayers = Array.from(dedup.entries()).map(([name, score]) => ({ name, score }));
+        const matchedCount = renderCanyonOutputs() || 0;
+        showToast(`✅ 전체 ${canyonExtractedPlayers.length}명 중 기준 점수 초과자 ${matchedCount}명을 추출했습니다.`);
+      } catch (err) {
+        if (err.message !== 'Missing API Key') alert('협곡전 분석 오류: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔍 Gemini AI 점수 추출 실행';
+      }
+    }
+
+    // =========================================================
+    // TAB 3: ARENA POWER RANKING (2-COLUMN PNG)
+    // =========================================================
+    async function analyzeArenaImages() {
+      const imgs = uploadedImages.arena;
+      if (imgs.length === 0) return showToast('⚠️ 경기장 순위 스크린샷을 먼저 업로드해 주세요.');
+      const btn = document.getElementById('arenaAnalyzeBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 순위 데이터 추출 중...';
+
+      try {
+        const prompt = `Extract all alliance members' Arena rankings from these Last Z screenshots.
+Return JSON strictly in this format:
+{"members": [{"rank": 1, "name": "Nickname", "power": "45.2M"}]}
+Rules:
+- Extract rank as integer (1 to 100), exact nickname, and power string (e.g., 45.2M or 12,345,678).
+- Deduplicate overlapping rows across screenshots.`;
+
+        const parts = [{ text: prompt }, ...imgs.map(i => ({ inlineData: { mimeType: i.mimeType, data: i.data } }))];
+        const rawJson = await callGeminiAPI(parts, 'application/json');
+        const parsed = JSON.parse(rawJson);
+
+        const byRank = new Map();
+        for (const m of (parsed.members || [])) {
+          const rank = parseInt(m.rank, 10);
+          const name = (m.name || '').trim();
+          const power = (m.power || '').trim();
+          if (!rank || !name) continue;
+          byRank.set(rank, { rank, name, power });
+        }
+
+        arenaMembers = Array.from(byRank.values()).sort((a, b) => a.rank - b.rank);
+        syncArenaEditBox();
+        renderArenaView();
+        showToast(`✅ ${arenaMembers.length}명의 경기장 순위표 이미지를 생성했습니다.`);
+      } catch (err) {
+        if (err.message !== 'Missing API Key') alert('경기장 순위 분석 오류: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🏆 순위표 추출 및 2단 이미지 생성';
+      }
+    }
+
+    function getFilteredArenaMembers() {
+      if (arenaMembers.length === 0) return [];
+      const limitVal = document.getElementById('arenaLimitSelect')?.value || 'all';
+      if (limitVal === 'all') return arenaMembers;
+      const n = parseInt(limitVal, 10);
+      return Number.isNaN(n) ? arenaMembers : arenaMembers.slice(0, n);
+    }
+
+    function onArenaLimitChange() {
+      if (arenaMembers.length === 0) return;
+      renderArenaView();
+    }
+
+    function renderArenaView() {
+      const filtered = getFilteredArenaMembers();
+      const limitVal = document.getElementById('arenaLimitSelect')?.value || 'all';
+      const badge = document.getElementById('arenaCountBadge');
+      if (limitVal === 'all' || filtered.length === arenaMembers.length) {
+        badge.textContent = `인식된 인원: ${arenaMembers.length}명`;
+      } else {
+        badge.textContent = `표시 인원: 상위 ${filtered.length}명 (전체 ${arenaMembers.length}명 중)`;
+      }
+      drawArenaCanvas(filtered);
+    }
+
+    function fitTextWithEllipsis(ctx, text, maxWidth) {
+      if (ctx.measureText(text).width <= maxWidth) return text;
+      let truncated = text;
+      while (truncated.length > 0 && ctx.measureText(truncated + '…').width > maxWidth) {
+        truncated = truncated.slice(0, -1);
+      }
+      return truncated + '…';
+    }
+
+    function drawEmptyArenaCanvas() {
+      const canvas = document.getElementById('arenaCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = 800;
+      canvas.height = 180;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#334155';
+      ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 14px "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('경기장 순위 스크린샷을 업로드하면 가독성에 최적화된 순위표 PNG가 생성됩니다.', canvas.width / 2, 95);
+    }
+
+    function drawArenaCanvas(list) {
+      const canvas = document.getElementById('arenaCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!list || list.length === 0) {
+        drawEmptyArenaCanvas();
+        return;
+      }
+
+      const isSingleCol = list.length <= 10;
+      const colCount = isSingleCol ? 1 : 2;
+      const rowsPerCol = isSingleCol ? list.length : Math.ceil(list.length / 2);
+      const pad = 16;
+      const headerBoxH = isSingleCol ? 60 : 50;
+      const headerH = 14 + headerBoxH + 12;
+      const colHeaderH = 32;
+      const rowH = 30;
+
+      canvas.width = isSingleCol ? 520 : 800;
+      canvas.height = headerH + colHeaderH + rowsPerCol * rowH + pad;
+
+      ctx.fillStyle = '#0b0f19';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+      grad.addColorStop(0, '#1e293b');
+      grad.addColorStop(0.5, '#0f172a');
+      grad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(pad, 14, canvas.width - pad * 2, headerBoxH);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(pad, 14, canvas.width - pad * 2, headerBoxH);
+
+      const title = document.getElementById('arenaTitleInput').value.trim() || 'ViVa 연맹 경기장 전투력 순위표';
+      const dateStr = new Date().toLocaleDateString('ko-KR');
+      const limitVal = document.getElementById('arenaLimitSelect')?.value || 'all';
+      const countLabel = (limitVal !== 'all' && list.length < arenaMembers.length)
+        ? `상위 ${list.length}명 (전체 ${arenaMembers.length}명)`
+        : `총 ${list.length}명`;
+      const metaText = `S396 · ${dateStr} · ${countLabel}`;
+
+      if (isSingleCol) {
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 18px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(fitTextWithEllipsis(ctx, `🏆 ${title}`, canvas.width - pad * 2 - 28), pad + 14, 39);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 12px "Noto Sans KR", sans-serif';
+        ctx.fillText(metaText, pad + 14, 60);
+      } else {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 12px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'right';
+        const metaW = ctx.measureText(metaText).width;
+        ctx.fillText(metaText, canvas.width - pad - 14, 43);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 18px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'left';
+        const maxTitleW = canvas.width - pad * 2 - metaW - 44;
+        ctx.fillText(fitTextWithEllipsis(ctx, `🏆 ${title}`, maxTitleW), pad + 14, 45);
+      }
+
+      const colW = (canvas.width - pad * (colCount + 1)) / colCount;
+      for (let colIdx = 0; colIdx < colCount; colIdx++) {
+        const x0 = pad + colIdx * (colW + pad);
+        const y0 = headerH;
+
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(x0, y0, colW, colHeaderH);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 13px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('순위', x0 + 12, y0 + 21);
+        ctx.fillText('닉네임', x0 + 64, y0 + 21);
+        ctx.textAlign = 'right';
+        ctx.fillText('전투력', x0 + colW - 12, y0 + 21);
+
+        for (let r = 0; r < rowsPerCol; r++) {
+          const itemIdx = colIdx * rowsPerCol + r;
+          const m = list[itemIdx];
+          if (!m) continue;
+
+          const ry = y0 + colHeaderH + r * rowH;
+          ctx.fillStyle = r % 2 === 0 ? '#111827' : '#0f172a';
+          ctx.fillRect(x0, ry, colW, rowH);
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x0, ry, colW, rowH);
+
+          if (m.rank === 1) ctx.fillStyle = '#fbbf24';
+          else if (m.rank === 2) ctx.fillStyle = '#e2e8f0';
+          else if (m.rank === 3) ctx.fillStyle = '#d97706';
+          else ctx.fillStyle = '#94a3b8';
+
+          ctx.font = '700 13px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(`#${m.rank}`, x0 + 12, ry + 20);
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = '600 13px "JetBrains Mono", monospace';
+          ctx.textAlign = 'right';
+          const powerW = ctx.measureText(m.power).width;
+          ctx.fillText(m.power, x0 + colW - 12, ry + 20);
+
+          ctx.fillStyle = m.rank <= 3 ? '#ffffff' : '#cbd5e1';
+          ctx.font = m.rank <= 3 ? '700 14px "Noto Sans KR", sans-serif' : '500 14px "Noto Sans KR", sans-serif';
+          ctx.textAlign = 'left';
+          const maxNameW = Math.max(60, colW - 64 - powerW - 24);
+          ctx.fillText(fitTextWithEllipsis(ctx, m.name, maxNameW), x0 + 64, ry + 20);
+        }
+      }
+    }
+
+    function downloadArenaCanvas() {
+      const canvas = document.getElementById('arenaCanvas');
+      const limitVal = document.getElementById('arenaLimitSelect')?.value || 'all';
+      const suffix = limitVal === 'all' ? 'All' : `Top${limitVal}`;
+      const link = document.createElement('a');
+      link.download = `ViVa_Arena_${suffix}_${new Date().toISOString().slice(0, 10)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function copyArenaCanvas() {
+      const canvas = document.getElementById('arenaCanvas');
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+          .then(() => showToast('📋 순위표 PNG 이미지가 클립보드에 복사되었습니다.'))
+          .catch(() => showToast('⚠️ 브라우저 보안 설정으로 클립보드 복사가 제한되었습니다. 다운로드 버튼을 이용해 주세요.'));
+      });
+    }
+
+    function syncArenaEditBox() {
+      const wrap = document.getElementById('arenaQuickEditWrap');
+      const box = document.getElementById('arenaEditTextarea');
+      if (arenaMembers.length === 0) {
+        wrap.classList.add('hidden');
+        box.value = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      box.value = arenaMembers.map(m => `#${m.rank} | ${m.name} | ${m.power}`).join('\n');
+    }
+
+    function applyArenaEdits() {
+      const raw = document.getElementById('arenaEditTextarea').value;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const edited = [];
+
+      for (const line of lines) {
+        const parts = line.split('|').map(s => s.trim());
+        if (parts.length >= 3) {
+          const rank = parseInt(parts[0].replace(/^#/, ''), 10);
+          const name = parts[1];
+          const power = parts.slice(2).join(' | ');
+          if (!Number.isNaN(rank) && name) {
+            edited.push({ rank, name, power });
+          }
+        }
+      }
+
+      if (edited.length === 0) {
+        return showToast('⚠️ 인식된 유효한 줄이 없습니다. (#순위 | 닉네임 | 전투력 형식)');
+      }
+
+      arenaMembers = edited.sort((a, b) => a.rank - b.rank);
+      syncArenaEditBox();
+      renderArenaView();
+      showToast(`🔄 수정된 ${arenaMembers.length}명 기준으로 순위표 PNG를 다시 그렸습니다.`);
+    }
+
+    function copyArenaText() {
+      const filtered = getFilteredArenaMembers();
+      if (filtered.length === 0) return showToast('⚠️ 먼저 경기장 순위를 추출해 주세요.');
+      const txt = filtered.map(m => `#${m.rank} ${m.name} (${m.power})`).join('\n');
+      copyToClipboard(txt, `📝 순위 텍스트(${filtered.length}명)가 복사되었습니다.`);
+    }
+
+    // =========================================================
+    // TAB 4: ALLIANCE MAIL NOTICE & TRANSLATION
+    // =========================================================
+    const MAIL_PRESETS = {
+      svs: {
+        subject: '[ViVa] SvS Server-Wide Coalition Notice (S396)',
+        ko: `안녕하세요, ViVa 연맹원 여러분.\n다가오는 서버전(SvS) 안내입니다.\n\n- 전쟁 시작: 토요일 서버시간 00:00\n- 미참여 인원은 시작 10분 전까지 반드시 보호막(Peace Shield)을 착용해 주세요.\n- 집결은 간부진(R4/R5) 집결에만 탑승해 주시기 바랍니다.`
+      },
+      vs: {
+        subject: '[ViVa] Alliance Duel (VS) Weekly Focus',
+        ko: `안녕하세요, ViVa 연맹원 여러분.\n이번 주 연맹 대결(VS) 안내입니다.\n\n- 1~5일차: 해당 요일 테마에 맞춰 가속 및 경찰 휘장을 소모하고 개인 보상 상자를 모두 확보해 주세요.\n- 6일차(적 섬멸자): 오프라인 시 보호막을 반드시 유지해 주세요.`
+      },
+      glory: {
+        subject: '[ViVa] Glory War Schedule & Assembly',
+        ko: `안녕하세요, ViVa 연맹원 여러분.\n이번 주 영광의 전투(Glory War) 일정 안내입니다.\n\n- 전투 시작 15분 전까지 연맹 집결지에 대기해 주세요.\n- AC1 공격/방어 지휘는 연맹 채팅 오더를 따라 주시기 바랍니다.`
+      },
+      canyon: {
+        subject: '[ViVa] Canyon Clash Registration & Lineup',
+        ko: `안녕하세요, ViVa 연맹원 여러분.\n협곡전(Canyon Clash) 출전 안내입니다.\n\n- 출전 희망자는 본인의 접속 가능 시간대를 확인 후 신청해 주세요.\n- 경기 시작 10분 전 병력 편성 및 집결 대기를 완료해 주세요.`
+      },
+      event: {
+        subject: '[ViVa] Capital & Event Schedule Notice',
+        ko: `안녕하세요, ViVa 연맹원 여러분.\n주요 이벤트 집결 시간 안내입니다.\n\n- 집결 시간: 서버시간 00:00\n- 간부진 집결 공지를 확인 후 병력을 탑승시켜 주세요.`
+      },
+      general: {
+        subject: '[ViVa] Alliance Announcement',
+        ko: `안녕하세요, ViVa 연맹원 여러분.\n연맹 운영 관련 공지사항을 전달드립니다.\n\n- 연맹 기술 기부 및 일일 미션 참여를 부탁드립니다.\n- 장기 미접속 예정 시 간부진에게 미리 말씀해 주세요.`
+      }
+    };
+
+    function hideMailStaleBadge() {
+      const el = document.getElementById('mailTranslationStaleBadge');
+      if (el) el.classList.add('hidden');
+    }
+
+    function onMailKoreanInput() {
+      const el = document.getElementById('mailTranslationStaleBadge');
+      if (el && lastTranslatedEnglish) {
+        el.classList.remove('hidden');
+      }
+      updateFinalMailOutput();
+    }
+
+    function applyMailPreset(key) {
+      const p = MAIL_PRESETS[key];
+      if (!p) return;
+      document.getElementById('mailSubjectInput').value = p.subject;
+      document.getElementById('mailKoreanInput').value = p.ko;
+      lastTranslatedEnglish = '';
+      hideMailStaleBadge();
+      updateFinalMailOutput();
+    }
+
+    function saveCustomTemplate() {
+      const subject = document.getElementById('mailSubjectInput').value.trim();
+      const ko = document.getElementById('mailKoreanInput').value.trim();
+      if (!subject || !ko) return showToast('⚠️ 제목과 한글 초안을 모두 입력해야 저장할 수 있습니다.');
+      const list = JSON.parse(localStorage.getItem('viva_custom_mail_templates') || '[]');
+      list.push({ id: Date.now(), subject, ko });
+      localStorage.setItem('viva_custom_mail_templates', JSON.stringify(list));
+      renderCustomTemplates();
+      showToast('✅ 사용자 정의 우편 템플릿이 저장되었습니다.');
+    }
+
+    function renderCustomTemplates() {
+      const list = JSON.parse(localStorage.getItem('viva_custom_mail_templates') || '[]');
+      const wrap = document.getElementById('customTemplatesList');
+      if (list.length === 0) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = list.map(t => `
+        <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-700 text-xs overflow-hidden">
+          <button onclick="loadCustomTemplate(${t.id})" class="px-2.5 py-1 text-amber-300 hover:bg-slate-800">⭐ ${t.subject.slice(0, 22)}</button>
+          <button onclick="deleteCustomTemplate(${t.id})" class="px-1.5 py-1 text-slate-500 hover:text-rose-400 border-l border-slate-800">×</button>
+        </div>
+      `).join('');
+    }
+
+    function loadCustomTemplate(id) {
+      const list = JSON.parse(localStorage.getItem('viva_custom_mail_templates') || '[]');
+      const found = list.find(t => t.id === id);
+      if (!found) return;
+      document.getElementById('mailSubjectInput').value = found.subject;
+      document.getElementById('mailKoreanInput').value = found.ko;
+      lastTranslatedEnglish = '';
+      hideMailStaleBadge();
+      updateFinalMailOutput();
+    }
+
+    function deleteCustomTemplate(id) {
+      const list = JSON.parse(localStorage.getItem('viva_custom_mail_templates') || '[]').filter(t => t.id !== id);
+      localStorage.setItem('viva_custom_mail_templates', JSON.stringify(list));
+      renderCustomTemplates();
+    }
+
+    async function translateMailDraft() {
+      const ko = document.getElementById('mailKoreanInput').value.trim();
+      if (!ko) return showToast('⚠️ 번역할 한글 공지 내용을 먼저 입력해 주세요.');
+      const btn = document.getElementById('translateMailBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 번역 중...';
+
+      try {
+        const prompt = `Translate the following Korean alliance notice for the mobile strategy game "Last Z: Survival Shooter" into natural, concise, military/tactical English suitable for global alliance members.
+Preserve exact game terms (e.g., SvS, VS, Glory War, Warlord Missile, AC1, Peace Shield, Rally, R4/R5, Server Time, Canyon Clash, Police Badges) and keep formatting clean.
+Return JSON strictly: {"english": "..."}
+
+Korean text:
+${ko}`;
+        const raw = await callGeminiAPI([{ text: prompt }], 'application/json');
+        const parsed = JSON.parse(raw);
+        lastTranslatedEnglish = (parsed.english || '').trim();
+        hideMailStaleBadge();
+        updateFinalMailOutput();
+        showToast('🌐 영문 번역이 완료되었습니다.');
+      } catch (err) {
+        if (err.message !== 'Missing API Key') alert('번역 오류: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🌐 Gemini 영문 번역';
+      }
+    }
+
+    function updateFinalMailOutput() {
+      const ko = document.getElementById('mailKoreanInput').value.trim();
+      const mode = document.getElementById('mailFormatSelect').value;
+      const out = document.getElementById('mailFinalOutput');
+
+      let result = '';
+      if (mode === 'enOnly') {
+        result = lastTranslatedEnglish || ko;
+      } else {
+        if (lastTranslatedEnglish && ko) {
+          result = `${lastTranslatedEnglish}\n\n────────────────────\n\n${ko}`;
+        } else {
+          result = lastTranslatedEnglish || ko;
+        }
+      }
+
+      out.value = result;
+      const len = result.length;
+      const counter = document.getElementById('mailCharCounter');
+      counter.textContent = `${len.toLocaleString()} / 3,000자`;
+      counter.className = len > 3000
+        ? 'text-xs font-mono-num text-rose-400 font-bold'
+        : len > 2700
+          ? 'text-xs font-mono-num text-amber-400 font-bold'
+          : 'text-xs font-mono-num text-slate-400';
+    }
+
+    function copyTextById(id) {
+      const el = document.getElementById(id);
+      if (!el || !el.value) return showToast('⚠️ 복사할 내용이 없습니다.');
+      copyToClipboard(el.value, '📋 클립보드에 복사되었습니다.');
+    }
+
+    // =========================================================
+    // TAB 4 SUB-MODULE: ALLIANCE DUEL (VS) R-RANK NOTICE GENERATOR
+    // =========================================================
+    function switchMailSubTab(subName) {
+      const isGeneral = subName === 'general';
+      document.getElementById('mailSubView-general').classList.toggle('hidden', !isGeneral);
+      document.getElementById('mailSubView-rrank').classList.toggle('hidden', isGeneral);
+
+      const btnGen = document.getElementById('mailSubBtn-general');
+      const btnRrk = document.getElementById('mailSubBtn-rrank');
+
+      if (isGeneral) {
+        btnGen.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 shadow';
+        btnRrk.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-300 hover:bg-slate-800/70';
+      } else {
+        btnGen.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-300 hover:bg-slate-800/70';
+        btnRrk.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 shadow';
+      }
+    }
+
+    (() => {
+      const rrState = {
+        mode: 'strict',     // 'strict' | 'safe'
+        stage: 'start',     // 'start' | 'daily' | 'weekly'
+        outcome: 'win',     // 'win' | 'loss'
+        dayLabel: '1일차 (개조 차량 강화)',
+        demoteCount: 5,
+        tieRule: 'exact',   // 'exact' | 'include'
+        rawScores: ''
+      };
+
+
+
+      const modeBtns = document.querySelectorAll('.rr-mode-btn');
+      const stageBtns = document.querySelectorAll('.rr-stage-btn');
+      const outcomeBtns = document.querySelectorAll('.rr-outcome-btn');
+      const modeSummaryChip = document.getElementById('rr_modeSummaryChip');
+      const strictSubOptions = document.getElementById('rr_strictSubOptions');
+      const demoteCountInput = document.getElementById('rr_demoteCountInput');
+      const stageDetailControls = document.getElementById('rr_stageDetailControls');
+      const daySelectorWrap = document.getElementById('rr_daySelectorWrap');
+      const outcomeSelectorWrap = document.getElementById('rr_outcomeSelectorWrap');
+      const daySelect = document.getElementById('rr_daySelect');
+      const scoreRequirementBadge = document.getElementById('rr_scoreRequirementBadge');
+      const scoreDisabledNotice = document.getElementById('rr_scoreDisabledNotice');
+      const scoreDisabledReason = document.getElementById('rr_scoreDisabledReason');
+      const scoreInputContainer = document.getElementById('rr_scoreInputContainer');
+      const scoreTextarea = document.getElementById('rr_scoreTextarea');
+      const parseStatusLine = document.getElementById('rr_parseStatusLine');
+      const outputAnnouncement = document.getElementById('rr_outputAnnouncement');
+      const charCountBadge = document.getElementById('rr_charCountBadge');
+      const btnCopyOutput = document.getElementById('rr_btnCopyOutput');
+      const btnSendToMail = document.getElementById('rr_btnSendToMail');
+      const btnClearScore = document.getElementById('rr_btnClearScore');
+
+      function parseScores(rawText) {
+        const lines = rawText.split(/\r?\n/);
+        const memberMap = new Map();
+        let totalParsed = 0;
+        let zeroExcluded = 0;
+
+        for (const line of lines) {
+          let trimmed = line.trim();
+          if (!trimmed) continue;
+
+          // Strip optional leading rank marker such as "#1 ", "1. ", "1) ", or "1\t" when followed by name & score
+          trimmed = trimmed.replace(/^(?:#\d+\s*|\d+[\.\)]\s*|\d+\t+)/, '').trim();
+
+          const match = trimmed.match(/^(.*?)[\t,\s]+([\d,]+(?:\.\d+)?)\s*(?:점|pts?)?\s*$/i);
+          if (!match) continue;
+
+          const name = match[1].replace(/[,\t]+$/, '').trim();
+          const numericStr = match[2].replace(/,/g, '');
+          const score = Number(numericStr);
+
+          if (!name || Number.isNaN(score)) continue;
+          if (!memberMap.has(name) || memberMap.get(name) < score) {
+            memberMap.set(name, score);
+          }
+        }
+
+        const validMembers = [];
+        for (const [name, score] of memberMap.entries()) {
+          totalParsed++;
+          if (score <= 0) {
+            zeroExcluded++;
+          } else {
+            validMembers.push({ name, score });
+          }
+        }
+
+        validMembers.sort((a, b) => a.score - b.score);
+        return { validMembers, totalParsed, zeroExcluded };
+      }
+
+      function getDemotedMembers(sortedAscMembers, count, tieRule) {
+        if (sortedAscMembers.length === 0) return [];
+        if (sortedAscMembers.length <= count) return [...sortedAscMembers];
+
+        if (tieRule === 'include') {
+          const cutoffScore = sortedAscMembers[count - 1].score;
+          return sortedAscMembers.filter(m => m.score <= cutoffScore);
+        }
+        return sortedAscMembers.slice(0, count);
+      }
+
+      function isScoreInputNeeded() {
+        return rrState.mode === 'strict' && (rrState.stage === 'daily' || rrState.stage === 'weekly') && rrState.outcome === 'loss';
+      }
+
+      function buildAnnouncementText() {
+        const isStrict = rrState.mode === 'strict';
+        const n = Math.max(1, parseInt(rrState.demoteCount, 10) || 5);
+
+        if (rrState.stage === 'start') {
+          if (isStrict) {
+            return `[연맹 대결 주간 안내 - 필승 주간]
+
+이번 주 연맹 대결은 '강등 적용(필승 주간)'으로 운영됩니다.
+연맹원 여러분의 적극적인 참여 부탁드립니다.
+
+▶ R등급 조정 기준
+1. 일일 대결 패배 시: 당일 점수 하위 ${n}명 강등
+   (※ 0점자는 미접속자로 간주하여 순위에서 제외)
+2. 주차 패배 확정 시: 주간 총점 하위 ${n}명 강등
+3. 주간 최종 승리 시: 연맹원 전원 R등급 1단계 일괄 승급
+
+모두 힘을 모아 이번 주 승리 보상을 확보합시다!`;
+          } else {
+            return `[연맹 대결 주간 안내 - 강등 미적용 주간]
+
+이번 주 연맹 대결은 패배하더라도 리그 강등이 확정되지 않아 'R등급 강등 미적용 주간'으로 운영됩니다.
+강등 부담 없이 개인 보상 상자 확보와 승리에 집중해 주시기 바랍니다.
+
+▶ R등급 조정 기준
+1. 일일 및 주간 패배 시: R등급 강등 없음
+2. 주간 최종 승리 시: 연맹원 전원 R등급 1단계 일괄 승급
+
+무리하지 않는 선에서 일일 포인트를 챙기며 함께 승리를 노려봅시다!`;
+          }
+        }
+
+        if (rrState.stage === 'daily') {
+          if (rrState.outcome === 'win') {
+            return `[연맹 대결 일일 결과 안내]
+
+■ ${rrState.dayLabel} 결과: 승리
+
+연맹원 여러분의 적극적인 참여 덕분에 오늘 대결에서 승리했습니다!
+R등급 강등 대상자는 없으며, 주간 최종 승리 시 전원 R등급 1단계 승급이 진행됩니다.
+
+내일 일정도 함께 파이팅합시다!`;
+          } else {
+            if (!isStrict) {
+              return `[연맹 대결 일일 결과 안내]
+
+■ ${rrState.dayLabel} 결과: 패배
+
+오늘 대결은 아쉽게 패배했으나, 이번 주는 '강등 미적용 주간'이므로 R등급 강등은 진행되지 않습니다.
+
+남은 일정에서도 개인 보상 상자를 꾸준히 챙겨주시기 바랍니다!`;
+            }
+
+            const { validMembers } = parseScores(rrState.rawScores);
+            const demoted = getDemotedMembers(validMembers, n, rrState.tieRule);
+            const namesLine = demoted.length > 0
+              ? demoted.map(m => m.name).join(', ')
+              : '[점수표를 입력하면 하위 명단이 자동 표시됩니다]';
+
+            return `[연맹 대결 일일 결과 및 R등급 조정 안내]
+
+■ ${rrState.dayLabel} 결과: 패배
+
+▶ R등급 강등 대상 (하위 ${n}명 / 0점 미접속자 제외)
+${namesLine}
+
+위 인원은 운영 기준에 따라 R등급이 1단계 강등됩니다.
+남은 일정에서는 승리할 수 있도록 많은 참여 부탁드립니다!`;
+          }
+        }
+
+        if (rrState.stage === 'weekly') {
+          if (rrState.outcome === 'win') {
+            return `[연맹 대결 주간 최종 결과 및 R등급 승급 안내]
+
+■ 주간 최종 결과: 승리
+
+한 주간 연맹원 모두가 힘을 합쳐 주간 승리를 달성했습니다!
+공지된 운영 기준에 따라 연맹원 전원의 R등급을 1단계씩 승급합니다.
+
+모두 정말 수고 많으셨습니다!`;
+          } else {
+            if (!isStrict) {
+              return `[연맹 대결 주간 최종 결과 안내]
+
+■ 주간 최종 결과: 패배
+
+이번 주 연맹 대결은 아쉽게 패배로 마무리되었습니다.
+이번 주는 '강등 미적용 주간'으로 운영되었으므로 R등급 강등 없이 현 등급이 유지됩니다.
+
+한 주간 참여해 주신 모든 연맹원 여러분 수고 많으셨습니다!`;
+            }
+
+            const { validMembers } = parseScores(rrState.rawScores);
+            const demoted = getDemotedMembers(validMembers, n, rrState.tieRule);
+            const namesLine = demoted.length > 0
+              ? demoted.map(m => m.name).join(', ')
+              : '[주간 총점표를 입력하면 하위 명단이 자동 표시됩니다]';
+
+            return `[연맹 대결 주간 최종 결과 및 R등급 조정 안내]
+
+■ 주간 최종 결과: 패배
+
+▶ R등급 강등 대상 (주간 총점 하위 ${n}명 / 0점 미접속자 제외)
+${namesLine}
+
+위 인원은 주간 패배 기준에 따라 R등급이 1단계 강등됩니다.
+다음 주 대결에서는 함께 승리를 거둘 수 있도록 많은 참여 부탁드립니다!`;
+          }
+        }
+
+        return '';
+      }
+
+      function renderRRankAll() {
+        modeBtns.forEach(btn => {
+          const active = btn.dataset.rrMode === rrState.mode;
+          btn.classList.toggle('border-amber-500', active);
+          btn.classList.toggle('bg-amber-500/15', active);
+          btn.classList.toggle('shadow-md', active);
+          btn.classList.toggle('border-slate-800', !active);
+          btn.classList.toggle('bg-slate-950/60', !active);
+
+          const dot = btn.querySelector('.rr-mode-dot');
+          if (dot) {
+            dot.className = active
+              ? 'w-4 h-4 rounded-full border-4 border-amber-400 bg-slate-950 rr-mode-dot'
+              : 'w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-950 rr-mode-dot';
+          }
+        });
+
+        if (rrState.mode === 'strict') {
+          modeSummaryChip.textContent = '패배 시 강등 적용';
+          modeSummaryChip.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold';
+          strictSubOptions.classList.remove('hidden');
+        } else {
+          modeSummaryChip.textContent = '패배 시 강등 미적용';
+          modeSummaryChip.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold';
+          strictSubOptions.classList.add('hidden');
+        }
+
+        stageBtns.forEach(btn => {
+          const active = btn.dataset.rrStage === rrState.stage;
+          btn.className = active
+            ? 'rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow'
+            : 'rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-slate-200';
+        });
+
+        if (rrState.stage === 'start') {
+          stageDetailControls.classList.add('hidden');
+        } else {
+          stageDetailControls.classList.remove('hidden');
+          if (rrState.stage === 'daily') {
+            daySelectorWrap.classList.remove('hidden');
+            outcomeSelectorWrap.classList.remove('sm:col-span-2');
+          } else {
+            daySelectorWrap.classList.add('hidden');
+            outcomeSelectorWrap.classList.add('sm:col-span-2');
+          }
+        }
+
+        outcomeBtns.forEach(btn => {
+          const isWinBtn = btn.dataset.rrOutcome === 'win';
+          const active = btn.dataset.rrOutcome === rrState.outcome;
+          if (active && isWinBtn) {
+            btn.className = 'rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-emerald-500 bg-emerald-500/20 text-emerald-300';
+          } else if (active && !isWinBtn) {
+            btn.className = 'rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-rose-500 bg-rose-500/20 text-rose-300';
+          } else {
+            btn.className = 'rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700';
+          }
+        });
+
+        const needScores = isScoreInputNeeded();
+        if (needScores) {
+          scoreInputContainer.classList.remove('hidden');
+          scoreDisabledNotice.classList.add('hidden');
+          scoreRequirementBadge.textContent = '점수 입력 필요 (하위 인원 자동 추출)';
+          scoreRequirementBadge.className = 'text-xs px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium';
+
+          const { validMembers, totalParsed, zeroExcluded } = parseScores(rrState.rawScores);
+          const demoted = getDemotedMembers(validMembers, Math.max(1, parseInt(rrState.demoteCount, 10) || 5), rrState.tieRule);
+          parseStatusLine.innerHTML = `
+            <span>전체 인식: <strong class="text-slate-200">${totalParsed}명</strong> · 0점 제외: <strong class="text-slate-200">${zeroExcluded}명</strong> · 유효 인원: <strong class="text-amber-300">${validMembers.length}명</strong></span>
+            <span>추출된 강등 대상: <strong class="text-rose-300">${demoted.length}명</strong></span>
+          `;
+        } else {
+          scoreInputContainer.classList.add('hidden');
+          scoreDisabledNotice.classList.remove('hidden');
+          scoreRequirementBadge.textContent = '점수 입력 불필요';
+          scoreRequirementBadge.className = 'text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-medium';
+
+          if (rrState.stage === 'start') {
+            scoreDisabledReason.textContent = '주간 시작 안내 공지이므로 점수 입력 없이 이번 주 운영 규칙 문구만 즉시 생성됩니다.';
+          } else if (rrState.outcome === 'win') {
+            scoreDisabledReason.textContent = '승리 결과 공지에서는 R등급 강등이 발생하지 않으므로 점수표를 입력할 필요가 없습니다.';
+          } else {
+            scoreDisabledReason.textContent = "'강등 미적용' 옵션이 선택되어 패배 시에도 R등급 강등이 없으므로 점수 입력이 필요하지 않습니다.";
+          }
+        }
+
+        const finalText = buildAnnouncementText();
+        outputAnnouncement.value = finalText;
+        charCountBadge.textContent = `현재 글자 수: ${finalText.length.toLocaleString()}자`;
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          rrState.mode = btn.dataset.rrMode;
+          renderRRankAll();
+        });
+      });
+
+      stageBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          rrState.stage = btn.dataset.rrStage;
+          renderRRankAll();
+        });
+      });
+
+      outcomeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          rrState.outcome = btn.dataset.rrOutcome;
+          renderRRankAll();
+        });
+      });
+
+      daySelect.addEventListener('change', (e) => {
+        rrState.dayLabel = e.target.value;
+        renderRRankAll();
+      });
+
+      demoteCountInput.addEventListener('input', (e) => {
+        rrState.demoteCount = e.target.value;
+        renderRRankAll();
+      });
+
+
+
+      scoreTextarea.addEventListener('input', (e) => {
+        rrState.rawScores = e.target.value;
+        renderRRankAll();
+      });
+
+      btnClearScore.addEventListener('click', () => {
+        rrState.rawScores = '';
+        scoreTextarea.value = '';
+        renderRRankAll();
+        showToast('🗑️ 입력된 점수표를 초기화했습니다.');
+      });
+
+
+
+      btnCopyOutput.addEventListener('click', async () => {
+        const textToCopy = outputAnnouncement.value;
+        if (!textToCopy) return;
+
+        const ok = await copyToClipboard(textToCopy, '📋 R등급 공지문구가 클립보드에 복사되었습니다.');
+        if (!ok) return;
+
+        const iconEl = document.getElementById('rr_copyBtnIcon');
+        const textEl = document.getElementById('rr_copyBtnText');
+
+        iconEl.textContent = '✅';
+        textEl.textContent = '복사 완료! 인게임 우편에 붙여넣기 하세요';
+        btnCopyOutput.classList.remove('bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
+        btnCopyOutput.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'text-white');
+
+        setTimeout(() => {
+          iconEl.textContent = '📋';
+          textEl.textContent = '공지문구 복사';
+          btnCopyOutput.classList.remove('bg-emerald-600', 'hover:bg-emerald-500', 'text-white');
+          btnCopyOutput.classList.add('bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
+        }, 2000);
+      });
+
+      btnSendToMail.addEventListener('click', () => {
+        const text = outputAnnouncement.value.trim();
+        if (!text) return showToast('⚠️ 전송할 공지문구가 없습니다.');
+
+        let subject = '[ViVa] Alliance Duel (VS) Notice';
+        if (rrState.stage === 'start') {
+          subject = '[ViVa] Alliance Duel (VS) Weekly Rules & R-Rank Policy';
+        } else if (rrState.stage === 'daily') {
+          subject = '[ViVa] Alliance Duel (VS) Daily Result & R-Rank Update';
+        } else if (rrState.stage === 'weekly') {
+          subject = '[ViVa] Alliance Duel (VS) Weekly Final Result & R-Rank Update';
+        }
+
+        document.getElementById('mailSubjectInput').value = subject;
+        document.getElementById('mailKoreanInput').value = text;
+        lastTranslatedEnglish = '';
+        hideMailStaleBadge();
+        updateFinalMailOutput();
+        switchMailSubTab('general');
+        showToast('✉️ 공지문구가 우편 에디터로 전송되었습니다. [Gemini 영문 번역]을 눌러 영문화할 수 있습니다.');
+      });
+
+      renderRRankAll();
+    })();
+  </script>
+</body>
+</html>
