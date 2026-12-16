@@ -205,9 +205,9 @@
         <button id="mode-btn-glory" onclick="setPowerMode('glory')" class="mode-btn glass-card rounded-2xl p-4 text-left border-2 border-transparent transition">
           <div class="flex items-center justify-between">
             <span class="text-base font-bold">⚔️ 영광의 전투</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">공격 vs 수비 · 미사일</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">공격 vs 수비 · AC1</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1.5">AC1 공격/수비 핵심 지표 비교 + 서버 Top 5 기준 군벌 미사일 보유 여부 자동 판별</p>
+          <p class="text-xs text-slate-400 mt-1.5">AC1 공격/수비 핵심 지표 비교 + 부상병 치료 회전(연맹 도움·악수) 안내 자동 포함</p>
         </button>
       </div>
 
@@ -266,8 +266,13 @@
               <h3 class="text-sm sm:text-base font-bold text-amber-300">🏅 4주 리그 승패 현황 & 결산 보상 기반 승부 결정기</h3>
               <p class="text-xs text-slate-400">주차별 승패(버튼 클릭 전환)와 리그 티어를 선택하면 이번 주 총력전(승리 목표) vs 자원 비축(패배 허용) 전략을 시뮬레이션합니다.</p>
             </div>
-            <div class="flex items-center gap-2">
-              <label class="text-xs text-slate-400 whitespace-nowrap">현재 리그 티어:</label>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="vsSvsWeekSelect" onchange="saveVsLeagueState(); runPowerAnalysis();"
+                class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-sky-300 focus:border-amber-500 focus:outline-none">
+                <option value="none">📅 일반 주간 (SvS 없음)</option>
+                <option value="invade">⚔️ SvS 주간 · 대통령 침공 결정 (총력전)</option>
+                <option value="defend">🛡️ SvS 주간 · 대통령 전략적 수비 (VS 쉬어가기)</option>
+              </select>
               <select id="vsLeagueTierSelect" onchange="saveVsLeagueState(); runPowerAnalysis();"
                 class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-300 focus:border-amber-500 focus:outline-none">
                 <option value="diamond">💎 다이아몬드 리그</option>
@@ -1220,6 +1225,10 @@
         if (savedStance) {
           document.getElementById('vsStrategyStanceSelect').value = savedStance;
         }
+        const savedSvsWeek = localStorage.getItem('viva_vs_svs_week');
+        if (savedSvsWeek) {
+          document.getElementById('vsSvsWeekSelect').value = savedSvsWeek;
+        }
       } catch (_) {}
     }
 
@@ -1227,6 +1236,7 @@
       localStorage.setItem('viva_vs_weekly_record', JSON.stringify(vsWeeklyRecord));
       localStorage.setItem('viva_vs_league_tier', document.getElementById('vsLeagueTierSelect').value);
       localStorage.setItem('viva_vs_stance', document.getElementById('vsStrategyStanceSelect').value);
+      localStorage.setItem('viva_vs_svs_week', document.getElementById('vsSvsWeekSelect').value);
     }
 
     function cycleVsWeek(idx) {
@@ -1480,8 +1490,7 @@
       }
 
       select.innerHTML = list.map((a, idx) => {
-        const missileTag = (a.rank || 999) <= 5 ? '🚀미사일' : '미사일없음';
-        return `<option value="${idx}">#${a.rank} [${a.tag}] ${a.name} — ${a.powerStr} (${a.members}/${a.maxMembers || 100} · ${missileTag})</option>`;
+        return `<option value="${idx}">#${a.rank} [${a.tag}] ${a.name} — ${a.powerStr} (${a.members}/${a.maxMembers || 100})</option>`;
       }).join('');
 
       runPowerAnalysis();
@@ -1626,6 +1635,10 @@
 
       const myTop5 = myList.slice(0, 5);
       const oppTop5 = oppList.slice(0, 5);
+      const myTop5Power = myTop5.reduce((acc, a) => acc + a.powerRaw, 0);
+      const oppTop5Power = oppTop5.reduce((acc, a) => acc + a.powerRaw, 0);
+      const top5Diff = myTop5Power - oppTop5Power;
+      const top5Pct = oppTop5Power > 0 ? (top5Diff / oppTop5Power) * 100 : 0;
       const myTop1Share = myTotalPower > 0 ? (myList[0].powerRaw / myTotalPower) * 100 : 0;
       const oppTop1Share = oppTotalPower > 0 ? (oppList[0].powerRaw / oppTotalPower) * 100 : 0;
       const myAllianceShare = myTotalPower > 0 ? (myAlliance.powerRaw / myTotalPower) * 100 : 0;
@@ -1654,13 +1667,13 @@
           oppVal: `${oppTotalMembers.toLocaleString()}명`
         },
         {
-          title: `[${myAlliance.tag}] 서버 내 전력 비중`,
-          badge: `서버 #${myAlliance.rank} · ${myAllianceShare.toFixed(1)}%`,
-          diff: 1,
-          myLabel: `[${myAlliance.tag}] 전투력`,
-          myVal: myAlliance.powerStr,
-          oppLabel: `상대 #${myAlliance.rank} [${(oppList.find(a => a.rank === myAlliance.rank) || oppList[myAlliance.rank - 1])?.tag || '-'}]`,
-          oppVal: (oppList.find(a => a.rank === myAlliance.rank) || oppList[myAlliance.rank - 1])?.powerStr || '-'
+          title: '상위 5개 주력 연맹 합산 (실전 화력)',
+          badge: `${formatSignedPct(top5Pct)} (${formatSignedPower(top5Diff)})`,
+          diff: top5Diff,
+          myLabel: `${mySrv} Top 5 ([${myAlliance.tag}] ${myAllianceShare.toFixed(1)}%)`,
+          myVal: formatPower(myTop5Power),
+          oppLabel: `${oppSrv} Top 5`,
+          oppVal: formatPower(oppTop5Power)
         }
       ], `
         <div class="bg-slate-900/95 border border-slate-800 rounded-xl p-3.5">
@@ -1717,6 +1730,7 @@
 
       const enText = `[SvS Server-Wide Coalition Power Analysis: S${mySrv} vs S${oppSrv}]
 - Position: ${posEn}
+- Top 5 Core Combat Power: S${mySrv} ${formatPower(myTop5Power)} vs S${oppSrv} ${formatPower(oppTop5Power)} → ${formatSignedPct(top5Pct)} (${formatSignedPower(top5Diff)})
 - Total Server Power (All Alliances): S${mySrv} ${formatPower(myTotalPower)} (${myTotalMembers} members / ${myList.length} alliances) vs S${oppSrv} ${formatPower(oppTotalPower)} (${oppTotalMembers} members / ${oppList.length} alliances) → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
 - S${mySrv} Top 5 Spearhead: ${myTop5Line}
 - [${myAlliance.tag}] Coalition Share: Server #${myAlliance.rank} (${myAlliance.powerStr}, ${myAllianceShare.toFixed(1)}% of S${mySrv} total power)
@@ -1725,6 +1739,7 @@
 
       const koText = `[SvS 전 연맹 연합 전력 비교 분석: ${mySrv}서버 vs ${oppSrv}서버]
 - 전투 포지션: ${posKo}
+- 상위 5개 주력 합산 (실전 화력): ${mySrv}서버 ${formatPower(myTop5Power)} vs ${oppSrv}서버 ${formatPower(oppTop5Power)} → ${formatSignedPct(top5Pct)} (${formatSignedPower(top5Diff)})
 - 서버 전체 연맹 합산: ${mySrv}서버 ${formatPower(myTotalPower)} (총 ${myTotalMembers}명 / ${myList.length}개 연맹) vs ${oppSrv}서버 ${formatPower(oppTotalPower)} (총 ${oppTotalMembers}명 / ${oppList.length}개 연맹) → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
 - ${mySrv}서버 상위 5개 주력: ${myTop5Line}
 - [${myAlliance.tag}] 연합 기여 비중: 서버 ${myAlliance.rank}위 (${myAlliance.powerStr}, ${mySrv}서버 전체의 ${myAllianceShare.toFixed(1)}%)
@@ -1779,6 +1794,7 @@
       const tierKey = document.getElementById('vsLeagueTierSelect').value || 'diamond';
       const tierInfo = VS_LEAGUE_TIERS[tierKey] || VS_LEAGUE_TIERS.diamond;
       const stance = document.getElementById('vsStrategyStanceSelect').value || 'auto';
+      const svsWeek = document.getElementById('vsSvsWeekSelect')?.value || 'none';
 
       const wins = vsWeeklyRecord.filter(s => s === 'W').length;
       const losses = vsWeeklyRecord.filter(s => s === 'L').length;
@@ -1797,7 +1813,15 @@
       let autoReasonEn = '';
 
       if (stance === 'auto') {
-        if (wins >= 3 && losses === 0 && powerPct <= -15) {
+        if (svsWeek === 'defend') {
+          effectiveStance = 'save';
+          autoReasonKo = `이번 주는 SvS 주간이며 대통령의 전략적 수비 결정에 따라, 무리한 VS 경쟁을 쉬어가며 개인 보상 상자만 확보하고 가속·경찰 휘장을 비축합니다.`;
+          autoReasonEn = `Due to the President's strategic Defense decision for this SvS week, we will rest on Alliance Duel (VS), collect personal chests only, and conserve speedups and Police Badges.`;
+        } else if (svsWeek === 'invade') {
+          effectiveStance = 'push';
+          autoReasonKo = `이번 주는 SvS 침공을 목표로 하는 주간이므로 준비 점수(VS 승리 30,000점) 확보를 위해 총력전을 권고합니다.${powerPct <= -15 ? ` (단, 상대 [${oppA.tag}] 전력이 +${Math.abs(powerPct).toFixed(1)}% 높으므로 일일 점수 격차를 보며 유동적으로 조절하세요.)` : ''}`;
+          autoReasonEn = `This is an SvS Invasion push week—Alliance Duel (VS) victory contributes 30,000 server prep points, so a Full Push is recommended.${powerPct <= -15 ? ` (Note: [${oppA.tag}] leads by +${Math.abs(powerPct).toFixed(1)}% power; monitor Day 1–2 pacing closely.)` : ''}`;
+        } else if (wins >= 3 && losses === 0 && powerPct <= -15) {
           effectiveStance = 'save';
           autoReasonKo = `이미 ${wins}승 무패로 승급·최상위 결산 보상권이 확보된 상태에서 상대 [${oppA.tag}]가 +${Math.abs(powerPct).toFixed(1)}% 강적이므로, 무리한 출혈 대신 가속·경찰 휘장을 비축하는 것이 유리합니다.`;
           autoReasonEn = `With ${wins}W 0L already securing promotion/top rewards against a +${Math.abs(powerPct).toFixed(1)}% stronger opponent [${oppA.tag}], conserving speedups and Police Badges is optimal.`;
@@ -1842,7 +1866,7 @@
             ${isPush ? '🔥 금주 전략 권고: 총력전 (승리 목표 추진)' : '🛡️ 금주 전략 권고: 자원 비축 (무리한 출혈 자제)'}
           </span>
           <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-black/30">
-            ${tierInfo.nameKo} · 전적 [${patternKo}] · 상대 전력차 ${formatSignedPct(powerPct)}
+            ${tierInfo.nameKo}${svsWeek === 'defend' ? ' · 🛡️SvS 전략수비' : svsWeek === 'invade' ? ' · ⚔️SvS 침공주간' : ''} · 전적 [${patternKo}] · 상대 전력차 ${formatSignedPct(powerPct)}
           </span>
         </div>
         <p>${autoReasonKo}</p>
@@ -1918,7 +1942,7 @@
       setAnalysisOutput(subject, enText, koText, lang);
     }
 
-    // 3) Glory War Power Analysis (Attack vs Defense + Warlord Missile Top 5 Check)
+    // 3) Glory War Power Analysis (Attack vs Defense + Alliance Help Reminder)
     function analyzeGloryWar(mySrv, oppSrv, myList, oppList, myA, oppA, lang) {
       const isAtk = currentPosition === 'attack';
 
@@ -1936,53 +1960,8 @@
       const srvDiff = mySrvTotal - oppSrvTotal;
       const srvPct = oppSrvTotal > 0 ? (srvDiff / oppSrvTotal) * 100 : 0;
 
-      // Warlord Missile Check (Server Top 5)
-      const myHasMissile = (myA.rank || 999) <= 5;
-      const oppHasMissile = (oppA.rank || 999) <= 5;
-
-      const myMissileEn = myHasMissile ? `Available (S${mySrv} #${myA.rank})` : `None (S${mySrv} #${myA.rank})`;
-      const oppMissileEn = oppHasMissile ? `Available (S${oppSrv} #${oppA.rank})` : `None (S${oppSrv} #${oppA.rank})`;
-      const myMissileKo = myHasMissile ? `보유 (${mySrv}서버 ${myA.rank}위)` : `미보유 (${mySrv}서버 ${myA.rank}위)`;
-      const oppMissileKo = oppHasMissile ? `보유 (${oppSrv}서버 ${oppA.rank}위)` : `미보유 (${oppSrv}서버 ${oppA.rank}위)`;
-
-      let missileNoteEn = '';
-      let missileNoteKo = '';
-      let missileSummaryBadge = '';
-      let missileBannerClass = '';
-
-      if (myHasMissile && oppHasMissile) {
-        missileNoteEn = `Both alliances rank within their server's Top 5 and hold Warlord Missile launch authority.`;
-        missileNoteKo = `양측 모두 서버 Top 5 이내로 군벌 미사일 사용이 가능합니다.`;
-        missileSummaryBadge = '🚀 양측 모두 미사일 보유';
-        missileBannerClass = 'bg-slate-900/95 border-amber-500/40 text-amber-200';
-      } else if (myHasMissile && !oppHasMissile) {
-        missileNoteEn = `[${myA.tag}] holds an exclusive asymmetric Warlord Missile advantage (S${mySrv} #${myA.rank}), whereas [${oppA.tag}] (S${oppSrv} #${oppA.rank}) is outside Top 5 and has no missile access.`;
-        missileNoteKo = `[${myA.tag}](${mySrv}서버 ${myA.rank}위)만 단독으로 군벌 미사일을 보유하고 상대 [${oppA.tag}](${oppSrv}서버 ${oppA.rank}위)는 미보유 상태라 비대칭 미사일 우위를 점합니다.`;
-        missileSummaryBadge = '🚀 우리 단독 미사일 보유 우위';
-        missileBannerClass = 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200';
-      } else if (!myHasMissile && oppHasMissile) {
-        missileNoteEn = `Caution: [${oppA.tag}] (S${oppSrv} #${oppA.rank}) holds exclusive Warlord Missile access while [${myA.tag}] (S${mySrv} #${myA.rank}) ranks outside Top 5.`;
-        missileNoteKo = `주의: 상대 [${oppA.tag}](${oppSrv}서버 ${oppA.rank}위)만 단독으로 군벌 미사일을 보유하고 [${myA.tag}](${mySrv}서버 ${myA.rank}위)는 미보유 상태입니다.`;
-        missileSummaryBadge = '⚠️ 상대 단독 미사일 보유 주의';
-        missileBannerClass = 'bg-rose-950/50 border-rose-500/40 text-rose-200';
-      } else {
-        missileNoteEn = `Neither alliance ranks in their server's Top 5, so Warlord Missiles are unavailable for both sides.`;
-        missileNoteKo = `양측 모두 서버 6위 이하로 군벌 미사일이 없는 순수 병력 교전 구도입니다.`;
-        missileSummaryBadge = '🚫 양측 모두 미사일 미보유';
-        missileBannerClass = 'bg-slate-900/95 border-slate-700 text-slate-300';
-      }
-
-      const missileBannerHtml = `
-        <div class="rounded-xl border px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 ${missileBannerClass}">
-          <div class="flex items-center gap-2 text-xs font-bold">
-            <span>🚀 군벌 미사일 권한 (서버 Top 5 기준):</span>
-            <span class="px-2 py-0.5 rounded bg-black/30">${missileSummaryBadge}</span>
-          </div>
-          <div class="text-xs font-mono-num">
-            [${myA.tag}] <strong>${myMissileKo}</strong> <span class="opacity-60 mx-1">vs</span> [${oppA.tag}] <strong>${oppMissileKo}</strong>
-          </div>
-        </div>
-      `;
+      const helpNoticeEn = 'Please actively tap Alliance Help (handshake icon) throughout the war to speed up wounded-troop healing rotation!';
+      const helpNoticeKo = '전투 중 부상병 치료 회전 속도가 매우 중요하니 연맹 도움(악수 버튼)을 수시로 눌러주세요!';
 
       if (isAtk) {
         renderMetricCards([
@@ -2013,38 +1992,38 @@
             oppLabel: `[${oppA.tag}] 인원`,
             oppVal: `${oppA.members}/${oppA.maxMembers || 100}명`
           }
-        ], '', missileBannerHtml);
+        ]);
 
         let diagEn = '';
         let diagKo = '';
         if (powerPct >= 8 && avgPct >= 0) {
-          diagEn = `Strong offensive advantage. [${myA.tag}] leads in both total breakthrough firepower (${formatSignedPct(powerPct)}) and per-commander power density (${formatSignedPct(avgPct)}). ${missileNoteEn}`;
-          diagKo = `공격 측에 유리한 전력 구도입니다. [${myA.tag}]가 연맹 총전투력(${formatSignedPct(powerPct)})과 1인당 평균 돌파 화력(${formatSignedPct(avgPct)}) 모두 우세해 상대 AC1 방어 진형 돌파 및 내구도 차감전에서 앞섭니다. ${missileNoteKo}`;
+          diagEn = `Strong offensive advantage. [${myA.tag}] leads in both total breakthrough firepower (${formatSignedPct(powerPct)}) and per-commander power density (${formatSignedPct(avgPct)}).`;
+          diagKo = `공격 측에 유리한 전력 구도입니다. [${myA.tag}]가 연맹 총전투력(${formatSignedPct(powerPct)})과 1인당 평균 돌파 화력(${formatSignedPct(avgPct)}) 모두 우세해 상대 AC1 방어 진형 돌파 및 내구도 차감전에서 앞섭니다.`;
         } else if (powerPct <= -8) {
-          diagEn = `Challenging offensive matchup against a stronger defender ([${oppA.tag}] +${Math.abs(powerPct).toFixed(1)}% total power). Because attackers suffer permanent casualties while defenders rotate wounded troops, concentrated top-squad breakthroughs and ${memberDiff >= 0 ? `[${myA.tag}]'s +${memberDiff} roster count` : 'coordinated strike timing'} are critical. ${missileNoteEn}`;
-          diagKo = `수비 측 [${oppA.tag}]의 총전투력이 ${Math.abs(powerPct).toFixed(1)}% 우세해 공격 난이도가 높은 대진입니다. 공격 측은 교전 시 사망자가 누적되고 수비 측은 부상병 치료 회전이 가능하므로, 최상위 주력 부대의 집중 돌파력과 ${memberDiff >= 0 ? `[${myA.tag}]의 +${memberDiff}명 인원 물량` : '동시 타격 밀도'}이 핵심입니다. ${missileNoteKo}`;
+          diagEn = `Challenging offensive matchup against a stronger defender ([${oppA.tag}] +${Math.abs(powerPct).toFixed(1)}% total power). Concentrated top-squad breakthroughs and ${memberDiff >= 0 ? `[${myA.tag}]'s +${memberDiff} roster count` : 'coordinated strike timing'} are critical.`;
+          diagKo = `수비 측 [${oppA.tag}]의 총전투력이 ${Math.abs(powerPct).toFixed(1)}% 우세해 공격 난이도가 높은 대진입니다. 최상위 주력 부대의 집중 돌파력과 ${memberDiff >= 0 ? `[${myA.tag}]의 +${memberDiff}명 인원 물량` : '동시 타격 밀도'}이 핵심입니다.`;
         } else {
-          diagEn = `Evenly matched Glory War assault (${formatSignedPct(powerPct)} total power, ${formatSignedPct(avgPct)} avg power/member). ${missileNoteEn} [${myA.tag}]'s ${memberDiff >= 0 ? `+${memberDiff}-member active roster edge` : 'frontline breakthrough density'} will determine AC1 durability drain speed against defender garrison recovery.`;
-          diagKo = `총전투력(${formatSignedPct(powerPct)})과 1인당 평균 화력(${formatSignedPct(avgPct)})이 팽팽한 접전 구도입니다. ${missileNoteKo} 수비 측 AC1 내구도 회복 속도를 상회하려면 [${myA.tag}]의 ${memberDiff >= 0 ? `+${memberDiff}명 가용 인원 물량` : '주력 돌파 화력'}을 AC1 진입 타이밍에 집중하는 것이 관건입니다.`;
+          diagEn = `Evenly matched Glory War assault (${formatSignedPct(powerPct)} total power, ${formatSignedPct(avgPct)} avg power/member). [${myA.tag}]'s ${memberDiff >= 0 ? `+${memberDiff}-member active roster edge` : 'frontline breakthrough density'} will determine AC1 durability drain speed.`;
+          diagKo = `총전투력(${formatSignedPct(powerPct)})과 1인당 평균 화력(${formatSignedPct(avgPct)})이 팽팽한 접전 구도입니다. [${myA.tag}]의 ${memberDiff >= 0 ? `+${memberDiff}명 가용 인원 물량` : '주력 돌파 화력'}을 AC1 진입 타이밍에 집중하는 것이 관건입니다.`;
         }
 
         const subject = `[${myA.tag}] Glory War Intel (Attack) vs [${oppA.tag}] (S${oppSrv})`;
 
         const enText = `[Glory War Power Analysis: [${myA.tag}] (Attack) vs [${oppA.tag}] (Defense)]
 - Matchup Role: [${myA.tag}] Attacker (AC1 Assault) vs [${oppA.tag}] (S${oppSrv} #${oppA.rank}) Defender
-- Warlord Missile Authority (Server Top 5): [${myA.tag}] ${myMissileEn} vs [${oppA.tag}] ${oppMissileEn}
 - Total Alliance Power (Breakthrough Firepower): [${myA.tag}] ${myA.powerStr} vs [${oppA.tag}] ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
 - Avg Power / Member (Assault Density): [${myA.tag}] ${formatPower(myAvg)} vs [${oppA.tag}] ${formatPower(oppAvg)} (${formatSignedPct(avgPct)})
 - Active Roster (AC1 Durability Drain Volume): [${myA.tag}] ${myA.members}/${myA.maxMembers || 100} vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100} (${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} members)
-- Offense Power Assessment: ${diagEn}`;
+- Offense Assessment: ${diagEn}
+- Member Reminder: ${helpNoticeEn}`;
 
         const koText = `[영광의 전투 전력 분석: [${myA.tag}] 공격 vs ${oppSrv}서버 [${oppA.tag}] 수비]
 - 전투 포지션: [${myA.tag}] 공격 측 (AC1 파괴 목표) vs [${oppA.tag}] (${oppSrv}서버 ${oppA.rank}위) 수비 측
-- 군벌 미사일 권한 (서버 Top 5 기준): [${myA.tag}] ${myMissileKo} vs [${oppA.tag}] ${oppMissileKo}
 - 연맹 총전투력 (돌파 화력): [${myA.tag}] ${myA.powerStr} vs [${oppA.tag}] ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
 - 1인당 평균 전투력 (핵심 돌파 밀도): [${myA.tag}] ${formatPower(myAvg)} vs [${oppA.tag}] ${formatPower(oppAvg)} (${formatSignedPct(avgPct)})
 - 가용 인원수 (AC1 내구도 차감 물량): [${myA.tag}] ${myA.members}/${myA.maxMembers || 100}명 vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100}명 (${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})
-- 공격 전력 진단: ${diagKo}`;
+- 공격 전력 진단: ${diagKo}
+- 연맹원 당부: ${helpNoticeKo}`;
 
         setAnalysisOutput(subject, enText, koText, lang);
 
@@ -2077,38 +2056,38 @@
             oppLabel: `${oppSrv}서버 전체`,
             oppVal: formatPower(oppSrvTotal)
           }
-        ], '', missileBannerHtml);
+        ]);
 
         let diagEn = '';
         let diagKo = '';
         if (memberDiff >= 3 && powerPct >= -5) {
-          diagEn = `Favorable defensive setup. [${myA.tag}] holds a +${memberDiff}-member active roster advantage for AC1 durability recovery and wounded-troop rotation, supported by ${srvPct >= 0 ? `a stronger S${mySrv} server coalition (${formatSignedPct(srvPct)})` : `S${mySrv} allied support`} on the outer perimeter. ${missileNoteEn}`;
-          diagKo = `수비에 유리한 구도입니다. AC1 내구도 회복 및 부상병 치료 회전에서 가장 중요한 가용 인원수가 +${memberDiff}명 앞서며, 외곽 적 전차 정리를 지원할 ${mySrv}서버 전체 체급(${formatSignedPct(srvPct)})도 탄탄합니다. ${missileNoteKo}`;
+          diagEn = `Favorable defensive setup. [${myA.tag}] holds a +${memberDiff}-member active roster advantage for AC1 durability recovery and wounded-troop rotation, supported by ${srvPct >= 0 ? `a stronger S${mySrv} server coalition (${formatSignedPct(srvPct)})` : `S${mySrv} allied support`} on the outer perimeter.`;
+          diagKo = `수비에 유리한 구도입니다. AC1 내구도 회복 및 부상병 치료 회전에서 가장 중요한 가용 인원수가 +${memberDiff}명 앞서며, 외곽 적 전차 정리를 지원할 ${mySrv}서버 전체 체급(${formatSignedPct(srvPct)})도 탄탄합니다.`;
         } else if (powerPct <= -10 && memberDiff < 0) {
-          diagEn = `[${oppA.tag}] brings superior assault power (+${Math.abs(powerPct).toFixed(1)}%) and +${Math.abs(memberDiff)} more commanders. Leveraging defender wounded-troop recovery and S${mySrv} outer-perimeter allied support (${formatSignedPct(srvPct)}) will be essential to hold AC1. ${missileNoteEn}`;
-          diagKo = `공격 측 [${oppA.tag}]가 총전투력(+${Math.abs(powerPct).toFixed(1)}%)과 인원(+${Math.abs(memberDiff)}명) 모두 우세한 열세 수비전입니다. 수비 측 고유 이점인 부상병 치료 회전율과 ${mySrv}서버 동맹 연맹들의 외곽 적 전차 견제(${formatSignedPct(srvPct)})가 AC1 방어의 핵심 변수입니다. ${missileNoteKo}`;
+          diagEn = `[${oppA.tag}] brings superior assault power (+${Math.abs(powerPct).toFixed(1)}%) and +${Math.abs(memberDiff)} more commanders. Leveraging defender wounded-troop recovery and S${mySrv} outer-perimeter allied support (${formatSignedPct(srvPct)}) will be essential to hold AC1.`;
+          diagKo = `공격 측 [${oppA.tag}]가 총전투력(+${Math.abs(powerPct).toFixed(1)}%)과 인원(+${Math.abs(memberDiff)}명) 모두 우세한 열세 수비전입니다. 수비 측 고유 이점인 부상병 치료 회전율과 ${mySrv}서버 동맹 연맹들의 외곽 적 전차 견제(${formatSignedPct(srvPct)})가 AC1 방어의 핵심 변수입니다.`;
         } else {
-          diagEn = `Balanced defensive battle (${formatSignedPct(powerPct)} alliance power, ${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} roster headcount). ${missileNoteEn} Defender troop rotation efficiency and S${mySrv} vs S${oppSrv} outer support (${formatSignedPct(srvPct)}) give [${myA.tag}] solid holding potential.`;
-          diagKo = `연맹 전력(${formatSignedPct(powerPct)})과 가용 인원(${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})이 대등한 수비전입니다. ${missileNoteKo} 수비 측의 부상병 회전 이점과 양 서버 외곽 지원 체급(${formatSignedPct(srvPct)})을 감안할 때 AC1 시간 방어 경쟁력이 충분합니다.`;
+          diagEn = `Balanced defensive battle (${formatSignedPct(powerPct)} alliance power, ${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} roster headcount). Defender troop rotation efficiency and S${mySrv} vs S${oppSrv} outer support (${formatSignedPct(srvPct)}) give [${myA.tag}] solid holding potential.`;
+          diagKo = `연맹 전력(${formatSignedPct(powerPct)})과 가용 인원(${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})이 대등한 수비전입니다. 수비 측의 부상병 회전 이점과 양 서버 외곽 지원 체급(${formatSignedPct(srvPct)})을 감안할 때 AC1 시간 방어 경쟁력이 충분합니다.`;
         }
 
         const subject = `[${myA.tag}] Glory War Intel (Defense) vs [${oppA.tag}] (S${oppSrv})`;
 
         const enText = `[Glory War Power Analysis: [${myA.tag}] (Defense) vs [${oppA.tag}] (Attack)]
 - Matchup Role: [${myA.tag}] Defender (AC1 Hold) vs [${oppA.tag}] (S${oppSrv} #${oppA.rank}) Attacker
-- Warlord Missile Authority (Server Top 5): [${myA.tag}] ${myMissileEn} vs [${oppA.tag}] ${oppMissileEn}
 - Active Roster (Defense & AC1 Recovery Volume): [${myA.tag}] ${myA.members}/${myA.maxMembers || 100} vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100} (${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} members)
 - Total Alliance Power: [${myA.tag}] ${myA.powerStr} vs [${oppA.tag}] ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
 - Server Outer Support Context (All Alliances): S${mySrv} ${formatPower(mySrvTotal)} vs S${oppSrv} ${formatPower(oppSrvTotal)} (${formatSignedPct(srvPct)})
-- Defense Power Assessment: ${diagEn}`;
+- Defense Assessment: ${diagEn}
+- Member Reminder: ${helpNoticeEn}`;
 
         const koText = `[영광의 전투 전력 분석: [${myA.tag}] 수비 vs ${oppSrv}서버 [${oppA.tag}] 공격]
 - 전투 포지션: [${myA.tag}] 수비 측 (AC1 방어 목표) vs [${oppA.tag}] (${oppSrv}서버 ${oppA.rank}위) 공격 측
-- 군벌 미사일 권한 (서버 Top 5 기준): [${myA.tag}] ${myMissileKo} vs [${oppA.tag}] ${oppMissileKo}
 - 가용 인원수 (AC1 수비·회복 물량): [${myA.tag}] ${myA.members}/${myA.maxMembers || 100}명 vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100}명 (${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})
 - 연맹 총전투력: [${myA.tag}] ${myA.powerStr} vs [${oppA.tag}] ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
 - 서버 외곽 지원 체급 (전 연맹 합산): ${mySrv}서버 ${formatPower(mySrvTotal)} vs ${oppSrv}서버 ${formatPower(oppSrvTotal)} (${formatSignedPct(srvPct)})
-- 수비 전력 진단: ${diagKo}`;
+- 수비 전력 진단: ${diagKo}
+- 연맹원 당부: ${helpNoticeKo}`;
 
         setAnalysisOutput(subject, enText, koText, lang);
       }
